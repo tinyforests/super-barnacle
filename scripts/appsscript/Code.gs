@@ -86,6 +86,33 @@ function doPost(e) {
   }
 }
 
+/* ---- Read-only unlock feed for the studio window chime ----
+   GET ?feed=unlocks returns the most recent unlocks as time + vegetation class
+   only: never an email, address, coordinates, referrer or page. Duplicates are
+   never logged (see doPost), and gate test-page rows are skipped. Any other GET is
+   a plain health check. */
+function doGet(e) {
+  if (e && e.parameter && e.parameter.feed === 'unlocks') return respond(unlockFeed());
+  return respond({ ok: true, service: 'fmeg-plant-gate' });
+}
+
+function unlockFeed() {
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  if (last < 2) return { ok: true, recent: [] };
+  var first = Math.max(2, last - 24);                       // newest 25 rows at most
+  var rows = sheet.getRange(first, 1, last - first + 1, 10).getValues();
+  var recent = [];
+  rows.forEach(function (r) {
+    var page = String(r[9] || ''), source = String(r[7] || '');
+    if (/gate-test/i.test(page) || /^test$/i.test(source)) return;
+    var ts = r[0] instanceof Date ? r[0].toISOString() : String(r[0] || '');
+    if (!ts) return;
+    recent.push({ ts: ts, evc_code: String(r[5] || '').slice(0, 20), evc_name: String(r[6] || '').slice(0, 120) });
+  });
+  return { ok: true, recent: recent };
+}
+
 function getSheet() {
   var ss = SHEET_ID
     ? SpreadsheetApp.openById(SHEET_ID)
@@ -430,10 +457,6 @@ function respond(obj) {
 }
 
 // Simple GET health check: open the /exec URL in a browser.
-function doGet() {
-  return respond({ ok: true, service: 'fmeg-plant-gate' });
-}
-
 // Run this once from the editor to grant MailApp scope to the deployment.
 function authorizeMail() {
   MailApp.sendEmail(REPLY_TO, 'FMEG gate — MailApp auth', 'MailApp scope granted.');
