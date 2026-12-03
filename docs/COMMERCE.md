@@ -209,3 +209,22 @@ Do not store old Stripe URLs in comments — delete them cleanly.
 3. Update the `innerHTML` strings in the `kitPrice` and `teePrice` DOM assignments
 4. Update any references in `AGENTS.md` §6 (current state) if the price affects the product description
 5. Record in `/docs/DECISIONS-LOG.md`
+
+---
+
+## 9. Tee campaign microsite — `/tee/`
+
+**Added:** December 2026, for the Instagram tee campaign ("Wear a little of where you live.")
+
+A standalone, mobile-first page at `findmyecologicalgarden.com/tee`: address → EVC reveal (description and three signature plants from `curated-plants.json`) → live shirt preview → colour and size → Stripe.
+
+- **Lookup:** same Nominatim geocode and Vicmap `nv1750_evcbcs` WFS query as `evc-fetch.js`, including the lat/lon then lon/lat retry, the majority-EVC urban fallback and the mosaic code remap. It logs nothing: no Google Form POST.
+- **Blank:** AS Colour Staple (Das T-Shirt Automat "Standard Unisex"). Colours: Forest Green `#355138` (cream ink `#fff1df`), Sand `#B1A187` and Natural `#FBF7EE` (Gardener Green ink `#3d4535`). Sizes XS–2XL.
+- **Preview:** the EVC name is set one word per line with a full stop, in Abril Fatface, matching the print files. Works for any EVC, not only those with images in `images/tees/`.
+- **Stripe:** same tee payment link as §3. Reference adds colour:
+
+```
+TEE_{evc-name}_SIZE-{size}_COLOUR-{forest-green|sand|natural}_EVC-{code}_DATE-{yyyy-mm-dd}
+```
+
+If the payment link changes, update `STRIPE_TEE` at the top of the script in `tee/index.html` as well as `evc-fetch.js`.
