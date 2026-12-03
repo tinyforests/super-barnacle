@@ -51,6 +51,12 @@
     source: params.get('source') || 'direct'
   };
 
+  // Handover from a page that has already captured the email (the /tee page, on fmeg or
+  // gardenerandson.com): open the list straight away instead of asking again.
+  if (params.get('unlocked') === '1' && handoff.evcCode) {
+    try { sessionStorage.setItem('fmeg-unlocked-' + handoff.evcCode, '1'); } catch (e) {}
+  }
+
   /* ---------- styles (G&S system, injected once) ---------- */
 
   var CSS = [
