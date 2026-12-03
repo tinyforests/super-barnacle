@@ -95,6 +95,27 @@
   .unlock .consent input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--green)}
   .unlock .fine{font-size:12px;opacity:.7}
   footer{padding:28px 0 40px;font-size:13px;opacity:.7}
+  .actions{display:flex;flex-direction:column;gap:10px}
+
+  /* Phones: the whole landing fits one screen, no scrolling. The tee photo takes whatever
+     height is left after the text and form, so short and tall phones both fit. */
+  @media (max-width:600px) and (min-height:560px){
+    .hero{height:100svh;min-height:0;justify-content:flex-start;
+      padding:max(18px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+    .hero>.wrap{height:100%;width:100%;display:flex;flex-direction:column;justify-content:center}
+    .hero .eyebrow{margin-bottom:10px;font-size:11px}
+    .hero h1{font-size:clamp(34px,min(11.5vw,6.4svh),58px)}
+    .hero-tees{flex:0 1 auto;min-height:0;height:auto;max-height:none;width:100%;max-width:none;margin:10px auto 8px;object-fit:contain;object-position:center}
+    .hero p.lede{font-size:15px;line-height:1.45;margin:0 0 12px}
+    form.find{gap:8px}
+    form.find input[type=text]{padding:13px 12px;font-size:16px}
+    .actions{flex-direction:row;gap:8px}
+    .actions .btn{padding:13px 8px;font-size:15px}
+    .actions #go{flex:1.25}
+    .actions #locate{flex:1}
+    .hero .hint{font-size:13px;margin-top:2px}
+    .hero .error{margin-top:8px;padding:8px 10px;font-size:14px}
+  }
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
@@ -111,8 +132,10 @@
         <input type="text" id="address" placeholder="Your street address" aria-label="Street address" enterkeyhint="search">
         <div class="ac" id="ac"></div>
       </div>
-      <button class="btn" id="go" type="submit">Find my garden</button>
-      <button class="btn ghost" id="locate" type="button">Use my location</button>
+      <div class="actions">
+        <button class="btn" id="go" type="submit">Find my garden</button>
+        <button class="btn ghost" id="locate" type="button">Use my location</button>
+      </div>
       <div class="hint">Buying a gift? Use their address.</div>
     </form>
     <div class="error" id="err"></div>
