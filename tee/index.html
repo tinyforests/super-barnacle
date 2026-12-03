@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wear a little of where you live — Find My Ecological Garden</title>
+<meta name="description" content="Type your address, discover the ecological vegetation class that grew there before 1750, and wear it on a tee.">
+<meta property="og:title" content="Wear a little of where you live.">
+<meta property="og:description" content="Discover what grew at your address before 1750, and wear it.">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#3d4535; --beige:#fff0dc; --beige-deep:#f7e8cf; --dark:#2f3928;
+    --signal:#7C9A52; --signal-hover:#6A8544; --brass:#B49A63;
+    --cream-ink:#fff1df;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--beige);color:var(--green);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  a{color:inherit}
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:48px 0 40px}
+  .hero .eyebrow{margin-bottom:22px;opacity:.75}
+  .hero h1{font-family:"Abril Fatface",serif;font-weight:400;font-size:clamp(46px,13vw,76px);line-height:.98;letter-spacing:-.01em}
+  .hero p.lede{margin:22px 0 28px;max-width:30em}
+  form.find{display:flex;flex-direction:column;gap:10px}
+  .field{position:relative}
+  input[type=text]{width:100%;font:400 17px "IBM Plex Mono",monospace;padding:16px 14px;border:1px solid var(--green);background:#fff;color:var(--green);outline:none}
+  input[type=text]:focus{box-shadow:0 0 0 3px rgba(124,154,82,.45)}
+  .btn{display:block;width:100%;font:500 16px "IBM Plex Sans",sans-serif;padding:16px;border:1px solid var(--green);background:var(--green);color:var(--beige);cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--dark)}
+  .btn.ghost{background:transparent;color:var(--green)}
+  .btn.ghost:hover{background:var(--beige-deep)}
+  .btn.signal{background:var(--signal);border-color:var(--signal);color:#fff}
+  .btn.signal:hover{background:var(--signal-hover)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .hint{font-size:14px;opacity:.75;margin-top:4px}
+  .error{display:none;margin-top:12px;padding:12px 14px;border-left:3px solid var(--brass);background:var(--beige-deep);font-size:15px}
+  .ac{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--green);border-top:0;z-index:5;display:none}
+  .ac button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #eee;padding:12px 14px;font:400 15px "IBM Plex Sans";color:var(--green);cursor:pointer}
+  .ac button:hover{background:var(--beige-deep)}
+
+  /* REVEAL */
+  section.reveal{display:none;background:var(--green);color:var(--beige);padding:56px 0 60px}
+  .reveal .eyebrow{opacity:.7}
+  .reveal .lead{font-family:"Fraunces",serif;font-size:20px;margin:14px 0 6px;opacity:.9}
+  .reveal h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(40px,11vw,60px);line-height:1.02;letter-spacing:-.01em;margin-bottom:22px}
+  .reveal .desc{opacity:.92}
+  .reveal .note{margin-top:14px;font-size:14px;opacity:.65}
+  .plants{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+  .plant img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--dark)}
+  .plant .cn{font-size:14px;margin-top:8px;line-height:1.3}
+  .plant .bn{font-family:"IBM Plex Mono",monospace;font-size:11px;font-style:italic;opacity:.7;margin-top:2px;line-height:1.3}
+  .rule{height:1px;background:rgba(255,240,220,.25);margin:34px 0 0}
+
+  /* SHIRT */
+  section.shop{display:none;padding:56px 0 30px}
+  .shop h3{font-family:"Fraunces",serif;font-weight:600;font-size:32px;line-height:1.1;margin:10px 0 8px}
+  .stage{position:relative;margin:26px -8px 18px;aspect-ratio:1/1.05;background:var(--beige-deep)}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .print{position:absolute;left:50%;top:27%;transform:translateX(-50%);color:var(--ink,#fff1df);pointer-events:none}
+  .print .tag{font-family:"IBM Plex Sans",sans-serif;font-weight:300;white-space:nowrap;line-height:1}
+  .print .name{font-family:"Abril Fatface",serif;line-height:.86;letter-spacing:-.025em;white-space:nowrap}
+  .swatches{display:flex;gap:10px;margin:6px 0 4px}
+  .sw{flex:1;padding:10px 8px 9px;border:1px solid rgba(61,69,53,.35);background:none;cursor:pointer;color:var(--green);font:400 13px "IBM Plex Sans"}
+  .sw i{display:block;height:34px;margin-bottom:8px;border:1px solid rgba(61,69,53,.25)}
+  .sw[aria-pressed=true]{border:2px solid var(--green);padding:9px 7px 8px}
+  .sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 4px}
+  .sz{padding:12px 0;border:1px solid rgba(61,69,53,.35);background:none;color:var(--green);font:500 14px "IBM Plex Mono";cursor:pointer}
+  .sz[aria-pressed=true]{background:var(--green);color:var(--beige);border-color:var(--green)}
+  .label{margin-top:22px;opacity:.75}
+  .price{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px;font-family:"Fraunces",serif;font-size:26px}
+  .price small{font:400 14px "IBM Plex Sans";opacity:.75}
+  .specs{margin-top:16px;font-size:14px;opacity:.8}
+  .specs li{list-style:none;padding:7px 0;border-top:1px solid rgba(61,69,53,.15)}
+  .gift{margin-top:16px;padding:14px;background:var(--beige-deep);font-size:15px}
+
+  /* AFTER */
+  section.after{display:none;background:var(--beige-deep);padding:44px 0 50px}
+  .after h4{font-family:"Fraunces",serif;font-weight:600;font-size:24px;margin:8px 0 10px}
+  footer{padding:28px 0 40px;font-size:13px;opacity:.7}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono">Find My Ecological Garden</div>
+    <h1>Wear a little of where you live.</h1>
+    <p class="lede">Before the streets, every address in Victoria was part of a living plant community. Type yours in and we will show you which one, then put its name on a tee.</p>
+    <form class="find" id="find" autocomplete="off">
+      <div class="field">
+        <input type="text" id="address" placeholder="Your street address" aria-label="Street address" enterkeyhint="search">
+        <div class="ac" id="ac"></div>
+      </div>
+      <button class="btn" id="go" type="submit">Find my garden</button>
+      <button class="btn ghost" id="locate" type="button">Use my location</button>
+      <div class="hint">Buying a gift? Use their address.</div>
+    </form>
+    <div class="error" id="err"></div>
+  </div>
+</header>
+
+<section class="reveal" id="reveal">
+  <div class="wrap">
+    <div class="eyebrow mono" id="evc-meta">EVC</div>
+    <div class="lead">Before 1750, your garden was</div>
+    <h2 id="evc-name">—</h2>
+    <p class="desc" id="evc-desc"></p>
+    <p class="note" id="evc-note"></p>
+    <div class="plants" id="plants"></div>
+    <div class="rule"></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="eyebrow mono">Your tee</div>
+    <h3>Wear it.</h3>
+    <p>Printed with your garden's name on the front, and a small ECOLOGICALREGISTRY.ORG across the back.</p>
+
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 1000 1050" aria-hidden="true">
+        <path id="tee" d="M360 70 C400 110 600 110 640 70 L820 140 L960 330 L840 410 L790 360 L790 1000 L210 1000 L210 360 L160 410 L40 330 L180 140 Z" fill="#355138" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+        <path d="M360 70 C400 110 600 110 640 70 C620 135 380 135 360 70 Z" fill="rgba(0,0,0,.12)"/>
+        <path d="M210 360 L210 1000 M790 360 L790 1000" stroke="rgba(0,0,0,.08)" stroke-width="2"/>
+      </svg>
+      <div class="print" id="print"><div class="tag" id="ptag">my ecological garden is:</div><div class="name" id="pname"></div></div>
+    </div>
+
+    <div class="label mono">Colour</div>
+    <div class="swatches" id="swatches">
+      <button class="sw" data-c="forest-green" data-hex="#355138" data-ink="#fff1df" aria-pressed="true"><i style="background:#355138"></i>Forest Green</button>
+      <button class="sw" data-c="sand" data-hex="#B1A187" data-ink="#3d4535" aria-pressed="false"><i style="background:#B1A187"></i>Sand</button>
+      <button class="sw" data-c="natural" data-hex="#FBF7EE" data-ink="#3d4535" aria-pressed="false"><i style="background:#FBF7EE"></i>Natural</button>
+    </div>
+
+    <div class="label mono">Size</div>
+    <div class="sizes" id="sizes">
+      <button class="sz">XS</button><button class="sz">S</button><button class="sz">M</button><button class="sz">L</button><button class="sz">XL</button><button class="sz">2XL</button>
+    </div>
+    <div class="hint">Relaxed fit. Chest width, laid flat: S 47cm, M 52cm, L 56.5cm, XL 61cm.</div>
+
+    <div class="price"><span>$55</span><small>+ $13.90 post, Australia</small></div>
+    <button class="btn signal" id="buy">Choose a size</button>
+    <div class="gift" id="giftnote">Made to order in Melbourne. Printed and posted within about 7–10 business days.</div>
+    <ul class="specs">
+      <li>AS Colour Staple tee, 180 gsm combed cotton</li>
+      <li>Printed in Melbourne by Das T-Shirt Automat</li>
+      <li>Your EVC, size and colour go through with your order automatically</li>
+    </ul>
+  </div>
+</section>
+
+<section class="after" id="after">
+  <div class="wrap">
+    <div class="eyebrow mono">Then, grow it</div>
+    <h4>Bring your <span id="after-name">garden</span> back.</h4>
+    <p>See the full indigenous plant list for your address, and when your garden is planted, enrol it on the Ecological Registry.</p>
+    <p style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+      <a class="btn" id="plants-link" href="../">See my full plant list</a>
+      <a class="btn ghost" href="https://ecologicalregistry.org/">Visit the Ecological Registry</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Gardener &amp; Son · Melbourne</span><span><a href="../privacy.html">Privacy</a></span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
+<script>
+(() => {
+  const STRIPE_TEE = "https://buy.stripe.com/bJe4gzcyJbgP1wF8FV5Vu04";
+  const $ = id => document.getElementById(id);
+  const state = { name:null, code:null, colour:"forest-green", size:null };
+  let curated = null;
+  const curatedReady = fetch("../curated-plants.json").then(r => r.json()).then(d => curated = d.evcs).catch(() => curated = {});
+
+  // ---------- errors / busy ----------
+  function showErr(msg){ const e=$("err"); e.textContent=msg; e.style.display="block"; }
+  function clearErr(){ $("err").style.display="none"; }
+  function busy(on, label){ const b=$("go"), l=$("locate"); b.disabled=l.disabled=on; b.textContent = on ? (label||"Looking back to 1750…") : "Find my garden"; }
+
+  // ---------- address autocomplete (Nominatim, Victoria only) ----------
+  let acTimer;
+  $("address").addEventListener("input", e => {
+    clearTimeout(acTimer);
+    const q = e.target.value.trim();
+    if (q.length < 5) { $("ac").style.display="none"; return; }
+    acTimer = setTimeout(() => {
+      fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=au&addressdetails=1&limit=5&viewbox=140.9,-33.9,150.1,-39.3&bounded=1&q=${encodeURIComponent(q)}`)
+        .then(r => r.json()).then(rs => {
+          const ac = $("ac"); ac.innerHTML = "";
+          rs.forEach(r => {
+            const b = document.createElement("button"); b.type="button";
+            b.textContent = r.display_name.replace(/, Australia$/, "");
+            b.onclick = () => { $("address").value = b.textContent; ac.style.display="none"; resolve(+r.lat, +r.lon); };
+            ac.appendChild(b);
+          });
+          ac.style.display = rs.length ? "block" : "none";
+        }).catch(()=>{});
+    }, 450);
+  });
+
+  $("find").addEventListener("submit", e => {
+    e.preventDefault(); clearErr(); $("ac").style.display="none";
+    const q = $("address").value.trim();
+    if (!q) { showErr("Type a street address in Victoria."); return; }
+    busy(true, "Finding your address…");
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=au&addressdetails=1&limit=1&q=${encodeURIComponent(q)}`)
+      .then(r => r.json()).then(rs => {
+        if (!rs.length) throw new Error("We couldn't find that address. Try adding the suburb.");
+        const st = (rs[0].address && rs[0].address.state) || "";
+        if (!/victoria/i.test(st) && !/victoria/i.test(rs[0].display_name)) throw new Error("For now we can only look up Victorian addresses.");
+        resolve(+rs[0].lat, +rs[0].lon);
+      }).catch(err => { busy(false); showErr(err.message); });
+  });
+
+  $("locate").addEventListener("click", () => {
+    clearErr();
+    if (!navigator.geolocation) { showErr("Location isn't available on this device. Type an address instead."); return; }
+    busy(true, "Finding you…");
+    navigator.geolocation.getCurrentPosition(p => resolve(p.coords.latitude, p.coords.longitude),
+      () => { busy(false); showErr("We couldn't get your location. Type an address instead."); }, { timeout: 12000 });
+  });
+
+  // ---------- EVC lookup (DEECA NV1750 EVC/BCS via Vicmap WFS — same as fmeg) ----------
+  function wfs(bbox){
+    const url = "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature" +
+      "&typeName=open-data-platform:nv1750_evcbcs&srsName=EPSG:4326&outputFormat=application/json&bbox=" + bbox;
+    return fetch(url).then(r => { if (!r.ok) throw new Error(); return r.text(); })
+      .then(t => { if (t.trim().startsWith("<")) throw new Error(); return JSON.parse(t); });
+  }
+  function resolve(lat, lon){
+    busy(true);
+    const b = 0.05;
+    wfs(`${lat-b},${lon-b},${lat+b},${lon+b}`)
+      .then(d => (d.features && d.features.length) ? d : wfs(`${lon-b},${lat-b},${lon+b},${lat+b}`))
+      .then(d => {
+        if (!d.features || !d.features.length) throw new Error("There's no pre-1750 vegetation mapping for this spot. Try a nearby address.");
+        pick(d, lat, lon);
+      })
+      .catch(err => { busy(false); showErr(err && err.message ? err.message : "The vegetation map didn't respond. Please try again in a moment."); });
+  }
+  function pick(data, lat, lon){
+    const pt = turf.point([lon, lat]);
+    let f = data.features.find(x => { try { return turf.booleanPointInPolygon(pt, x); } catch(e){ return false; } });
+    let fallback = false;
+    if (!f) {
+      fallback = true;
+      const counts = {}; data.features.forEach(x => counts[x.properties.evc] = (counts[x.properties.evc]||0)+1);
+      const top = Object.keys(counts).reduce((a,b2) => counts[a] >= counts[b2] ? a : b2);
+      let best = Infinity;
+      data.features.filter(x => String(x.properties.evc) === top).forEach(x => {
+        try { const c = turf.centroid(x).geometry.coordinates; const dd = (c[0]-lon)**2 + (c[1]-lat)**2; if (dd < best) { best = dd; f = x; } } catch(e){}
+      });
+      f = f || data.features[0];
+    }
+    const p = f.properties;
+    let name = (p.x_evcname || "").split("/")[0].replace(/\s+Aggregate$/i, "").trim();
+    let code = String(p.evc);
+    const remap = { "921":"2", "904":"2", "1":"160" };
+    if (remap[code]) code = remap[code];
+    curatedReady.then(() => show(name, code, p.bioregion, p.evc_bcs_desc, fallback));
+  }
+
+  // ---------- reveal ----------
+  function plantImage(entry){
+    const m = entry.match(/\(([^)]+)\)/); const common = m ? m[1].trim() : entry;
+    return { common, botanical: entry.replace(/\s*\(.*\)\s*/, "").trim(),
+             src: "../images/plants/" + common.toLowerCase().replace(/\s+/g, "-").replace(/['’]/g, "") + ".jpg" };
+  }
+  function show(name, code, bioregion, bcs, fallback){
+    busy(false);
+    state.name = name; state.code = code;
+    const c = curated[code];
+    $("evc-meta").textContent = `EVC ${code}${bioregion ? " · " + bioregion : ""}`;
+    $("evc-name").textContent = name + ".";
+    $("evc-desc").textContent = c && c.description ? c.description :
+      `${name} is the plant community that grew here before 1750${bcs ? ", now listed as " + bcs.toLowerCase() + " in this bioregion" : ""}.`;
+    $("evc-note").textContent = fallback ? "Your street sits in an urban gap in the vegetation map, so this is the plant community that surrounded it." : "";
+    const box = $("plants"); box.innerHTML = "";
+    if (c && c.recommendations) {
+      const picks = c.recommendations.map(l => l.plants[0]).filter(Boolean).slice(0, 3);
+      picks.forEach(entry => {
+        const pi = plantImage(entry);
+        const el = document.createElement("div"); el.className = "plant";
+        el.innerHTML = `<img alt="" loading="lazy"><div class="cn"></div><div class="bn"></div>`;
+        el.querySelector("img").src = pi.src;
+        el.querySelector("img").onerror = function(){ this.style.visibility = "hidden"; };
+        el.querySelector(".cn").textContent = pi.common;
+        el.querySelector(".bn").textContent = pi.botanical;
+        box.appendChild(el);
+      });
+    }
+    $("after-name").textContent = name;
+    ["reveal","shop","after"].forEach(id => $(id).style.display = "block");
+    renderPrint();
+    $("reveal").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // ---------- shirt preview: one word per line, ending with a full stop ----------
+  function renderPrint(){
+    if (!state.name) return;
+    const words = (state.name + ".").split(/\s+/);
+    const pn = $("pname"); pn.innerHTML = "";
+    words.forEach(w => { const d = document.createElement("div"); d.textContent = w; pn.appendChild(d); });
+    requestAnimationFrame(fitPrint);
+  }
+  function fitPrint(){
+    const pn = $("pname"), tag = $("ptag");
+    const W = $("stage").clientWidth * 0.45;   // print area: 45% of the shirt view, centred on the chest
+    // Calibrated to the print files: name set at ~20.5% of print width per em, tagline ~0.42 of name size
+    let size = W * 0.205;
+    pn.style.fontSize = size + "px";
+    const widest = Math.max(...[...pn.children].map(c => c.scrollWidth));
+    if (widest > W) { size *= W / widest; pn.style.fontSize = size + "px"; }
+    tag.style.fontSize = (W * 0.044) + "px";
+    tag.style.marginBottom = (W * 0.02) + "px";
+  }
+  window.addEventListener("resize", fitPrint);
+  document.fonts && document.fonts.ready.then(fitPrint);
+
+  // ---------- colour + size ----------
+  function setColour(btn){
+    [...$("swatches").children].forEach(b => b.setAttribute("aria-pressed", b === btn));
+    state.colour = btn.dataset.c;
+    $("tee").setAttribute("fill", btn.dataset.hex);
+    $("print").style.setProperty("--ink", btn.dataset.ink);
+    updateBuy();
+  }
+  [...$("swatches").children].forEach(b => b.addEventListener("click", () => setColour(b)));
+  [...$("sizes").children].forEach(b => b.addEventListener("click", () => {
+    [...$("sizes").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    state.size = b.textContent; updateBuy();
+  }));
+  function updateBuy(){ $("buy").textContent = state.size ? `Buy — ${state.size}, ${state.colour.replace("-", " ")}` : "Choose a size"; }
+
+  // ---------- buy: same reference format as fmeg, with colour added ----------
+  $("buy").addEventListener("click", () => {
+    if (!state.size) { $("sizes").scrollIntoView({ behavior:"smooth", block:"center" }); return; }
+    const slug = state.name.replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").toLowerCase();
+    const date = new Date().toISOString().split("T")[0];
+    const ref = `TEE_${slug}_SIZE-${state.size}_COLOUR-${state.colour}_EVC-${state.code}_DATE-${date}`;
+    const u = new URL(STRIPE_TEE); u.searchParams.set("client_reference_id", ref);
+    window.location.href = u.toString();
+  });
+})();
+</script>
+</body>
+</html>
