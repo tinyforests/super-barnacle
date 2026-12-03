@@ -25,10 +25,11 @@
   a{color:inherit}
 
   /* HERO */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:48px 0 40px}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:36px 0 36px}
   .hero .eyebrow{margin-bottom:22px;opacity:.75}
   .hero h1{font-family:"Abril Fatface",serif;font-weight:400;font-size:clamp(46px,13vw,76px);line-height:.98;letter-spacing:-.01em}
-  .hero p.lede{margin:22px 0 28px;max-width:30em}
+  .hero p.lede{margin:4px 0 24px;max-width:30em}
+  .hero-tees{display:block;width:calc(100% + 24px);max-width:520px;height:auto;margin:18px -12px 10px;max-height:42svh;object-fit:contain;object-position:left center}
   form.find{display:flex;flex-direction:column;gap:10px}
   .field{position:relative}
   input[type=text]{width:100%;font:400 17px "IBM Plex Mono",monospace;padding:16px 14px;border:1px solid var(--green);background:#fff;color:var(--green);outline:none}
@@ -57,7 +58,9 @@
   .plant img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--dark)}
   .plant .cn{font-size:14px;margin-top:8px;line-height:1.3}
   .plant .bn{font-family:"IBM Plex Mono",monospace;font-size:11px;font-style:italic;opacity:.7;margin-top:2px;line-height:1.3}
-  .rule{height:1px;background:rgba(255,240,220,.25);margin:34px 0 0}
+  .wear{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:34px;padding:18px 18px;background:var(--beige);color:var(--green);text-decoration:none;font:500 17px "IBM Plex Sans",sans-serif}
+  .wear:hover{background:var(--beige-deep)}
+  .wear span[aria-hidden]{font-size:20px}
 
   /* SHIRT */
   section.shop{display:none;padding:56px 0 30px}
@@ -94,6 +97,7 @@
   <div class="wrap">
     <div class="eyebrow mono">Find My Ecological Garden</div>
     <h1>Wear a little of where you live.</h1>
+    <img class="hero-tees" src="tees.webp" width="1100" height="1005" alt="Three tees printed with Grassy Woodland, Coast Banksia Woodland and Valley Grassy Forest" fetchpriority="high">
     <p class="lede">Before the streets, every address in Victoria was part of a living plant community. Type yours in and we will show you which one, then put its name on a tee.</p>
     <form class="find" id="find" autocomplete="off">
       <div class="field">
@@ -116,7 +120,7 @@
     <p class="desc" id="evc-desc"></p>
     <p class="note" id="evc-note"></p>
     <div class="plants" id="plants"></div>
-    <div class="rule"></div>
+    <a class="wear" id="wear" href="#shop"><span>Wear your <span id="wear-name">garden</span></span><span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -153,7 +157,7 @@
     <div class="gift" id="giftnote">Made to order in Melbourne. Printed and posted within about 7–10 business days.</div>
     <ul class="specs">
       <li>AS Colour Staple tee, 180 gsm combed cotton</li>
-      <li>Printed in Melbourne by Das T-Shirt Automat</li>
+      <li>Printed to order in Melbourne</li>
       <li>Your EVC, size and colour go through with your order automatically</li>
     </ul>
   </div>
@@ -302,6 +306,7 @@
       });
     }
     $("after-name").textContent = name;
+    $("wear-name").textContent = name;
     ["reveal","shop","after"].forEach(id => $(id).style.display = "block");
     renderPrint();
     $("reveal").scrollIntoView({ behavior: "smooth" });
@@ -345,6 +350,8 @@
   function updateBuy(){ $("buy").textContent = state.size ? `Buy — ${state.size}, ${state.colour.replace("-", " ")}` : "Choose a size"; }
 
   // ---------- buy: same reference format as fmeg, with colour added ----------
+  $("wear").addEventListener("click", e => { e.preventDefault(); $("shop").scrollIntoView({ behavior: "smooth" }); });
+
   $("buy").addEventListener("click", () => {
     if (!state.size) { $("sizes").scrollIntoView({ behavior:"smooth", block:"center" }); return; }
     const slug = state.name.replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").toLowerCase();
