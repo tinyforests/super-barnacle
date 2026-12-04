@@ -141,7 +141,7 @@
         <button class="btn" id="go" type="submit">Find my garden</button>
         <button class="btn ghost" id="locate" type="button">Use my location</button>
       </div>
-      <div class="hint">Buying a gift? Use their address.</div>
+      <div class="hint">Buying a gift? Use their address. <a href="https://www.findmyecologicalgarden.com/privacy.html">How we use it</a></div>
     </form>
     <div class="error" id="err"></div>
   </div>
@@ -321,7 +321,25 @@
     let code = String(p.evc);
     const remap = { "921":"2", "904":"2", "1":"160" };
     if (remap[code]) code = remap[code];
+    logLookup(name, code);
     curatedReady.then(() => show(name, code, p.bioregion, p.evc_bcs_desc, fallback));
+  }
+
+  // ---------- lookup log: same Google Form and fields as fmeg's logEVCLookup, so the
+  // demand dashboard counts tee-page lookups too (source "tee" or "tee-gs"). Disclosed on privacy.html.
+  function logLookup(name, code){
+    try {
+      const f = new URLSearchParams({
+        "entry.124085928": state.address || "Current location",
+        "entry.537784608": state.lat != null ? state.lat.toFixed(6) : "",
+        "entry.683705898": state.lon != null ? state.lon.toFixed(6) : "",
+        "entry.1602420653": code || "",
+        "entry.615207214": name || "",
+        "entry.200268520": /gardenerandson\.com$/.test(location.hostname) ? "tee-gs" : "tee"
+      });
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLScmuvklj5OJq7tJLLS2TCR8fRYoOh96WA_63a9YsGOsznLgdQ/formResponse",
+        { method: "POST", mode: "no-cors", body: f }).catch(() => {});
+    } catch(e){}
   }
 
   // ---------- reveal ----------
