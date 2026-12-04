@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wear a little of where you live — Find My Ecological Garden</title>
+<link rel="canonical" href="https://www.gardenerandson.com/tee/">
 <meta name="description" content="Type your address, discover the ecological vegetation class that grew there before 1750, and wear it on a tee.">
 <meta property="og:title" content="Wear a little of where you live.">
 <meta property="og:description" content="Discover what grew at your address before 1750, and wear it.">
@@ -462,6 +463,9 @@
     const slug = state.name.replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").toLowerCase();
     const date = new Date().toISOString().split("T")[0];
     const ref = `TEE_${slug}_SIZE-${state.size}_COLOUR-${state.colour}_EVC-${state.code}_DATE-${date}`;
+    // Remembered for the thank-you page Stripe sends buyers to (findmyecologicalgarden.com/tee/thanks/).
+    try { localStorage.setItem("tee-order", JSON.stringify({ name: state.name, code: state.code, colour: state.colour, size: state.size,
+      lat: state.lat, lon: state.lon, address: state.address, ts: Date.now() })); } catch(e){}
     const u = new URL(STRIPE_TEE); u.searchParams.set("client_reference_id", ref);
     window.location.href = u.toString();
   });

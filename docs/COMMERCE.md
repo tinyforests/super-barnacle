@@ -236,3 +236,7 @@ The "Then, grow it" section on `/tee/` captures email with the same consent word
 ### Separate Stripe product for the campaign tee (Dec 2026)
 
 `/tee/` now sells **My Ecological Garden Tee** (AS Colour Staple) through its own payment link, `https://buy.stripe.com/dRm28rfKV84Da3b9JZ5Vu05` ($55 + $13.90 "Printed to order and posted", 7–12 business days, custom confirmation message). The hemp tee link in `evc-fetch.js` is unchanged and still sells the Koa hemp tee on the main site. `tee/og.jpg` is the share image.
+
+### Thank-you page — `/tee/thanks/` (Dec 2026)
+
+The tee payment link redirects here after payment. Just before checkout, `/tee/` saves `{name, code, colour, size, lat, lon, address, ts}` to `localStorage["tee-order"]`; the thank-you page reads it (ignored after 24 hours) to show the buyer's shirt, a 1080×1920 Instagram story card drawn on a canvas (Web Share where supported, otherwise a download), and the plant-list unlock (`source: "tee-thanks"`). With nothing saved — including buyers who came from gardenerandson.com/tee, a different origin — it shows a general thank-you with a link to the plant finder. `noindex`.
