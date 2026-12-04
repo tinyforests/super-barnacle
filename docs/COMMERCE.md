@@ -232,3 +232,7 @@ If the payment link changes, update `STRIPE_TEE` at the top of the script in `te
 ### Tee page email unlock and handover (Dec 2026)
 
 The "Then, grow it" section on `/tee/` captures email with the same consent wording and Apps Script endpoint as `fmeg-gate.js` (`source: "tee"`), then sends the visitor to `/?evc=&name=&address=&lat=&lng=&source=tee&unlocked=1`. `handleURLParameters()` opens the modal straight away and `fmeg-gate.js` treats `unlocked=1` as already unlocked for that EVC, so the full list shows without a second ask. The same page is served at `gardenerandson.com/tee/`; it loads data and images from fmeg by absolute URL, so keep the two copies in step.
+
+### Separate Stripe product for the campaign tee (Dec 2026)
+
+`/tee/` now sells **My Ecological Garden Tee** (AS Colour Staple) through its own payment link, `https://buy.stripe.com/dRm28rfKV84Da3b9JZ5Vu05` ($55 + $13.90 "Printed to order and posted", 7–12 business days, custom confirmation message). The hemp tee link in `evc-fetch.js` is unchanged and still sells the Koa hemp tee on the main site. `tee/og.jpg` is the share image.
