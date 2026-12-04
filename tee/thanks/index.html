@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank you — Find My Ecological Garden</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://www.findmyecologicalgarden.com/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Stripe sends buyers here after payment. The tee page saves the order (EVC, colour, size)
+     in localStorage just before checkout; without it this page falls back to a general thank-you. */
+  :root{--green:#3d4535;--beige:#fff0dc;--beige-deep:#f7e8cf;--dark:#2f3928;--signal:#7C9A52;--signal-hover:#6A8544;--brass:#B49A63}
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--beige);color:var(--green);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  a{color:inherit}
+  section{padding:48px 0}
+  .top{padding-top:max(40px,env(safe-area-inset-top))}
+  .eyebrow{opacity:.75;margin-bottom:16px}
+  h1{font-family:"Abril Fatface",serif;font-weight:400;font-size:clamp(44px,12vw,72px);line-height:1;letter-spacing:-.01em}
+  .lede{margin-top:16px;font-family:"Fraunces",serif;font-size:22px;line-height:1.3}
+  h2{font-family:"Fraunces",serif;font-weight:600;font-size:28px;line-height:1.15;margin:8px 0 10px}
+  .stage{position:relative;margin:26px -8px 8px;aspect-ratio:1/1.05;background:var(--beige-deep)}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .print{position:absolute;left:50%;top:27%;transform:translateX(-50%);color:var(--ink,#fff1df)}
+  .print .tag{font-family:"IBM Plex Sans",sans-serif;font-weight:300;white-space:nowrap;line-height:1}
+  .print .name{font-family:"Abril Fatface",serif;line-height:1.02;letter-spacing:-.025em;white-space:nowrap}
+  .order{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid rgba(61,69,53,.2);border-bottom:1px solid rgba(61,69,53,.2);font-size:15px}
+  .steps{list-style:none;margin-top:22px;counter-reset:s}
+  .steps li{padding:14px 0 14px 34px;border-top:1px solid rgba(61,69,53,.15);position:relative}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:14px;font:500 13px "IBM Plex Mono";width:22px;height:22px;border:1px solid var(--green);display:grid;place-items:center}
+  .btn{display:block;width:100%;font:500 16px "IBM Plex Sans",sans-serif;padding:16px;border:1px solid var(--green);background:var(--green);color:var(--beige);cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--dark)}
+  .btn.ghost{background:transparent;color:var(--green)}
+  .btn.ghost:hover{background:var(--beige-deep)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .dark{background:var(--green);color:var(--beige)}
+  .dark .btn{background:var(--beige);color:var(--green);border-color:var(--beige)}
+  .dark .btn:hover{background:var(--beige-deep)}
+  .dark .btn.ghost{background:transparent;color:var(--beige);border-color:var(--beige)}
+  .dark .btn.ghost:hover{background:rgba(255,240,220,.08)}
+  .card-preview{display:block;width:62%;max-width:260px;margin:22px auto 18px;box-shadow:0 1px 0 rgba(255,240,220,.2)}
+  .row{display:flex;flex-direction:column;gap:10px}
+  .unlock{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+  .unlock input[type=email]{width:100%;font:400 17px "IBM Plex Sans",sans-serif;padding:15px 14px;border:1px solid var(--green);background:#fff;color:var(--green);outline:none}
+  .unlock input[type=email]:focus{box-shadow:0 0 0 3px rgba(124,154,82,.45)}
+  .unlock .hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
+  .unlock .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+  .unlock .consent input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--green)}
+  .fine{font-size:12px;opacity:.7}
+  .error{display:none;padding:10px 12px;border-left:3px solid var(--brass);background:var(--beige-deep);font-size:15px}
+  .note{font-size:14px;opacity:.75;margin-top:10px}
+  footer{padding:28px 0 40px;font-size:13px;opacity:.7}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<section class="top">
+  <div class="wrap">
+    <div class="eyebrow mono">Order received</div>
+    <h1>Thank you.</h1>
+    <p class="lede" id="lede">Your tee is being printed.</p>
+
+    <div id="shirt" hidden>
+      <div class="stage" id="stage">
+        <svg viewBox="0 0 1000 1050" aria-hidden="true">
+          <path id="tee" d="M360 70 C400 110 600 110 640 70 L820 140 L960 330 L840 410 L790 360 L790 1000 L210 1000 L210 360 L160 410 L40 330 L180 140 Z" fill="#355138" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+          <path d="M360 70 C400 110 600 110 640 70 C620 135 380 135 360 70 Z" fill="rgba(0,0,0,.12)"/>
+          <path d="M210 360 L210 1000 M790 360 L790 1000" stroke="rgba(0,0,0,.08)" stroke-width="2"/>
+        </svg>
+        <div class="print" id="print"><div class="tag" id="ptag">my ecological garden is:</div><div class="name" id="pname"></div></div>
+      </div>
+      <div class="order mono" id="order"></div>
+    </div>
+
+    <ol class="steps">
+      <li>Your receipt is on its way to your inbox from Stripe.</li>
+      <li>We print your tee to order in Melbourne, front and back.</li>
+      <li>It is posted to you within about 7–12 business days.</li>
+    </ol>
+    <p class="note">Any questions, write to us at <a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a>.</p>
+  </div>
+</section>
+
+<section class="dark" id="share" hidden>
+  <div class="wrap">
+    <div class="eyebrow mono">Share it</div>
+    <h2>Tell people what grew where you live.</h2>
+    <p>A card for your Instagram story, in the colour of your tee.</p>
+    <img class="card-preview" id="card-img" alt="Story card reading: my ecological garden is, followed by your plant community">
+    <div class="row">
+      <button class="btn" id="share-btn" type="button">Share to your story</button>
+      <a class="btn ghost" id="save-btn" download="my-ecological-garden.png">Save the image</a>
+    </div>
+  </div>
+</section>
+
+<section id="grow">
+  <div class="wrap">
+    <div class="eyebrow mono">Then, grow it</div>
+    <h2 id="grow-title">Bring your garden back.</h2>
+    <p id="grow-copy">Every canopy, mid-storey and ground-layer species that belongs to your ground. Enter your email and we will open your full plant list and send a copy to your inbox.</p>
+    <form class="unlock" id="unlock" novalidate>
+      <label class="mono" for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" inputmode="email">
+      <input type="text" class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" id="consent"><span id="consent-text"></span></label>
+      <div class="error" id="uerr"></div>
+      <button class="btn" id="unlock-btn" type="submit">Unlock my plant list</button>
+      <p class="fine">No selling, no sharing. Unsubscribe any time.</p>
+    </form>
+    <a class="btn" id="find-btn" href="https://www.findmyecologicalgarden.com/" hidden>Find my plant list</a>
+    <p style="margin-top:22px"><a class="btn ghost" href="https://ecologicalregistry.org/">When it is planted, enrol it on the Ecological Registry</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Gardener &amp; Son · Melbourne</span><span><a href="https://www.findmyecologicalgarden.com/privacy.html">Privacy</a></span></div>
+</footer>
+
+<script>
+{
+  const FMEG = "https://www.findmyecologicalgarden.com/";
+  const GATE_ENDPOINT = "https://script.google.com/macros/s/AKfycbxuOBcTHXM8yjnmLVRGcHCPAzFdbnmTcR34v-J3LLLk3Z4LIuL_xWtUD4i2HIhxqq0h/exec";
+  const CONSENT_TEXT = "Yes, email me my plant list and occasional field notes from Gardener & Son. I can unsubscribe any time.";
+  const COLOURS = {
+    "forest-green": { label: "Forest Green", hex: "#355138", ink: "#fff1df" },
+    "sand":         { label: "Sand",         hex: "#B1A187", ink: "#3d4535" },
+    "natural":      { label: "Natural",      hex: "#FBF7EE", ink: "#3d4535" }
+  };
+  const $ = id => document.getElementById(id);
+
+  // The order the tee page saved just before checkout; ignore anything older than a day.
+  let order = null;
+  try {
+    const o = JSON.parse(localStorage.getItem("tee-order") || "null");
+    if (o && o.name && o.code && Date.now() - (o.ts || 0) < 864e5) order = o;
+  } catch (e) {}
+
+  $("consent-text").textContent = CONSENT_TEXT;
+
+  if (!order) {
+    // General thank-you: no shirt, no share card; plant list via a fresh lookup.
+    $("unlock").hidden = true;
+    $("find-btn").hidden = false;
+    $("grow-copy").textContent = "Find the full indigenous plant list for your address, and when your garden is planted, enrol it on the Ecological Registry.";
+  } else {
+    const c = COLOURS[order.colour] || COLOURS["forest-green"];
+    $("lede").textContent = `Your ${order.name} is being printed.`;
+    $("grow-title").textContent = `Bring your ${order.name} back.`;
+
+    // Shirt
+    $("shirt").hidden = false;
+    $("tee").setAttribute("fill", c.hex);
+    $("print").style.setProperty("--ink", c.ink);
+    (order.name + ".").split(/\s+/).forEach(w => { const d = document.createElement("div"); d.textContent = w; $("pname").appendChild(d); });
+    const ord = $("order");
+    [`EVC ${order.code}`, c.label, order.size ? `Size ${order.size}` : ""].filter(Boolean).forEach(t => { const s = document.createElement("span"); s.textContent = t; ord.appendChild(s); });
+    const fit = () => {
+      const W = $("stage").clientWidth * 0.45, pn = $("pname");
+      let size = W * 0.205; pn.style.fontSize = size + "px";
+      const widest = Math.max(...[...pn.children].map(x => x.scrollWidth));
+      if (widest > W) pn.style.fontSize = (size * W / widest) + "px";
+      $("ptag").style.fontSize = (W * 0.044) + "px"; $("ptag").style.marginBottom = (W * 0.02) + "px";
+    };
+    requestAnimationFrame(fit); window.addEventListener("resize", fit);
+
+    // Story card: 1080×1920, shirt colour ground, same type as the print.
+    const ready = document.fonts ? Promise.all([
+      document.fonts.load('200px "Abril Fatface"'), document.fonts.load('300 40px "IBM Plex Sans"'), document.fonts.load('500 30px "IBM Plex Mono"')
+    ]).catch(() => {}) : Promise.resolve();
+    ready.then(() => {
+      const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+      const x = cv.getContext("2d");
+      x.fillStyle = c.hex; x.fillRect(0, 0, 1080, 1920);
+      x.fillStyle = c.ink; x.textBaseline = "alphabetic";
+      const words = (order.name + ".").split(/\s+/), L = 96, maxW = 1080 - 2 * L;
+      let size = 210; x.font = `${size}px "Abril Fatface"`;
+      const widest = Math.max(...words.map(w => x.measureText(w).width));
+      if (widest > maxW) size = Math.floor(size * maxW / widest);
+      x.font = `${size}px "Abril Fatface"`;
+      const lead = size * 1.02, blockH = 70 + lead * words.length;
+      let y = Math.round((1920 - blockH) / 2) + 40;
+      x.font = '300 44px "IBM Plex Sans"'; x.fillText("my ecological garden is:", L + 6, y);
+      y += 40 + size * 0.86;
+      x.font = `${size}px "Abril Fatface"`;
+      words.forEach(w => { x.fillText(w, L, y); y += lead; });
+      x.font = '500 30px "IBM Plex Mono"'; x.globalAlpha = 0.8;
+      x.fillText("WEAR A LITTLE OF WHERE YOU LIVE.", L, 1920 - 190);
+      x.fillText("FINDMYECOLOGICALGARDEN.COM/TEE", L, 1920 - 140);
+      x.globalAlpha = 1;
+      cv.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        $("card-img").src = url; $("save-btn").href = url;
+        $("share").hidden = false;
+        const file = new File([blob], "my-ecological-garden.png", { type: "image/png" });
+        const canShareFile = navigator.canShare && navigator.canShare({ files: [file] });
+        if (!canShareFile) { $("share-btn").hidden = true; $("save-btn").classList.remove("ghost"); }
+        $("share-btn").addEventListener("click", () => {
+          navigator.share({ files: [file], text: `My ecological garden is ${order.name}. findmyecologicalgarden.com/tee` }).catch(() => {});
+        });
+      }, "image/png");
+    });
+
+    // Plant list unlock: same capture and handover as the tee page.
+    let curated = null;
+    fetch(FMEG + "curated-plants.json").then(r => r.json()).then(d => curated = d.evcs).catch(() => {});
+    const flatPlants = () => {
+      const e = curated && curated[order.code], out = [];
+      (e && e.recommendations || []).forEach(l => l.plants.forEach(pl => {
+        const m = pl.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        out.push(m ? { layer: l.layer, name: m[1].trim(), common: m[2].trim() } : { layer: l.layer, name: pl, common: "" });
+      }));
+      return out;
+    };
+    $("unlock").addEventListener("submit", e => {
+      e.preventDefault();
+      const err = $("uerr"); err.style.display = "none";
+      const email = $("email").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Enter a valid email address."; err.style.display = "block"; $("email").focus(); return; }
+      if (!$("consent").checked) { err.textContent = "Please tick the box so we can send your list."; err.style.display = "block"; return; }
+      $("unlock-btn").disabled = true; $("unlock-btn").textContent = "Unlocking…";
+      const lat = typeof order.lat === "number" ? order.lat.toFixed(6) : "", lng = typeof order.lon === "number" ? order.lon.toFixed(6) : "";
+      const payload = {
+        email, website: $("website").value || "", address: order.address || "", lat, lng,
+        evc_code: order.code, evc_name: order.name, consent: true, consent_text: CONSENT_TEXT,
+        consent_timestamp: new Date().toISOString(), source: "tee-thanks", referrer: document.referrer || "",
+        page: location.href, plants: flatPlants()
+      };
+      const go = () => {
+        try { sessionStorage.setItem("fmeg-unlocked-" + order.code, "1"); } catch (e) {}
+        const u = new URL(FMEG);
+        u.searchParams.set("evc", order.code); u.searchParams.set("name", order.name);
+        if (order.address) u.searchParams.set("address", order.address);
+        if (lat) { u.searchParams.set("lat", lat); u.searchParams.set("lng", lng); }
+        u.searchParams.set("source", "tee-thanks"); u.searchParams.set("unlocked", "1");
+        location.href = u.toString();
+      };
+      const t = setTimeout(go, 1500);
+      fetch(GATE_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), keepalive: true })
+        .catch(() => {}).finally(() => { clearTimeout(t); go(); });
+    });
+  }
+}
+</script>
+</body>
+</html>

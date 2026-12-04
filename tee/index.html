@@ -462,6 +462,9 @@
     const slug = state.name.replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").toLowerCase();
     const date = new Date().toISOString().split("T")[0];
     const ref = `TEE_${slug}_SIZE-${state.size}_COLOUR-${state.colour}_EVC-${state.code}_DATE-${date}`;
+    // Remembered for the thank-you page Stripe sends buyers to (findmyecologicalgarden.com/tee/thanks/).
+    try { localStorage.setItem("tee-order", JSON.stringify({ name: state.name, code: state.code, colour: state.colour, size: state.size,
+      lat: state.lat, lon: state.lon, address: state.address, ts: Date.now() })); } catch(e){}
     const u = new URL(STRIPE_TEE); u.searchParams.set("client_reference_id", ref);
     window.location.href = u.toString();
   });
