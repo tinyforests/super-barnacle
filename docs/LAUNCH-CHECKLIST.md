@@ -61,7 +61,7 @@ Work through each section in order. For each item:
 - [ ] Verified by clicking on a device without Cloudflare (e.g., directly from GitHub Pages or the custom domain)
 
 ### 2.3 EVC detection — core flow
-- [ ] Address search works for a Melbourne suburban address (e.g., 2 Churchill Street Mont Albert)
+- [ ] Address search works for a Melbourne suburban address (e.g., 140 Auburn Road Hawthorn)
 - [ ] Address search correctly rejects a non-Victorian address (e.g., a Sydney address)
 - [ ] GPS geolocation works on mobile (HTTPS required — must test on `www.findmyecologicalgarden.com`, not `localhost`)
 - [ ] Address autocomplete returns results and selecting one triggers an EVC lookup
@@ -176,7 +176,7 @@ Work through each section in order. For each item:
 - [ ] `ecological-garden-kit.jpg` (fallback kit image) is compressed to under 100KB
 
 ### 6.3 Contact details
-- [ ] Studio address is current (2 Churchill Street, Mont Albert 3127)
+- [ ] Studio address is current (140 Auburn Road, Hawthorn 3122)
 - [ ] Phone number is current
 - [ ] Email address resolves correctly
 
