@@ -4,9 +4,13 @@ The plant-list email now gives each plant a separate **Buy plant** link in HTML
 and a purchase URL in the plain-text email. Names/photos retain their existing
 link to the reader's EVC result. The email remains a palette, not a stock list.
 
+The production Pages host is `plantsofplace.com`. The `.com.au` address only
+forwards its homepage and returns 404 for catalogue paths, so purchase links use
+the working canonical host. DNS was not changed.
+
 ## Destination contract
 
-`https://plantsofplace.com.au/catalogue.html?plant=<encoded scientific name>`
+`https://plantsofplace.com/catalogue.html?plant=<encoded scientific name>`
 
 The companion `tinyforests/plantsofplace` catalogue resolves the entire scientific
 name. Subspecies, varieties and qualifiers stay distinct. No recipient email,

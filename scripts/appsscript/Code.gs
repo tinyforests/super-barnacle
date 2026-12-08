@@ -32,7 +32,7 @@ var MAX_PLANTS = 120;                 // cap on plant lines accepted in payload
 // Companion catalogue resolves the full scientific name, including subspecies
 // and qualifiers. It owns availability; the email does not promise stock.
 // Deploy its catalogue.html route before enabling this email template.
-var PLANT_CATALOGUE_URL = 'https://plantsofplace.com.au/catalogue.html';
+var PLANT_CATALOGUE_URL = 'https://plantsofplace.com/catalogue.html';
 
 function plantCatalogueUrl(plant) {
   var name = String(plant && plant.name || '').trim();

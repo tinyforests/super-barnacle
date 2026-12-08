@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(root, 'scripts/appsscript/Code.gs'), 'utf8');
 const palette = JSON.parse(fs.readFileSync(path.join(root, 'curated-plants.json'), 'utf8'));
-const catalogue = 'https://plantsofplace.com.au/catalogue.html';
+const catalogue = 'https://plantsofplace.com/catalogue.html';
 
 function sandbox() {
   const sent = [];
