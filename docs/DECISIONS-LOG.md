@@ -3,7 +3,7 @@
 ## DEC-008 — Exact plant links from email to the catalogue
 
 **Date:** 2026-12-09
-**Status:** Prepared; coordinated catalogue/Apps Script release pending
+**Status:** Active; catalogue and Apps Script version 9 released and verified
 
 The email links to the Plants of Place `catalogue.html` route with only the
 encoded scientific name. The companion catalogue is generated from the email
