@@ -40,6 +40,17 @@ payload. It is not a botanical revalidation of the original recommendations.
 
 ## Coordinated release
 
+Released on 9 December 2026 after the public catalogue reached live hosted
+Stripe Checkout with the correct plant, GST and fulfilment rules. The email
+change merged in PR 13, commit `40e79273c574fdb0da12ac9c7e9a9cec2428f339`.
+The existing Apps Script web app is now immutable **version 9**; its public
+endpoint, `USER_DEPLOYING` execution and `ANYONE_ANONYMOUS` access are unchanged.
+A fresh version 9 download matches the reviewed code and original manifest
+byte for byte, and the public read-only health GET returns `ok: true`.
+No real email or live payment was submitted during release verification.
+
+For future coordinated releases:
+
 1. Publish the companion catalogue route and verify its real purchase flow.
 2. Sync its catalogue data using `scripts/sync-email-species.cjs` in that repo.
 3. Push `scripts/appsscript/Code.gs` to the existing Google Apps Script project
@@ -53,9 +64,11 @@ AUD4 for tubestock, AUD20 for 14cm pots and AUD16.95 flat postage per order.
 With 10% GST, customers pay AUD4.40, AUD22 and AUD18.65 respectively. Tubestock
 can be posted or collected; 14cm pots are Auburn pickup only. The
 companion catalogue handles payment and paid-preorder records in Counter.
-Apps Script CLI authentication was initially expired but a later read-only
-deployment check succeeded. The existing email endpoint is deployment version
-8. Do not deploy the email template while the catalogue route or purchase flow
+The original local Apps Script source was synced to version 9 only after its
+saved baseline hash matched, preventing a later local push from restoring the
+old template. Verified version 9 Code.js SHA256:
+`8939cbf4fdf5639c467fafa0bc93d8fe909f892ca4494814bfc74bb35a3f24d0`.
+Do not deploy future email changes while the catalogue route or purchase flow
 is unavailable.
 
 The email uses inline styles and table-based buttons for mail-client support;
