@@ -1,5 +1,17 @@
 # DECISIONS-LOG.md — Architectural Decisions
 
+## DEC-008 — Exact plant links from email to the catalogue
+
+**Date:** 2026-12-09
+**Status:** Prepared; coordinated catalogue/Apps Script release pending
+
+The email links to the Plants of Place `catalogue.html` route with only the
+encoded scientific name. The companion catalogue is generated from the email
+inventory, keeping taxonomic qualifiers intact. Availability and checkout are
+owned by the catalogue; no stock, price or customer details are embedded in email
+URLs. This avoids guessed product slugs and common-name matches. See
+`EMAIL-PLANT-PURCHASES.md` for export, testing and coordinated deployment.
+
 **Repo:** Find My Ecological Garden (`super-barnacle`)
 **Last updated:** May 2026
 
