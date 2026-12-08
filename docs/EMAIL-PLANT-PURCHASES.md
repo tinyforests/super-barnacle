@@ -44,8 +44,10 @@ payload. It is not a botanical revalidation of the original recommendations.
 4. Verify the HTML/plain-text template locally without sending messages, then
    verify a real email only to a recipient explicitly authorised for a test.
 
-Confirmed commerce rules: all plants can be preordered; tubestock is AUD4 with
-AUD16.95 flat postage, and 14cm pots are AUD20 for Auburn pickup only. The
+Confirmed commerce rules: all plants can be preordered. Prices before GST are
+AUD4 for tubestock, AUD20 for 14cm pots and AUD16.95 flat postage per order.
+With 10% GST, customers pay AUD4.40, AUD22 and AUD18.65 respectively. Tubestock
+can be posted or collected; 14cm pots are Auburn pickup only. The
 companion catalogue handles payment and paid-preorder records in Counter.
 Apps Script CLI authentication returned `invalid_rapt` during the read-only
 deployment check and must be renewed before release. Do not deploy the email
