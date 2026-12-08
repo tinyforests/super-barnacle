@@ -29,6 +29,17 @@ var FROM_NAME = 'Find My Ecological Garden';
 var REPLY_TO = 'hello@gardenerandson.com';   // update if needed
 var MAX_PLANTS = 120;                 // cap on plant lines accepted in payload
 
+// Companion catalogue resolves the full scientific name, including subspecies
+// and qualifiers. It owns availability; the email does not promise stock.
+// Deploy its catalogue.html route before enabling this email template.
+var PLANT_CATALOGUE_URL = 'https://plantsofplace.com/catalogue.html';
+
+function plantCatalogueUrl(plant) {
+  var name = String(plant && plant.name || '').trim();
+  // Never accept a purchase URL or customer details from the submitted payload.
+  return name ? PLANT_CATALOGUE_URL + '?plant=' + encodeURIComponent(name) : '';
+}
+
 function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
@@ -144,9 +155,11 @@ function sendPlantList(row, plants) {
 
   // Plain-text fallback (accessibility + clients that block HTML).
   var lines = plants.map(function (pl) {
-    return pl.layer
+    var line = pl.layer
       ? pl.layer.toUpperCase() + '  ·  ' + pl.name + (pl.common ? ' — ' + pl.common : '')
       : pl.name + (pl.common ? ' — ' + pl.common : '');
+    var productUrl = plantCatalogueUrl(pl);
+    return line + (productUrl ? '\n  Buy at Plants of Place: ' + productUrl : '');
   });
 
   var body =
@@ -156,6 +169,7 @@ function sendPlantList(row, plants) {
     'EVC: ' + evc + (row.evcCode ? ' (' + row.evcCode + ')' : '') + '\n' +
     (row.address ? 'Address: ' + row.address + '\n' : '') +
     '\nYOUR INDIGENOUS PLANT PALETTE\n\n' +
+    'Check sizes and availability at Plants of Place using the links below.\n\n' +
     lines.join('\n') +
     '\n\n——————————————————————————————\n' +
     'These species belong to your ground — grown in step with your soils,\n' +
@@ -280,12 +294,15 @@ function buildHtmlEmail(row, evc, plants, available) {
   var RULE = 'rgba(61,69,53,0.14)';
   var SERIF = "'Abril Fatface', Georgia, 'Times New Roman', serif";
   var BODYSERIF = "Georgia, 'Times New Roman', serif";
-  var SANS = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+  // Compact email-safe fallback stack: these inline styles repeat per plant.
+  // Keeping the largest palette small avoids email-client message clipping.
+  var SANS = "'IBM Plex Sans',Arial,sans-serif";
   var MONO = "'IBM Plex Mono', 'Courier New', Courier, monospace";
   var REGISTRY_URL = 'https://ecologicalregistry.org';
 
   // Deep link back to this reader's EVC result on the site (re-opens the
-  // full palette + kit + registry). Every plant row links here.
+  // full palette + kit + registry). Plant names and photos keep this context;
+  // the separate purchase button opens that taxon in the companion catalogue.
   var resultUrl = SITE + '/?evc=' + encodeURIComponent(row.evcCode || '') +
     '&name=' + encodeURIComponent(evc);
 
@@ -304,7 +321,7 @@ function buildHtmlEmail(row, evc, plants, available) {
 
   out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + BEIGE + ';">');
   out.push('<tr><td align="center" style="padding:32px 16px;">');
-  out.push('<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:' + BEIGE + ';">');
+  out.push('<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:' + BEIGE + ';">');
 
   // Masthead
   out.push('<tr><td style="padding:0 8px 16px 8px;border-bottom:1px solid ' + GREEN + ';">' +
@@ -324,6 +341,7 @@ function buildHtmlEmail(row, evc, plants, available) {
 
   // Palette label
   out.push('<tr><td style="padding:26px 8px 4px 8px;font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + GREEN + ';">Your indigenous plant palette</td></tr>');
+  out.push('<tr><td style="padding:4px 8px 16px 8px;font-family:' + SANS + ';font-size:13px;line-height:1.5;color:' + MUTED + ';">Check sizes and availability at Plants of Place using the buttons below.</td></tr>');
 
   // Layers — each rendered as a tinted band that deepens from a pale
   // canopy at the top to a soft green ground layer at the bottom,
@@ -347,9 +365,17 @@ function buildHtmlEmail(row, evc, plants, available) {
       var slug = plantSlug(pl);
       var hasImg = available && available[slug];
       if (hasImg) showedThumb = true;
+      var productUrl = plantCatalogueUrl(pl);
+      // Email clients need inline styles and a table-backed button. Keeping it
+      // below the name leaves room for long botanical names on small screens.
+      var buyButton = productUrl
+        ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;"><tr><td bgcolor="' + GREEN + '">' +
+          '<a href="' + esc(productUrl) + '" aria-label="' + esc('Buy ' + pl.name + ' at Plants of Place') + '" style="display:inline-block;padding:12px 15px;border-radius:0;font:13px/20px ' + SANS + ';color:' + BEIGE + ';text-decoration:none;">Buy plant &rarr;</a>' +
+          '</td></tr></table>'
+        : '';
 
-      var sci = '<span style="font-family:' + BODYSERIF + ';font-style:italic;font-size:15px;color:' + GREEN + ';">' + esc(pl.name) + '</span>';
-      var common = pl.common ? '<span style="font-family:' + SANS + ';font-size:13px;color:' + MUTED + ';">&nbsp; ' + esc(pl.common) + '</span>' : '';
+      var sci = '<span style="font:italic 15px ' + BODYSERIF + ';color:' + GREEN + ';">' + esc(pl.name) + '</span>';
+      var common = pl.common ? '<span style="font:13px ' + SANS + ';color:' + MUTED + ';">&nbsp; ' + esc(pl.common) + '</span>' : '';
 
       var thumbCell = hasImg
         ? '<a href="' + resultUrl + '" style="text-decoration:none;"><img src="' + SITE + '/images/plants/' + slug + '.jpg" width="44" height="44" alt="' + esc(pl.common || pl.name) + '" style="display:block;width:44px;height:44px;object-fit:cover;border:0;border-radius:0;"></a>'
@@ -357,7 +383,7 @@ function buildHtmlEmail(row, evc, plants, available) {
 
       out.push('<tr>' +
         '<td valign="middle" width="44" style="width:44px;padding:8px 12px 8px 0;' + border + '">' + thumbCell + '</td>' +
-        '<td valign="middle" style="padding:9px 0;' + border + '"><a href="' + resultUrl + '" style="text-decoration:none;">' + sci + common + '</a></td>' +
+        '<td valign="middle" style="padding:9px 0;' + border + '"><a href="' + resultUrl + '" style="text-decoration:none;">' + sci + common + '</a>' + buyButton + '</td>' +
         '</tr>');
     }
     out.push('</table></td></tr></table></td></tr>');
