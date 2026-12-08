@@ -49,9 +49,10 @@ AUD4 for tubestock, AUD20 for 14cm pots and AUD16.95 flat postage per order.
 With 10% GST, customers pay AUD4.40, AUD22 and AUD18.65 respectively. Tubestock
 can be posted or collected; 14cm pots are Auburn pickup only. The
 companion catalogue handles payment and paid-preorder records in Counter.
-Apps Script CLI authentication returned `invalid_rapt` during the read-only
-deployment check and must be renewed before release. Do not deploy the email
-template while the catalogue route or purchase flow is unavailable.
+Apps Script CLI authentication was initially expired but a later read-only
+deployment check succeeded. The existing email endpoint is deployment version
+8. Do not deploy the email template while the catalogue route or purchase flow
+is unavailable.
 
 The email uses inline styles and table-based buttons for mail-client support;
 the website's CSS-class-only convention does not apply to generated email HTML.
