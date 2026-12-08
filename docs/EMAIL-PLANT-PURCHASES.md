@@ -44,11 +44,12 @@ payload. It is not a botanical revalidation of the original recommendations.
 4. Verify the HTML/plain-text template locally without sending messages, then
    verify a real email only to a recipient explicitly authorised for a test.
 
-Current release dependencies: individual-plant pot sizes, prices and stock or
-preorder rules are awaiting the business decision; Stripe presently has only
-kit/tee products. Apps Script CLI authentication returned `invalid_rapt` during
-the read-only deployment check and must be renewed before release. Do not deploy
-the email template while the catalogue route or purchase flow is unavailable.
+Confirmed commerce rules: all plants can be preordered; tubestock is AUD4 with
+AUD16.95 flat postage, and 14cm pots are AUD20 for Auburn pickup only. The
+companion catalogue handles payment and paid-preorder records in Counter.
+Apps Script CLI authentication returned `invalid_rapt` during the read-only
+deployment check and must be renewed before release. Do not deploy the email
+template while the catalogue route or purchase flow is unavailable.
 
 The email uses inline styles and table-based buttons for mail-client support;
 the website's CSS-class-only convention does not apply to generated email HTML.
