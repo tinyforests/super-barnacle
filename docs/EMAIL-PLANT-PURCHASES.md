@@ -43,9 +43,12 @@ payload. It is not a botanical revalidation of the original recommendations.
 Released on 9 December 2026 after the public catalogue reached live hosted
 Stripe Checkout with the correct plant, GST and fulfilment rules. The email
 change merged in PR 13, commit `40e79273c574fdb0da12ac9c7e9a9cec2428f339`.
-The existing Apps Script web app is now immutable **version 9**; its public
+The initial purchase-link release used Apps Script version 9. The approved
+right-aligned Signal Green styling followed in [PR 15](https://github.com/tinyforests/super-barnacle/pull/15),
+merge commit `66b06304094e0959e6be951721a4fd4b97ba3aeb`, on the same day.
+The existing Apps Script web app is now immutable **version 10**; its public
 endpoint, `USER_DEPLOYING` execution and `ANYONE_ANONYMOUS` access are unchanged.
-A fresh version 9 download matches the reviewed code and original manifest
+A fresh version 10 download and HEAD match the reviewed code and original manifest
 byte for byte, and the public read-only health GET returns `ok: true`.
 No real email or live payment was submitted during release verification.
 
@@ -64,10 +67,12 @@ AUD4 for tubestock, AUD20 for 14cm pots and AUD16.95 flat postage per order.
 With 10% GST, customers pay AUD4.40, AUD22 and AUD18.65 respectively. Tubestock
 can be posted or collected; 14cm pots are Auburn pickup only. The
 companion catalogue handles payment and paid-preorder records in Counter.
-The original local Apps Script source was synced to version 9 only after its
-saved baseline hash matched, preventing a later local push from restoring the
-old template. Verified version 9 Code.js SHA256:
-`8939cbf4fdf5639c467fafa0bc93d8fe909f892ca4494814bfc74bb35a3f24d0`.
+The original local Apps Script source was synced to version 10 only after its
+saved version 9 baseline hash matched, preventing a later local push from restoring
+the old template. Verified version 10 Code.js SHA256:
+`f8df0b8b125eb8cc2689493ba7c41a910d0456fffd8ad803b2fb4a8291a8a8b9`.
+Unchanged manifest SHA256:
+`95329080a202121b224e2edb124630357a5bb8f466185b73c50dda8b1accee16`.
 Do not deploy future email changes while the catalogue route or purchase flow
 is unavailable.
 
@@ -76,12 +81,13 @@ the website's CSS-class-only convention does not apply to generated email HTML.
 
 ## Right-aligned purchase buttons
 
-The next template revision uses canonical Signal Green (`#7C9A52`, from
+The template uses canonical Signal Green (`#7C9A52`, from
 `assets/brand.css`) for each purchase button. Black text provides 6.60:1 contrast
 at the existing small button size. The button retains a 44px tap height and its
 own right-aligned table row, so long botanical names keep their available width
 on narrow screens. Plant names, photos and their EVC destinations are unchanged.
 The maximum supported palette with a worst-case escaped address is 94,918 bytes,
 below the existing 95,000-byte regression limit and Gmail's approximate clipping
-threshold. This visual revision is prepared for review; version 9 remains live
-until the existing Apps Script deployment is explicitly updated.
+threshold. Desktop (700px) and mobile (390px) previews were visually approved;
+all seven mocked email checks passed before the version 10 release. Verification
+used source/manifest comparisons and a read-only health GET, without sending email.
