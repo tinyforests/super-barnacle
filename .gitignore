@@ -3,3 +3,6 @@
 
 # Local build/scrape logs
 scripts/*.log
+
+# Local render-test dependencies
+test/node_modules/

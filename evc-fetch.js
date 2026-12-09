@@ -513,25 +513,6 @@ function processEVCResults(data, lat, lon) {
   displayModal(name, p.evc_bcs_desc, p.bioregion, code, lat, lon, isUrbanFallback);
 }
 
-function checkPlantImage(plantName) {
-  return new Promise((resolve) => {
-    let nameForImage = plantName;
-    const commonNameMatch = plantName.match(/\(([^)]+)\)/);
-    if (commonNameMatch) {
-      nameForImage = commonNameMatch[1].trim();
-    }
-    
-    const imageName = nameForImage.toLowerCase()
-      .replace(/\s+/g, '-')
-      .replace(/['']/g, '');
-    
-    const img = new Image();
-    img.onload = () => resolve({ exists: true, url: `images/plants/${imageName}.jpg` });
-    img.onerror = () => resolve({ exists: false, url: null });
-    img.src = `images/plants/${imageName}.jpg`;
-  });
-}
-
 function getKitDetails(evcName) {
   const kits = {
     'Coast Banksia Woodland': {
@@ -984,19 +965,13 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
 
               byLayer[layerName].forEach(async (p) => {
                 const plantStr = p.name + (p.common ? ' (' + p.common + ')' : '');
-                const item = document.createElement("li");
-                item.style.padding = "8px 12px";
-                item.style.borderBottom = "1px solid #e2e8f0";
-                item.style.fontSize = "14px";
-                item.style.display = "flex";
-                item.style.alignItems = "center";
-                item.style.justifyContent = "flex-start";
-                item.style.gap = "12px";
-                item.style.position = "relative";
-                item.style.overflow = "visible";
-
-                const imageCheck = await checkPlantImage(plantStr);
-                const thumbSize = window.innerWidth <= 768 ? 40 : 48;
+                const item = FMEGPlants.createRow(p);
+                // Publish names/actions immediately, in palette order. Images
+                // may load later or be unavailable without hiding the plant.
+                list.appendChild(item);
+                const thumbSlot = item.querySelector('.fmeg-plant-image');
+                const imageCheck = await FMEGPlants.checkImage(p);
+                const thumbSize = 44;
 
                 if (imageCheck.exists) {
                   // Inline thumbnail shown in the modal, enlarges on hover
@@ -1013,7 +988,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
                   thumb.style.borderRadius = "0";
                   thumb.style.cursor = "pointer";
                   thumb.style.transition = "transform 0.3s";
-                  item.appendChild(thumb);
+                  thumbSlot.replaceChildren(thumb);
 
                   const tooltip = document.createElement("div");
                   tooltip.className = "plant-image-tooltip";
@@ -1059,22 +1034,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
                     thumb.style.transform = "scale(1)";
                     tooltip.style.display = "none";
                   });
-                } else {
-                  // Reserve the thumbnail column so plant names stay aligned
-                  const spacer = document.createElement("span");
-                  spacer.style.width = thumbSize + "px";
-                  spacer.style.height = thumbSize + "px";
-                  spacer.style.flex = "0 0 auto";
-                  spacer.style.display = "block";
-                  item.appendChild(spacer);
                 }
-
-                const nameSpan = document.createElement("span");
-                nameSpan.textContent = plantStr;
-                nameSpan.style.flex = "1";
-                item.appendChild(nameSpan);
-
-                list.appendChild(item);
               });
 
               layerDiv.appendChild(list);

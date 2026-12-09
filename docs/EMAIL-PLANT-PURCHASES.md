@@ -46,9 +46,11 @@ change merged in PR 13, commit `40e79273c574fdb0da12ac9c7e9a9cec2428f339`.
 The initial purchase-link release used Apps Script version 9. The approved
 right-aligned Signal Green styling followed in [PR 15](https://github.com/tinyforests/super-barnacle/pull/15),
 merge commit `66b06304094e0959e6be951721a4fd4b97ba3aeb`, on the same day.
-The existing Apps Script web app is now immutable **version 10**; its public
+The subsequent image/name alignment was released in [PR 17](https://github.com/tinyforests/super-barnacle/pull/17),
+merge commit `5b625ffecb62d76eed0483a64b3a04384e41fd99`.
+The existing Apps Script web app is now immutable **version 11**; its public
 endpoint, `USER_DEPLOYING` execution and `ANYONE_ANONYMOUS` access are unchanged.
-A fresh version 10 download and HEAD match the reviewed code and original manifest
+A fresh version 11 download and HEAD match the reviewed code and original manifest
 byte for byte, and the public read-only health GET returns `ok: true`.
 No real email or live payment was submitted during release verification.
 
@@ -67,10 +69,10 @@ AUD4 for tubestock, AUD20 for 14cm pots and AUD16.95 flat postage per order.
 With 10% GST, customers pay AUD4.40, AUD22 and AUD18.65 respectively. Tubestock
 can be posted or collected; 14cm pots are Auburn pickup only. The
 companion catalogue handles payment and paid-preorder records in Counter.
-The original local Apps Script source was synced to version 10 only after its
-saved version 9 baseline hash matched, preventing a later local push from restoring
-the old template. Verified version 10 Code.js SHA256:
-`f8df0b8b125eb8cc2689493ba7c41a910d0456fffd8ad803b2fb4a8291a8a8b9`.
+The original local Apps Script source was synced to version 11 only after its
+saved version 10 baseline hash matched, preventing a later local push from restoring
+the old template. Verified version 11 Code.js SHA256:
+`80dc8861cbdba574442f3a2aff61a21db5611852c7e7f7c10635883c86b52f59`.
 Unchanged manifest SHA256:
 `95329080a202121b224e2edb124630357a5bb8f466185b73c50dda8b1accee16`.
 Do not deploy future email changes while the catalogue route or purchase flow
@@ -89,10 +91,23 @@ on narrow screens. Plant names, photos and their EVC destinations are unchanged.
 The maximum supported palette with a worst-case escaped address is 92,366 bytes,
 below the existing 95,000-byte regression limit and Gmail's approximate clipping
 threshold. Desktop (700px) and mobile (390px) previews were visually approved;
-all seven mocked email checks passed before the version 10 release. Verification
+all seven mocked email checks passed before the version 11 release. Verification
 used source/manifest comparisons and a read-only health GET, without sending email.
 
-The follow-up alignment revision keeps each thumbnail and botanical name in the
+The alignment revision keeps each thumbnail and botanical name in the
 same vertically centred row, with the buy button in a separate full-width row
-below. The thumbnail no longer spans both rows. This revision is staged for
-visual review; immutable version 10 remains live until its approved replacement.
+below. The thumbnail no longer spans both rows. Immutable version 11 is live.
+
+## Online plant results
+
+The address-result modal and Explore modal share `plant-results.js` and
+`assets/plant-results.css`. Each plant has the same precise catalogue link,
+Signal Green button and aligned 44px image/name row. Images load independently,
+so missing or slow photos do not hide actions or reorder the palette. Address
+results keep the existing email unlock boundary and image hover previews.
+Purchase links omit recipient details and use `referrerpolicy="no-referrer"`.
+
+Run `npm ci --prefix test` and `npm test --prefix test` for the actual online
+renderer/link checks and existing email checks. Both online renderers cover all
+999 palette occurrences. The v4 service worker precaches the exact versioned
+static assets, while EVC/address query URLs remain network-only.
