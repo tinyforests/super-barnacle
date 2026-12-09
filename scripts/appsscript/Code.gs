@@ -370,7 +370,7 @@ function buildHtmlEmail(row, evc, plants, available) {
       // A separate, right-aligned row preserves botanical-name width on mobile.
       // Signal Green needs black text here for 6.60:1 small-text contrast.
       var buyButton = productUrl
-        ? '<tr><td align="right" style="padding:0 0 9px;' + border + '"><table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + SIGNAL + '">' +
+        ? '<tr><td colspan="2" align="right" style="padding:0 0 9px;' + border + '"><table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + SIGNAL + '">' +
           '<a href="' + esc(productUrl) + '" aria-label="' + esc('Buy ' + pl.name + ' at Plants of Place') + '" style="display:inline-block;padding:12px 15px;border-radius:0;font:13px/20px ' + SANS + ';color:#000;text-decoration:none;">Buy plant &rarr;</a>' +
           '</td></tr></table></td></tr>'
         : '';
@@ -383,7 +383,7 @@ function buildHtmlEmail(row, evc, plants, available) {
         : '<span style="display:block;width:44px;height:44px;"></span>';
 
       out.push('<tr>' +
-        '<td' + (productUrl ? ' rowspan="2"' : '') + ' valign="middle" width="44" style="width:44px;padding:8px 12px 8px 0;' + border + '">' + thumbCell + '</td>' +
+        '<td valign="middle" width="44" style="width:44px;padding:8px 12px 8px 0;' + (productUrl ? '' : border) + '">' + thumbCell + '</td>' +
         '<td valign="middle" style="padding:9px 0;' + (productUrl ? '' : border) + '"><a href="' + resultUrl + '" style="text-decoration:none;">' + sci + common + '</a></td>' +
         '</tr>' + buyButton);
     }
