@@ -73,3 +73,15 @@ is unavailable.
 
 The email uses inline styles and table-based buttons for mail-client support;
 the website's CSS-class-only convention does not apply to generated email HTML.
+
+## Right-aligned purchase buttons
+
+The next template revision uses canonical Signal Green (`#7C9A52`, from
+`assets/brand.css`) for each purchase button. Black text provides 6.60:1 contrast
+at the existing small button size. The button retains a 44px tap height and its
+own right-aligned table row, so long botanical names keep their available width
+on narrow screens. Plant names, photos and their EVC destinations are unchanged.
+The maximum supported palette with a worst-case escaped address is 94,918 bytes,
+below the existing 95,000-byte regression limit and Gmail's approximate clipping
+threshold. This visual revision is prepared for review; version 9 remains live
+until the existing Apps Script deployment is explicitly updated.
