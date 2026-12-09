@@ -17,6 +17,7 @@
   
   <!-- Brand + Leaflet CSS -->
   <link rel="stylesheet" href="/assets/brand.css">
+  <link rel="stylesheet" href="/assets/plant-results.css?v=20261209">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <style>
@@ -475,6 +476,7 @@
   </div>
 
   <!-- Scripts -->
+  <script src="plant-results.js?v=20261209"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
   
@@ -762,12 +764,9 @@
           list.style.padding = '0';
           
           layer.plants.forEach(plant => {
-            const item = document.createElement('li');
-            item.textContent = plant;
-            item.style.padding = '8px 12px';
-            item.style.borderBottom = '1px solid #e2e8f0';
-            item.style.fontSize = '14px';
+            const item = FMEGPlants.createRow(plant);
             list.appendChild(item);
+            FMEGPlants.loadThumbnail(item, plant);
           });
           
           layerDiv.appendChild(list);

@@ -1,5 +1,12 @@
-const CACHE_NAME = 'ecological-garden-v3';
+const CACHE_NAME = 'ecological-garden-v4';
 const BASE_PATH = '';
+// Only these exact, versioned static assets may use the offline cache.
+// EVC/address and other query-bearing requests must still reach the network.
+const versionedStaticAssets = [
+  `${BASE_PATH}/evc-fetch.js?v=20261209`,
+  `${BASE_PATH}/plant-results.js?v=20261209`,
+  `${BASE_PATH}/assets/plant-results.css?v=20261209`
+];
 
 const urlsToCache = [
   `${BASE_PATH}/`,
@@ -9,6 +16,9 @@ const urlsToCache = [
   `${BASE_PATH}/about.html`,
   `${BASE_PATH}/contact.html`,
   `${BASE_PATH}/evc-fetch.js`,
+  `${BASE_PATH}/plant-results.js`,
+  `${BASE_PATH}/assets/plant-results.css`,
+  ...versionedStaticAssets,
   `${BASE_PATH}/curated-plants.json`,
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
@@ -28,10 +38,12 @@ self.addEventListener('install', (event) => {
 
 // Fetch event - serve from cache, fallback to network
 self.addEventListener('fetch', (event) => {
-  // Never serve cached response for URLs with query parameters — they carry
-  // EVC/address state that must reach the page fresh
+  // Query-bearing pages can carry private EVC/address state. The narrow static
+  // allowlist keeps versioned scripts/styles offline without caching that state.
   const url = new URL(event.request.url);
-  if (url.search) {
+  const versionedStatic = event.request.method === 'GET' && url.origin === self.location.origin &&
+    versionedStaticAssets.includes(url.pathname + url.search);
+  if (url.search && !versionedStatic) {
     event.respondWith(fetch(event.request));
     return;
   }

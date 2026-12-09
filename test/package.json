@@ -1,0 +1,6 @@
+{
+  "name": "fmeg-render-tests",
+  "private": true,
+  "scripts": { "test": "node online-plants.test.js && node ../scripts/test-email-purchases.mjs" },
+  "devDependencies": { "jsdom": "26.1.0" }
+}
