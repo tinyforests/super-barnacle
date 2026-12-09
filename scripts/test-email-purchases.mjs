@@ -187,7 +187,7 @@ if (previewIndex !== -1) {
   const { context, sent } = sandbox();
   context.sendPlantList(exampleRow, context.sanitisePlants(flatten(palette.evcs['55'])));
   let html = sent[0][3].htmlBody;
-  const banner = '<div style="padding:12px 20px;background:#3d4535;color:#fff0dc;font:13px Arial,sans-serif;text-align:center;">Preview only · no email has been sent · catalogue links become available after deployment</div>';
+  const banner = '<div style="padding:12px 20px;background:#3d4535;color:#fff0dc;font:13px Arial,sans-serif;text-align:center;">Preview only · no email has been sent · right-aligned Signal Green buy buttons</div>';
   html = html.replace(/(<body[^>]*>)/, '$1' + banner);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.writeFileSync(destination, html);

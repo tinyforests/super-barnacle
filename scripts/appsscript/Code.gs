@@ -290,6 +290,7 @@ function buildHtmlEmail(row, evc, plants, available) {
   var GREEN = '#3d4535';
   var BEIGE = '#fff0dc';
   var ACCENT = '#a8c285';
+  var SIGNAL = '#7C9A52'; // Canonical CTA token from assets/brand.css.
   var MUTED = '#6b7263';
   var RULE = 'rgba(61,69,53,0.14)';
   var SERIF = "'Abril Fatface', Georgia, 'Times New Roman', serif";
@@ -366,12 +367,12 @@ function buildHtmlEmail(row, evc, plants, available) {
       var hasImg = available && available[slug];
       if (hasImg) showedThumb = true;
       var productUrl = plantCatalogueUrl(pl);
-      // Email clients need inline styles and a table-backed button. Keeping it
-      // below the name leaves room for long botanical names on small screens.
+      // A separate, right-aligned row preserves botanical-name width on mobile.
+      // Signal Green needs black text here for 6.60:1 small-text contrast.
       var buyButton = productUrl
-        ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;"><tr><td bgcolor="' + GREEN + '">' +
-          '<a href="' + esc(productUrl) + '" aria-label="' + esc('Buy ' + pl.name + ' at Plants of Place') + '" style="display:inline-block;padding:12px 15px;border-radius:0;font:13px/20px ' + SANS + ';color:' + BEIGE + ';text-decoration:none;">Buy plant &rarr;</a>' +
-          '</td></tr></table>'
+        ? '<tr><td align="right" style="padding:0 0 9px;' + border + '"><table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + SIGNAL + '">' +
+          '<a href="' + esc(productUrl) + '" aria-label="' + esc('Buy ' + pl.name + ' at Plants of Place') + '" style="display:inline-block;padding:12px 15px;border-radius:0;font:13px/20px ' + SANS + ';color:#000;text-decoration:none;">Buy plant &rarr;</a>' +
+          '</td></tr></table></td></tr>'
         : '';
 
       var sci = '<span style="font:italic 15px ' + BODYSERIF + ';color:' + GREEN + ';">' + esc(pl.name) + '</span>';
@@ -382,9 +383,9 @@ function buildHtmlEmail(row, evc, plants, available) {
         : '<span style="display:block;width:44px;height:44px;"></span>';
 
       out.push('<tr>' +
-        '<td valign="middle" width="44" style="width:44px;padding:8px 12px 8px 0;' + border + '">' + thumbCell + '</td>' +
-        '<td valign="middle" style="padding:9px 0;' + border + '"><a href="' + resultUrl + '" style="text-decoration:none;">' + sci + common + '</a>' + buyButton + '</td>' +
-        '</tr>');
+        '<td' + (productUrl ? ' rowspan="2"' : '') + ' valign="middle" width="44" style="width:44px;padding:8px 12px 8px 0;' + border + '">' + thumbCell + '</td>' +
+        '<td valign="middle" style="padding:9px 0;' + (productUrl ? '' : border) + '"><a href="' + resultUrl + '" style="text-decoration:none;">' + sci + common + '</a></td>' +
+        '</tr>' + buyButton);
     }
     out.push('</table></td></tr></table></td></tr>');
   }
