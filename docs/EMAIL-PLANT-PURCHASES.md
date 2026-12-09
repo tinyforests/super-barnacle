@@ -86,8 +86,13 @@ The template uses canonical Signal Green (`#7C9A52`, from
 at the existing small button size. The button retains a 44px tap height and its
 own right-aligned table row, so long botanical names keep their available width
 on narrow screens. Plant names, photos and their EVC destinations are unchanged.
-The maximum supported palette with a worst-case escaped address is 94,918 bytes,
+The maximum supported palette with a worst-case escaped address is 92,366 bytes,
 below the existing 95,000-byte regression limit and Gmail's approximate clipping
 threshold. Desktop (700px) and mobile (390px) previews were visually approved;
 all seven mocked email checks passed before the version 10 release. Verification
 used source/manifest comparisons and a read-only health GET, without sending email.
+
+The follow-up alignment revision keeps each thumbnail and botanical name in the
+same vertically centred row, with the buy button in a separate full-width row
+below. The thumbnail no longer spans both rows. This revision is staged for
+visual review; immutable version 10 remains live until its approved replacement.
