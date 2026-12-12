@@ -65,8 +65,8 @@ For future coordinated releases:
    verify a real email only to a recipient explicitly authorised for a test.
 
 Confirmed commerce rules: all plants can be preordered. Prices before GST are
-AUD4 for tubestock, AUD20 for 14cm pots and AUD16.95 flat postage per order.
-With 10% GST, customers pay AUD4.40, AUD22 and AUD18.65 respectively. Tubestock
+AUD4 for tubestock and AUD20 for 14cm pots, or AUD4.40 and AUD22 with 10% GST.
+Flat postage is now AUD13.95 per order including GST. Tubestock
 can be posted or collected; 14cm pots are Auburn pickup only. The
 companion catalogue handles payment and paid-preorder records in Counter.
 The original local Apps Script source was synced to version 11 only after its
@@ -85,29 +85,32 @@ the website's CSS-class-only convention does not apply to generated email HTML.
 
 The template uses canonical Signal Green (`#7C9A52`, from
 `assets/brand.css`) for each purchase button. Black text provides 6.60:1 contrast
-at the existing small button size. The button retains a 44px tap height and its
-own right-aligned table row, so long botanical names keep their available width
-on narrow screens. Plant names, photos and their EVC destinations are unchanged.
-The maximum supported palette with a worst-case escaped address is 92,366 bytes,
-below the existing 95,000-byte regression limit and Gmail's approximate clipping
-threshold. Desktop (700px) and mobile (390px) previews were visually approved;
-all seven mocked email checks passed before the version 11 release. Verification
-used source/manifest comparisons and a read-only health GET, without sending email.
+at the existing small button size. The button retains a 44px tap height. Plant
+names, photos and their EVC destinations are unchanged. Immutable version 11
+remains the last verified live email release; its name/image alignment and
+separate button row were visually checked at 700px and 390px before release.
 
-The alignment revision keeps each thumbnail and botanical name in the
-same vertically centred row, with the buy button in a separate full-width row
-below. The thumbnail no longer spans both rows. Immutable version 11 is live.
+The 13 December compact revision is prepared for visual review and deployment.
+Each plant uses one table row: a 44px thumbnail, a wrapping botanical/common-name
+cell and a right-aligned purchase button. All three cells are vertically centred,
+with 6px vertical padding, so the button no longer adds a separate row of space.
+The maximum supported palette with a worst-case escaped address is 94,046 bytes,
+below the existing 95,000-byte regression limit and Gmail's approximate clipping
+threshold. All seven mocked email checks pass. This revision has not sent a test
+email. A fresh Apps Script HEAD/version/manifest drift check is required before
+publishing it to the existing deployment.
 
 ## Online plant results
 
 The address-result modal and Explore modal share `plant-results.js` and
 `assets/plant-results.css`. Each plant has the same precise catalogue link,
-Signal Green button and aligned 44px image/name row. Images load independently,
+Signal Green button and compact three-column row with a 44px image, wrapping
+name and 44px-tall purchase button. Images load independently,
 so missing or slow photos do not hide actions or reorder the palette. Address
 results keep the existing email unlock boundary and image hover previews.
 Purchase links omit recipient details and use `referrerpolicy="no-referrer"`.
 
 Run `npm ci --prefix test` and `npm test --prefix test` for the actual online
 renderer/link checks and existing email checks. Both online renderers cover all
-999 palette occurrences. The v4 service worker precaches the exact versioned
+999 palette occurrences. The v5 service worker precaches the exact versioned
 static assets, while EVC/address query URLs remain network-only.
