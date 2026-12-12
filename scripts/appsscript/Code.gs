@@ -33,6 +33,9 @@ var MAX_PLANTS = 120;                 // cap on plant lines accepted in payload
 // and qualifiers. It owns availability; the email does not promise stock.
 // Deploy its catalogue.html route before enabling this email template.
 var PLANT_CATALOGUE_URL = 'https://plantsofplace.com/catalogue.html';
+// The campaign page carries the Find My EVC source into garden registration.
+// Keep recipient details out of this shared offer link.
+var PLANT_OFFER_URL = 'https://ecologicalregistry.org/gardens-that-give-back/?src=findmyevc';
 
 function plantCatalogueUrl(plant) {
   var name = String(plant && plant.name || '').trim();
@@ -168,14 +171,16 @@ function sendPlantList(row, plants) {
     'Your ecological garden begins here.\n\n' +
     'EVC: ' + evc + (row.evcCode ? ' (' + row.evcCode + ')' : '') + '\n' +
     (row.address ? 'Address: ' + row.address + '\n' : '') +
+    '\nSIX FREE PLANTS FOR YOUR GARDEN\n\n' +
+    'Register your garden with the Ecological Registry and receive six free indigenous plants chosen for your garden.\n' +
+    'See the offer and register: ' + PLANT_OFFER_URL + '\n' +
+    'One bundle per household. Collect from 140 Auburn Road, Hawthorn. While stocks last.\n\n' +
     '\nYOUR INDIGENOUS PLANT PALETTE\n\n' +
     'Check sizes and availability at Plants of Place using the links below.\n\n' +
     lines.join('\n') +
     '\n\n——————————————————————————————\n' +
     'These species belong to your ground — grown in step with your soils,\n' +
     'climate and wildlife for countless generations.\n\n' +
-    'When your garden is planted, register it:\n' +
-    'https://ecologicalregistry.org\n\n' +
     'Gardener & Son · Mont Albert & Hawthorn\n' +
     'gardenerandson.com\n';
 
@@ -299,7 +304,6 @@ function buildHtmlEmail(row, evc, plants, available) {
   // Keeping the largest palette small avoids email-client message clipping.
   var SANS = "'IBM Plex Sans',Arial,sans-serif";
   var MONO = "'IBM Plex Mono', 'Courier New', Courier, monospace";
-  var REGISTRY_URL = 'https://ecologicalregistry.org';
 
   // Deep link back to this reader's EVC result on the site (re-opens the
   // full palette + kit + registry). Plant names and photos keep this context;
@@ -318,7 +322,7 @@ function buildHtmlEmail(row, evc, plants, available) {
   out.push('</head>');
   out.push('<body style="margin:0;padding:0;background:' + BEIGE + ';">');
   // Hidden preheader (inbox preview text)
-  out.push('<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your indigenous plant palette for ' + esc(evc) + '.</div>');
+  out.push('<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your indigenous plant palette for ' + esc(evc) + '. Register your garden for six free indigenous plants, collected from Hawthorn.</div>');
 
   out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + BEIGE + ';">');
   out.push('<tr><td align="center" style="padding:32px 16px;">');
@@ -339,6 +343,18 @@ function buildHtmlEmail(row, evc, plants, available) {
   out.push(metaRow(MONO, SANS, GREEN, MUTED, 'EVC', esc(evc) + (row.evcCode ? ' &nbsp;<span style="color:' + MUTED + ';">(' + esc(row.evcCode) + ')</span>' : '')));
   if (row.address) out.push(metaRow(MONO, SANS, GREEN, MUTED, 'Location', esc(row.address)));
   out.push('</table></td></tr>');
+
+  // Place the registration offer before long palettes so it is easy to find.
+  out.push('<tr><td style="padding:24px 8px 4px;">');
+  out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + GREEN + '"><tr><td style="padding:24px;">');
+  out.push('<div style="font:12px ' + MONO + ';letter-spacing:1px;text-transform:uppercase;color:' + ACCENT + ';">The Ecological Registry</div>');
+  out.push('<div style="font:26px/1.2 ' + BODYSERIF + ';color:' + BEIGE + ';padding:12px 0;">Six free plants for your garden.</div>');
+  out.push('<div style="font:16px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-bottom:18px;">Register your garden and receive six free indigenous plants chosen for your garden.</div>');
+  out.push('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + SIGNAL + '">');
+  out.push('<a href="' + PLANT_OFFER_URL + '" style="display:inline-block;padding:14px 18px;font:16px/1.4 ' + SANS + ';color:#000;text-decoration:none;">Register + get 6 free plants</a>');
+  out.push('</td></tr></table>');
+  out.push('<div style="font:14px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-top:16px;">One bundle per household. Collect from 140 Auburn Road, Hawthorn. While stocks last.</div>');
+  out.push('</td></tr></table></td></tr>');
 
   // Palette label
   out.push('<tr><td style="padding:26px 8px 4px 8px;font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + GREEN + ';">Your indigenous plant palette</td></tr>');
@@ -392,19 +408,6 @@ function buildHtmlEmail(row, evc, plants, available) {
 
   // Grounding note
   out.push('<tr><td style="padding:26px 8px 0 8px;font-family:' + BODYSERIF + ';font-size:15px;line-height:1.6;color:' + MUTED + ';">These species belong to your ground — grown in step with your soils, climate and wildlife for countless generations.</td></tr>');
-
-  // Registry focus block
-  out.push('<tr><td style="padding:34px 8px 8px 8px;">');
-  out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + GREEN + ';">');
-  out.push('<tr><td style="padding:34px 30px;">');
-  out.push('<div style="font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + ACCENT + ';">The Ecological Registry</div>');
-  out.push('<div style="font-family:' + SERIF + ';font-size:26px;line-height:1.2;color:' + BEIGE + ';padding:12px 0 10px 0;">Put your garden on the map.</div>');
-  out.push('<div style="font-family:' + SANS + ';font-size:14px;line-height:1.6;color:' + BEIGE + ';opacity:0.88;padding-bottom:22px;">When your indigenous garden is planted, register it. Each registered garden becomes part of a living map of restored ground across Victoria — evidence that the landscape is being rebuilt, one plot at a time.</div>');
-  // Bulletproof button
-  out.push('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + ACCENT + '" style="padding:14px 30px;">');
-  out.push('<a href="' + REGISTRY_URL + '" style="font-family:' + MONO + ';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:' + GREEN + ';text-decoration:none;display:inline-block;">Register your garden &rarr;</a>');
-  out.push('</td></tr></table>');
-  out.push('</td></tr></table></td></tr>');
 
   // Photo attribution (CC BY-NC) — only when thumbnails were shown
   if (showedThumb) {

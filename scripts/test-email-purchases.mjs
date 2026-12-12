@@ -116,6 +116,26 @@ test('plant text and accessible button labels are escaped in HTML', () => {
   assert.ok(html.includes('aria-label="Buy Test &quot;&gt;&lt;img'));
 });
 
+test('registration offer is visible before the palette in HTML and plain text', () => {
+  const { context, sent } = sandbox();
+  context.sendPlantList(exampleRow, context.sanitisePlants(flatten(palette.evcs['55'])));
+  const [, , body, options] = sent[0];
+  const offerUrl = 'https://ecologicalregistry.org/gardens-that-give-back/?src=findmyevc';
+  assert.ok(options.htmlBody.includes('href="' + offerUrl + '"'));
+  assert.ok(body.includes(offerUrl));
+  assert.ok(options.htmlBody.indexOf('Six free plants for your garden.') < options.htmlBody.indexOf('>Your indigenous plant palette<'));
+  assert.ok(body.indexOf('SIX FREE PLANTS FOR YOUR GARDEN') < body.indexOf('YOUR INDIGENOUS PLANT PALETTE'));
+  for (const content of [body, options.htmlBody]) {
+    assert.ok(content.includes('six free indigenous plants chosen for your garden'));
+    assert.ok(content.includes('One bundle per household.'));
+    assert.ok(content.includes('140 Auburn Road, Hawthorn.'));
+    assert.ok(content.includes('While stocks last.'));
+    assert.ok(!content.includes('When your garden is planted'));
+  }
+  const destination = new URL(offerUrl);
+  assert.deepEqual([...destination.searchParams.entries()], [['src', 'findmyevc']]);
+});
+
 test('all palettes retain clipping headroom with a maximum-length address', () => {
   const { context } = sandbox();
   let largest = { code: '', bytes: 0 };
@@ -187,7 +207,7 @@ if (previewIndex !== -1) {
   const { context, sent } = sandbox();
   context.sendPlantList(exampleRow, context.sanitisePlants(flatten(palette.evcs['55'])));
   let html = sent[0][3].htmlBody;
-  const banner = '<div style="padding:12px 20px;background:#3d4535;color:#fff0dc;font:13px Arial,sans-serif;text-align:center;">Preview only · no email has been sent · compact plant rows</div>';
+  const banner = '<div style="padding:12px 20px;background:#3d4535;color:#fff0dc;font:13px Arial,sans-serif;text-align:center;">Preview only · no email has been sent · six free plants offer</div>';
   html = html.replace(/(<body[^>]*>)/, '$1' + banner);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.writeFileSync(destination, html);
