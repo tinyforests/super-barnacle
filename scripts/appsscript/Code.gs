@@ -172,7 +172,7 @@ function sendPlantList(row, plants) {
     'EVC: ' + evc + (row.evcCode ? ' (' + row.evcCode + ')' : '') + '\n' +
     (row.address ? 'Address: ' + row.address + '\n' : '') +
     '\nSIX FREE PLANTS FOR YOUR GARDEN\n\n' +
-    'Register your garden with the Ecological Registry and receive six free indigenous plants chosen for your garden.\n' +
+    'With the Find My EVC offer, register your garden with the Ecological Registry and receive six free indigenous plants chosen for your garden.\n' +
     'See the offer and register: ' + PLANT_OFFER_URL + '\n' +
     'One bundle per household. Collect from 140 Auburn Road, Hawthorn. While stocks last.\n\n' +
     '\nYOUR INDIGENOUS PLANT PALETTE\n\n' +
@@ -345,15 +345,15 @@ function buildHtmlEmail(row, evc, plants, available) {
   out.push('</table></td></tr>');
 
   // Place the registration offer before long palettes so it is easy to find.
-  out.push('<tr><td style="padding:24px 8px 4px;">');
-  out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + GREEN + '"><tr><td style="padding:24px;">');
-  out.push('<div style="font:12px ' + MONO + ';letter-spacing:1px;text-transform:uppercase;color:' + ACCENT + ';">The Ecological Registry</div>');
-  out.push('<div style="font:26px/1.2 ' + BODYSERIF + ';color:' + BEIGE + ';padding:12px 0;">Six free plants for your garden.</div>');
-  out.push('<div style="font:16px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-bottom:18px;">Register your garden and receive six free indigenous plants chosen for your garden.</div>');
+  out.push('<tr><td style="padding:18px 8px 4px;">');
+  out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + GREEN + '"><tr><td style="padding:18px;">');
+  out.push('<div style="font:12px ' + MONO + ';letter-spacing:1px;text-transform:uppercase;color:' + ACCENT + ';">Find My EVC offer</div>');
+  out.push('<div style="font:22px/1.2 ' + BODYSERIF + ';color:' + BEIGE + ';padding:8px 0;">Six free plants for your garden.</div>');
+  out.push('<div style="font:16px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-bottom:12px;">Register your garden and receive six free indigenous plants chosen for your garden.</div>');
   out.push('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + SIGNAL + '">');
-  out.push('<a href="' + PLANT_OFFER_URL + '" style="display:inline-block;padding:14px 18px;font:16px/1.4 ' + SANS + ';color:#000;text-decoration:none;">Register + get 6 free plants</a>');
+  out.push('<a href="' + PLANT_OFFER_URL + '" style="display:inline-block;padding:12px 14px;font:14px/20px ' + SANS + ';color:#000;text-decoration:none;">Register my garden</a>');
   out.push('</td></tr></table>');
-  out.push('<div style="font:14px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-top:16px;">One bundle per household. Collect from 140 Auburn Road, Hawthorn. While stocks last.</div>');
+  out.push('<div style="font:14px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-top:12px;">One bundle per household. Collect from 140 Auburn Road, Hawthorn. While stocks last.</div>');
   out.push('</td></tr></table></td></tr>');
 
   // Palette label

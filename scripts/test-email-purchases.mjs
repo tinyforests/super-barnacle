@@ -123,6 +123,9 @@ test('registration offer is visible before the palette in HTML and plain text', 
   const offerUrl = 'https://ecologicalregistry.org/gardens-that-give-back/?src=findmyevc';
   assert.ok(options.htmlBody.includes('href="' + offerUrl + '"'));
   assert.ok(body.includes(offerUrl));
+  assert.ok(options.htmlBody.includes('>Find My EVC offer</div>'));
+  assert.ok(options.htmlBody.includes('>Register my garden</a>'));
+  assert.ok(body.includes('With the Find My EVC offer'));
   assert.ok(options.htmlBody.indexOf('Six free plants for your garden.') < options.htmlBody.indexOf('>Your indigenous plant palette<'));
   assert.ok(body.indexOf('SIX FREE PLANTS FOR YOUR GARDEN') < body.indexOf('YOUR INDIGENOUS PLANT PALETTE'));
   for (const content of [body, options.htmlBody]) {
