@@ -114,3 +114,22 @@ Run `npm ci --prefix test` and `npm test --prefix test` for the actual online
 renderer/link checks and existing email checks. Both online renderers cover all
 999 palette occurrences. The v5 service worker precaches the exact versioned
 static assets, while EVC/address query URLs remain network-only.
+
+## Find My EVC registration offer — 13 December 2026
+
+HTML and plain-text plant-list emails show the six-free-indigenous-plants offer
+before the palette. The button opens
+`https://ecologicalregistry.org/gardens-that-give-back/?src=findmyevc`.
+That existing campaign page is being adapted from Three Neat Things to Find My
+EVC, with registration links carrying `src=findmyevc`. No recipient details are
+included in the campaign URL. Existing plant purchase links are unchanged.
+
+Terms remain one bundle per household, collection from 140 Auburn Road,
+Hawthorn, while stocks last. Registration triggers the existing studio follow-up;
+the offer is not an online checkout discount or postal order.
+
+Publish the Registry campaign and enable its `findmyevc` signup source before
+updating the FMEG email deployment. Both Apps Script projects require their own
+existing deployment updates; publishing the repositories alone is insufficient.
+Verification uses mocked email/registration services, with no real submissions
+or messages. The email suite also checks offer placement, terms and link privacy.
