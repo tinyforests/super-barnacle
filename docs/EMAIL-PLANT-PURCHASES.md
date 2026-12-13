@@ -48,7 +48,7 @@ right-aligned Signal Green styling followed in [PR 15](https://github.com/tinyfo
 merge commit `66b06304094e0959e6be951721a4fd4b97ba3aeb`, on the same day.
 The subsequent image/name alignment was released in [PR 17](https://github.com/tinyforests/super-barnacle/pull/17),
 merge commit `5b625ffecb62d76eed0483a64b3a04384e41fd99`.
-The existing Apps Script web app is now immutable **version 11**; its public
+That alignment release used Apps Script **version 11**; its public
 endpoint, `USER_DEPLOYING` execution and `ANYONE_ANONYMOUS` access are unchanged.
 A fresh version 11 download and HEAD match the reviewed code and original manifest
 byte for byte, and the public read-only health GET returns `ok: true`.
@@ -86,19 +86,21 @@ the website's CSS-class-only convention does not apply to generated email HTML.
 The template uses canonical Signal Green (`#7C9A52`, from
 `assets/brand.css`) for each purchase button. Black text provides 6.60:1 contrast
 at the existing small button size. The button retains a 44px tap height. Plant
-names, photos and their EVC destinations are unchanged. Immutable version 11
-remains the last verified live email release; its name/image alignment and
-separate button row were visually checked at 700px and 390px before release.
+names, photos and their EVC destinations are unchanged. Immutable version 12
+is the verified live email release, combining compact plant rows with the
+Find My EVC registration offer. Desktop and 390px mobile previews were checked.
 
-The 13 December compact revision is prepared for visual review and deployment.
+The 13 December compact revision is live in Apps Script version 12, following
+PR #19 and the Find My EVC offer in PR #20.
 Each plant uses one table row: a 44px thumbnail, a wrapping botanical/common-name
 cell and a right-aligned purchase button. All three cells are vertically centred,
 with 6px vertical padding, so the button no longer adds a separate row of space.
-The maximum supported palette with a worst-case escaped address is 94,046 bytes,
+The maximum supported palette with a worst-case escaped address is 93,988 bytes,
 below the existing 95,000-byte regression limit and Gmail's approximate clipping
-threshold. All seven mocked email checks pass. This revision has not sent a test
-email. A fresh Apps Script HEAD/version/manifest drift check is required before
-publishing it to the existing deployment.
+threshold. All eight mocked email checks pass. The uploaded editor and saved
+version were checked byte for byte against the merged source. The existing
+endpoint is now pinned to version 12 and its read-only health check passes.
+No real email was sent during release verification.
 
 ## Online plant results
 
@@ -120,8 +122,8 @@ static assets, while EVC/address query URLs remain network-only.
 HTML and plain-text plant-list emails show the six-free-indigenous-plants offer
 before the palette. The button opens
 `https://ecologicalregistry.org/gardens-that-give-back/?src=findmyevc`.
-That existing campaign page is being adapted from Three Neat Things to Find My
-EVC, with registration links carrying `src=findmyevc`. No recipient details are
+The existing campaign page now addresses Find My EVC visitors, with
+registration links carrying `src=findmyevc`. No recipient details are
 included in the campaign URL. Existing plant purchase links are unchanged.
 
 Terms remain one bundle per household, collection from 140 Auburn Road,
@@ -133,3 +135,17 @@ updating the FMEG email deployment. Both Apps Script projects require their own
 existing deployment updates; publishing the repositories alone is insufficient.
 Verification uses mocked email/registration services, with no real submissions
 or messages. The email suite also checks offer placement, terms and link privacy.
+
+### Verified publication
+
+The Registry signup offer was deployed as version 60 before its campaign page
+was merged in `tinyforests/reg#72`. The published campaign matches its source
+byte for byte and its registration button opens `/enrol/?src=findmyevc`.
+FMEG's existing email deployment then moved from version 11 to **version 12**.
+The public endpoint and its execution/access settings are unchanged. Rollback
+target: 11. No emails or live garden submissions were sent for these checks.
+
+Version 12 Code.js SHA-256:
+`5f116656206556da0e20c7455dbef08d603925d8391ac6bcd3ad7fad262dcd16`.
+Manifest SHA-256:
+`95329080a202121b224e2edb124630357a5bb8f466185b73c50dda8b1accee16`.
