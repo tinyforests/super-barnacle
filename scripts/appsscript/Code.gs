@@ -181,7 +181,7 @@ function sendPlantList(row, plants) {
     '\n\n——————————————————————————————\n' +
     'These species belong to your ground — grown in step with your soils,\n' +
     'climate and wildlife for countless generations.\n\n' +
-    'Gardener & Son · Mont Albert & Hawthorn\n' +
+    'Gardener & Son · 140 Auburn Road, Hawthorn\n' +
     'gardenerandson.com\n';
 
   GmailApp.sendEmail(row.email, subject, body, {
@@ -325,28 +325,28 @@ function buildHtmlEmail(row, evc, plants, available) {
   out.push('<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your indigenous plant palette for ' + esc(evc) + '. Register your garden for six free indigenous plants, collected from Hawthorn.</div>');
 
   out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + BEIGE + ';">');
-  out.push('<tr><td align="center" style="padding:32px 16px;">');
+  out.push('<tr><td align="center" style="padding:32px 0;">');
   out.push('<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:' + BEIGE + ';">');
 
   // Masthead
-  out.push('<tr><td style="padding:0 8px 16px 8px;border-bottom:1px solid ' + GREEN + ';">' +
+  out.push('<tr><td style="padding:0 16px 16px 16px;border-bottom:1px solid ' + GREEN + ';">' +
     '<div style="font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + GREEN + ';line-height:1.5;">Find My Ecological Garden</div>' +
     '<div style="font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + MUTED + ';line-height:1.5;">A Gardener &amp; Son Project</div>' +
     '</td></tr>');
 
   // Headline
-  out.push('<tr><td style="padding:24px 8px 6px 8px;font-family:' + SERIF + ';font-size:32px;line-height:1.2;color:' + GREEN + ';">Your ecological garden begins here.</td></tr>');
+  out.push('<tr><td style="padding:24px 16px 6px 16px;font-family:' + SERIF + ';font-size:32px;line-height:1.2;color:' + GREEN + ';">Your ecological garden begins here.</td></tr>');
 
   // Meta block (EVC / code / address)
-  out.push('<tr><td style="padding:18px 8px 6px 8px;">');
+  out.push('<tr><td style="padding:18px 16px 6px 16px;">');
   out.push('<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">');
   out.push(metaRow(MONO, SANS, GREEN, MUTED, 'EVC', esc(evc) + (row.evcCode ? ' &nbsp;<span style="color:' + MUTED + ';">(' + esc(row.evcCode) + ')</span>' : '')));
   if (row.address) out.push(metaRow(MONO, SANS, GREEN, MUTED, 'Location', esc(row.address)));
   out.push('</table></td></tr>');
 
   // Place the registration offer before long palettes so it is easy to find.
-  out.push('<tr><td style="padding:18px 8px 4px;">');
-  out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + GREEN + '"><tr><td style="padding:18px;">');
+  out.push('<tr><td style="padding:18px 0 4px;">');
+  out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + GREEN + '"><tr><td style="padding:20px 16px;">');
   out.push('<div style="font:12px ' + MONO + ';letter-spacing:1px;text-transform:uppercase;color:' + ACCENT + ';">Find My EVC offer</div>');
   out.push('<div style="font:22px/1.2 ' + BODYSERIF + ';color:' + BEIGE + ';padding:8px 0;">Six free plants for your garden.</div>');
   out.push('<div style="font:16px/1.5 ' + SANS + ';color:' + BEIGE + ';padding-bottom:12px;">Register your garden and receive six free indigenous plants chosen for your garden.</div>');
@@ -357,8 +357,8 @@ function buildHtmlEmail(row, evc, plants, available) {
   out.push('</td></tr></table></td></tr>');
 
   // Palette label
-  out.push('<tr><td style="padding:26px 8px 4px 8px;font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + GREEN + ';">Your indigenous plant palette</td></tr>');
-  out.push('<tr><td style="padding:4px 8px 16px 8px;font-family:' + SANS + ';font-size:13px;line-height:1.5;color:' + MUTED + ';">Check sizes and availability at Plants of Place using the buttons below.</td></tr>');
+  out.push('<tr><td style="padding:26px 16px 4px 16px;font-family:' + MONO + ';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + GREEN + ';">Your indigenous plant palette</td></tr>');
+  out.push('<tr><td style="padding:4px 16px 16px 16px;font-family:' + SANS + ';font-size:13px;line-height:1.5;color:' + MUTED + ';">Check sizes and availability at Plants of Place using the buttons below.</td></tr>');
 
   // Layers — each rendered as a tinted band that deepens from a pale
   // canopy at the top to a soft green ground layer at the bottom,
@@ -369,8 +369,8 @@ function buildHtmlEmail(row, evc, plants, available) {
     var grp = groups[g];
     var t = groups.length > 1 ? g / (groups.length - 1) : 0;
     var tint = lerpColor(TINT_TOP, TINT_BOTTOM, t);
-    out.push('<tr><td style="padding:3px 8px;">');
-    out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + tint + ';"><tr><td bgcolor="' + tint + '" style="padding:12px;">');
+    out.push('<tr><td style="padding:0;">');
+    out.push('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + tint + ';"><tr><td bgcolor="' + tint + '" style="padding:14px 16px;">');
     if (grp.layer) {
       out.push('<div style="font-family:' + MONO + ';font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:' + GREEN + ';padding-bottom:6px;">' + esc(grp.layer) + '</div>');
     }
@@ -387,7 +387,7 @@ function buildHtmlEmail(row, evc, plants, available) {
       // Signal Green needs black text here for 6.60:1 small-text contrast.
       var buyButton = productUrl
         ? '<td width="88" align="right" style="padding:6px 0 6px 8px;"><table role="presentation" align="right" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="' + SIGNAL + '">' +
-          '<a href="' + esc(productUrl) + '" aria-label="' + esc('Buy ' + pl.name + ' at Plants of Place') + '" style="display:inline-block;padding:12px 10px;border-radius:0;font:13px/20px ' + SANS + ';color:#000;white-space:nowrap;text-decoration:none;">Buy plant &rarr;</a>' +
+          '<a href="' + esc(productUrl) + '" aria-label="' + esc('Buy ' + pl.name + ' at Plants of Place') + '" style="display:inline-block;padding:10px;border-radius:0;font:13px/20px ' + SANS + ';color:#000;white-space:nowrap;text-decoration:none;">Buy plant &rarr;</a>' +
           '</td></tr></table></td>'
         : '<td></td>';
 
@@ -407,16 +407,16 @@ function buildHtmlEmail(row, evc, plants, available) {
   }
 
   // Grounding note
-  out.push('<tr><td style="padding:26px 8px 0 8px;font-family:' + BODYSERIF + ';font-size:15px;line-height:1.6;color:' + MUTED + ';">These species belong to your ground — grown in step with your soils, climate and wildlife for countless generations.</td></tr>');
+  out.push('<tr><td style="padding:26px 16px 0 16px;font-family:' + BODYSERIF + ';font-size:15px;line-height:1.6;color:' + MUTED + ';">These species belong to your ground — grown in step with your soils, climate and wildlife for countless generations.</td></tr>');
 
   // Photo attribution (CC BY-NC) — only when thumbnails were shown
   if (showedThumb) {
-    out.push('<tr><td style="padding:22px 8px 0 8px;font-family:' + MONO + ';font-size:10px;letter-spacing:0.5px;line-height:1.5;color:' + MUTED + ';">Plant photography by <a href="https://www.inaturalist.org" style="color:' + MUTED + ';">iNaturalist</a> contributors, licensed CC BY-NC.</td></tr>');
+    out.push('<tr><td style="padding:22px 16px 0 16px;font-family:' + MONO + ';font-size:10px;letter-spacing:0.5px;line-height:1.5;color:' + MUTED + ';">Plant photography by <a href="https://www.inaturalist.org" style="color:' + MUTED + ';">iNaturalist</a> contributors, licensed CC BY-NC.</td></tr>');
   }
 
   // Footer
-  out.push('<tr><td style="padding:26px 8px 4px 8px;font-family:' + MONO + ';font-size:11px;letter-spacing:1px;color:' + MUTED + ';">Gardener &amp; Son &nbsp;·&nbsp; Mont Albert &amp; Hawthorn</td></tr>');
-  out.push('<tr><td style="padding:0 8px;font-family:' + MONO + ';font-size:11px;letter-spacing:1px;"><a href="https://gardenerandson.com" style="color:' + GREEN + ';text-decoration:none;">gardenerandson.com</a></td></tr>');
+  out.push('<tr><td style="padding:26px 16px 4px 16px;font-family:' + MONO + ';font-size:11px;letter-spacing:1px;color:' + MUTED + ';">Gardener &amp; Son &nbsp;·&nbsp; 140 Auburn Road, Hawthorn</td></tr>');
+  out.push('<tr><td style="padding:0 16px;font-family:' + MONO + ';font-size:11px;letter-spacing:1px;"><a href="https://gardenerandson.com" style="color:' + GREEN + ';text-decoration:none;">gardenerandson.com</a></td></tr>');
 
   out.push('</table></td></tr></table></body></html>');
   return out.join('');
