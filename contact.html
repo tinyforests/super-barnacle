@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -13,130 +13,26 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 
-  <title>Contact | Gardener & Son</title>
+  <title>Contact | Find My Ecological Garden</title>
+  <meta name="description" content="Contact Gardener &amp; Son, the Hawthorn studio behind Find My Ecological Garden, about your results, indigenous plants or a garden of your own.">
+  <link rel="canonical" href="https://www.findmyecologicalgarden.com/contact.html">
+  <meta property="og:title" content="Contact | Find My Ecological Garden">
+  <meta property="og:description" content="Contact Gardener &amp; Son, the Hawthorn studio behind Find My Ecological Garden, about your results, indigenous plants or a garden of your own.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.findmyecologicalgarden.com/contact.html">
+  <meta property="og:locale" content="en_AU">
   <link rel="stylesheet" href="/assets/brand.css">
   <style>
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      margin-bottom: 3rem;
-    }
-
-    .contact-card {
-      background-color: var(--green);
-      color: var(--beige);
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .contact-card h2 {
-      font-family: var(--font-hero);
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      letter-spacing: 0;
-    }
-
-    .contact-card p { font-size: 1rem; line-height: 1.7; margin-bottom: 1rem; }
-
-    .contact-card a {
-      color: var(--beige);
-      text-decoration: none;
-      font-weight: 600;
-      transition: opacity 0.3s;
-    }
-
-    .contact-card a:hover { opacity: 0.8; }
-
-    .inquiry-section {
-      background: rgba(255, 255, 255, 0.5);
-      padding: 2.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .inquiry-section h2 {
-      font-family: var(--font-hero);
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-      text-align: center;
-      letter-spacing: 0;
-    }
-
-    .inquiry-section p {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      margin-bottom: 2rem;
-      text-align: center;
-      color: var(--ink-muted);
-    }
-
-    .inquiry-list {
-      list-style: none;
-      padding: 0;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .inquiry-list li {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      padding: 0.75rem 0 0.75rem 2rem;
-      position: relative;
-    }
-
-    .inquiry-list li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--ink);
-      font-weight: bold;
-    }
-
-    .email-button {
-      display: inline-block;
-      padding: 1.2rem 2.5rem;
-      background-color: var(--green);
-      color: var(--beige);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-      margin-top: 1rem;
-    }
-
-    .email-button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 25px rgba(61, 69, 53, 0.25);
-    }
-
-    .location-info {
-      text-align: center;
-      padding: 2rem;
-      background-color: var(--green);
-      color: var(--beige);
-      margin-bottom: 3rem;
-    }
-
-    .location-info h2 {
-      font-family: var(--font-hero);
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-      letter-spacing: 0;
-    }
-
-    .location-info p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 0.5rem; }
-    .location-info p:last-child { margin-bottom: 0; font-style: italic; opacity: 0.9; }
-
-    @media (max-width: 768px) {
-      .contact-card, .inquiry-section, .location-info { padding: 1.5rem; }
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .contact-card, .inquiry-section, .location-info { padding: 1.2rem; }
-      .email-button { padding: 1rem 2rem; font-size: 0.95rem; }
-    }
+    .container { max-width: 900px; }
+    .contact-block { margin-bottom: 4rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+    .contact-card { border-top: 2px solid var(--signal); padding-top: 1.5rem; }
+    .contact-card a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .contact-card a:hover { text-decoration-thickness: 2px; }
+    .inquiry-list { list-style: none; margin: 0 0 2rem; }
+    .inquiry-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .actions .btn-primary-action { background: var(--green); border-color: var(--green); }
   </style>
 </head>
 <body>
@@ -146,49 +42,50 @@
   <div class="container">
     <div class="hero">
       <h1>Contact</h1>
-      <p class="subtitle">Let's start a conversation about your ecological garden, native plantings, or restoration project.</p>
+      <p class="subtitle">Ask us about your results, indigenous plants, or a garden of your own.</p>
     </div>
 
     <div class="contact-grid">
       <div class="contact-card">
-        <h2>Mobile</h2>
-        <p><a href="tel:0406059866">0406 059 866</a></p>
-      </div>
-
-      <div class="contact-card">
         <h2>Email</h2>
-        <p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a></p>
-        <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 1rem;">We aim to respond within 2 business days.</p>
+        <p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a><br>We aim to reply within two business days.</p>
+      </div>
+      <div class="contact-card">
+        <h2>Phone</h2>
+        <p><a href="tel:+61406059866">0406 059 866</a></p>
+      </div>
+      <div class="contact-card">
+        <h2>Studio</h2>
+        <p><a href="https://maps.google.com/?q=140+Auburn+Road+Hawthorn">140 Auburn Road<br>Hawthorn VIC 3122</a><br>EVC 55, Plains Grassy Woodland</p>
       </div>
     </div>
 
-    <div class="inquiry-section">
-      <h2>We Love to Hear About:</h2>
-      <p>Whether you're dreaming of your first native garden or restoring an entire property, we're here to help.</p>
+    <section class="contact-block">
+      <h2>What we can help with.</h2>
       <ul class="inquiry-list">
-        <li>Garden design consultations and full ecological garden installations</li>
-        <li>Indigenous plant selections and EVC-appropriate plantings</li>
-        <li>Forest kit orders and tiny forest projects</li>
-        <li>Ecological restoration for residential and commercial sites</li>
-        <li>Speaking engagements, workshops, and collaborations</li>
-        <li>Ecological tee inquiries</li>
+        <li>Questions about your EVC result and what to plant</li>
+        <li>Ecological garden design and installation</li>
+        <li>Ecological restoration for homes and commercial sites</li>
+        <li>Forest kits and tiny forest projects</li>
+        <li>Ecological tees</li>
+        <li>Talks, workshops and collaborations</li>
       </ul>
-      <div style="text-align: center;">
-        <a href="mailto:hello@gardenerandson.com?subject=Garden Inquiry from Find %26 Grow" class="email-button">Send Us an Email</a>
+      <p>We work across Melbourne and regional Victoria. If you have a garden in mind, Where Gardens Begin is the best place to start: tell us about it, add a few photos, and we'll suggest a first step.</p>
+      <div class="actions">
+        <a class="btn-primary-action" href="https://www.gardenerandson.com/where-gardens-begin.html">Begin your garden</a>
+        <a class="btn-secondary-action" href="mailto:hello@gardenerandson.com?subject=Enquiry%20from%20Find%20My%20Ecological%20Garden">Send us an email</a>
       </div>
-    </div>
-
-    <div class="location-info">
-      <h2>Studio Location</h2>
-      <p><strong>140 Auburn Road</strong></p>
-      <p><strong>Hawthorn 3122</strong></p>
-      <p><strong>(EVC 55 — Plains Grassy Woodland)</strong></p>
-      <p style="margin-top: 1.5rem;">We work primarily across Melbourne and regional Victoria, on the lands of the Wurundjeri Woi Wurrung people of the Kulin Nation.</p>
-    </div>
+    </section>
   </div>
 
   <!-- Footer - exact match from evc-map page -->
   <footer id="footer">
     <div class="acknowledgement">
       <p>
-        At Gardener & Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric —
+        At Gardener & Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric — each garden a quiet act of remembrance and renewal.
+      </p>
+    </div>
+    <p>&copy; Gardener &amp; Son · <a href="/privacy.html">Privacy policy</a></p>
+  </footer>
+</body>
+</html>
