@@ -513,6 +513,60 @@ function processEVCResults(data, lat, lon) {
   displayModal(name, p.evc_bcs_desc, p.bioregion, code, lat, lon, isUrbanFallback);
 }
 
+// The Dear Woodland campaign. Pack contents and price are set in tinyforests/plantsofplace
+// (data/plant-packs.json); keep this copy in step.
+const WOODLAND_PACK = {
+  evcCode: '55',
+  price: '$88.00',
+  url: 'https://plantsofplace.com/communities/plains-grassy-woodland-evc-55/#pack',
+  zine: 'assets/dear-woodland/country-and-culture-no-1.pdf',
+  plants: [[5, 'weeping grass'], [3, 'kangaroo grass'], [3, 'bluebells'], [3, 'kidney-weed'], [2, 'grassland wood-sorrel'], [2, 'cut-leaf daisy'], [1, 'burgan'], [1, 'river red gum']]
+};
+
+function buildWoodlandPack() {
+  const pack = WOODLAND_PACK;
+  const total = pack.plants.reduce((n, [count]) => n + count, 0);
+  const section = document.createElement('section');
+  section.id = 'dear-woodland';
+  section.setAttribute('aria-label', 'The Dear Woodland pack');
+  section.innerHTML = `
+    <style>
+      #dear-woodland{margin-top:20px;background:#fff0dc;color:#2e3528;border:1px solid #2e3528;font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6}
+      #dear-woodland *{border-radius:0}
+      #dear-woodland .look{display:block;width:100%;height:auto;border-bottom:1px solid #2e3528}
+      #dear-woodland .in{padding:30px}
+      #dear-woodland h2{font-family:'Abril Fatface',serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 12px;color:#2e3528}
+      #dear-woodland p{margin:0 0 16px;color:#2e3528}
+      #dear-woodland ul{list-style:none;margin:20px 0;padding:0;columns:2 210px;column-gap:32px}
+      #dear-woodland li{display:flex;gap:14px;padding:7px 0;border-bottom:1px dashed #2e3528;break-inside:avoid}
+      #dear-woodland li b{width:1em}
+      #dear-woodland .price{font-family:'Abril Fatface',serif;font-size:2.5rem;line-height:1.1;margin:0 0 18px}
+      #dear-woodland .price span{font-family:'IBM Plex Mono',monospace;font-size:1rem}
+      #dear-woodland .btn{display:block;text-align:center;background:#2e3528;color:#fff0dc;text-decoration:none;font-weight:600;padding:15px 24px}
+      #dear-woodland .btn:hover{background:#465040}
+      #dear-woodland .zine{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center;background:#f4a79b;padding:26px 30px;border-top:1px solid #2e3528}
+      #dear-woodland .zine img{display:block;width:100%;height:auto;transform:rotate(-2deg)}
+      #dear-woodland .zine h3{font-family:'Abril Fatface',serif;font-weight:400;font-size:24px;line-height:1.15;margin:0 0 8px;color:#2e3528}
+      #dear-woodland .zine p{margin:0 0 10px}
+      #dear-woodland .zine a{color:#2e3528;font-weight:600;text-underline-offset:.2em}
+      @media(max-width:480px){#dear-woodland .in{padding:24px 20px}#dear-woodland .zine{grid-template-columns:96px minmax(0,1fr);gap:18px;padding:22px 20px}}
+    </style>
+    <img class="look" src="assets/dear-woodland/look-down.webp" width="1200" height="759" alt="Look down: a drawing of the woodland floor, with grasses, bluebells, daisies and wood-sorrel">
+    <div class="in">
+      <h2>Take some woodland home.</h2>
+      <p>This is what likely grew at your place. ${total} little plants that belong together, enough for about 4 square metres.</p>
+      <ul>${pack.plants.map(([n, plant]) => `<li><b>${n}</b>${plant}</li>`).join('')}</ul>
+      <p class="price">${pack.price} <span>inc GST</span></p>
+      <p>Packs are made up in the courtyard at 140 Auburn Road, Hawthorn. Monday to Friday 10am–3pm, Saturday and Sunday 10am–2pm.</p>
+      <a class="btn" href="${pack.url}" target="_blank" rel="noopener">See the pack at Plants of Place</a>
+    </div>
+    <div class="zine">
+      <img src="assets/dear-woodland/zine-cover.webp" width="560" height="796" alt="The cover of Country &amp; Culture, number 1">
+      <div><h3>It comes with a love letter.</h3><p>Country &amp; Culture no. 1 is a little zine about this woodland. There’s one tucked in every pack.</p><a href="${pack.zine}" target="_blank" rel="noopener">Read the zine (PDF)</a></div>
+    </div>`;
+  return section;
+}
+
 function getKitDetails(evcName) {
   const kits = {
     'Coast Banksia Woodland': {
@@ -1204,7 +1258,8 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         kitSection.appendChild(exploreButton);
       }
       
-          container.appendChild(kitSection);
+          // Plains Grassy Woodland gets the campaign pack in place of the standard kit.
+          container.appendChild(String(code) === WOODLAND_PACK.evcCode ? buildWoodlandPack() : kitSection);
 
           // Tee Section (continuing from kit section...)
       const teeSection = document.createElement("div");

@@ -35,6 +35,10 @@ This link is hardcoded in `evc-fetch.js` in the kit button click handler. **If t
 
 `$89 per m²` plus shipping. Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `kitPrice.innerHTML` assignment).
 
+### Plains Grassy Woodland (EVC 55): the Dear Woodland pack
+
+EVC 55 shows the campaign pack (`buildWoodlandPack()` in `evc-fetch.js`) in place of the standard kit: 20 plants for $88.00 inc GST, linking to the Plants of Place community page, with the zine as a PDF. Contents and price come from `data/plant-packs.json` in `tinyforests/plantsofplace`; keep both in step.
+
 ### Client reference ID
 
 A `client_reference_id` parameter is appended to the Stripe URL on purchase. This links the payment to the specific EVC and date so G&S can fulfil the right kit:

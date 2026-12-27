@@ -1,9 +1,9 @@
-const CACHE_NAME = 'ecological-garden-v5';
+const CACHE_NAME = 'ecological-garden-v6';
 const BASE_PATH = '';
 // Only these exact, versioned static assets may use the offline cache.
 // EVC/address and other query-bearing requests must still reach the network.
 const versionedStaticAssets = [
-  `${BASE_PATH}/evc-fetch.js?v=20261209`,
+  `${BASE_PATH}/evc-fetch.js?v=20261228`,
   `${BASE_PATH}/plant-results.js?v=20261209`,
   `${BASE_PATH}/assets/plant-results.css?v=20261213`
 ];
