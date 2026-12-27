@@ -522,6 +522,7 @@ const WOODLAND_PACK = {
   zine: 'assets/dear-woodland/country-and-culture-no-1.pdf',
   plants: [[5, 'weeping grass'], [3, 'kangaroo grass'], [3, 'bluebells'], [3, 'kidney-weed'], [2, 'grassland wood-sorrel'], [2, 'cut-leaf daisy'], [1, 'burgan'], [1, 'river red gum']]
 };
+const KIT_PRICE = '$44.00';   // 10 plants at $4.40 inc GST. Must match the Stripe payment link below.
 
 function buildWoodlandPack() {
   const pack = WOODLAND_PACK;
@@ -1197,7 +1198,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         kitPrice.style.fontSize = "2.5rem";
         kitPrice.style.color = "#3d4535";
         kitPrice.style.marginBottom = "20px";
-        kitPrice.innerHTML = '$89 <span style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">per m²</span> <span class="mobile-break" style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">plus shipping</span>';
+        kitPrice.innerHTML = KIT_PRICE + ' <span style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">for 10 plants, inc GST</span> <span class="mobile-break" style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">plus shipping</span>';
         kitSection.appendChild(kitPrice);
         
         if (!document.getElementById('kit-mobile-style')) {

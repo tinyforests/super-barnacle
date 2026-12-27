@@ -13,7 +13,7 @@ The application has three commerce flows:
 
 | Flow | Product | Mechanism | Where |
 |---|---|---|---|
-| Forest kit purchase | Indigenous planting kit, $89/m² | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
+| Forest kit purchase | Indigenous planting kit, 10 plants for $44.00 inc GST | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
 | Ecological tee purchase | EVC-branded hemp tee, $55 | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
 | Preorder inquiry | Custom forest kit (large/complex sites) | Google Form | EVC modal preorder button (index.html) |
 
@@ -33,7 +33,7 @@ This link is hardcoded in `evc-fetch.js` in the kit button click handler. **If t
 
 ### Price
 
-`$89 per m²` plus shipping. Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `kitPrice.innerHTML` assignment).
+`$44.00 for 10 plants, inc GST`, plus shipping ($4.40 a tube, matching Plants of Place). Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `KIT_PRICE` constant) **and the Stripe payment link together**, so the page and checkout always agree.
 
 ### Plains Grassy Woodland (EVC 55): the Dear Woodland pack
 
