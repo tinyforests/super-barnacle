@@ -948,7 +948,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         const featuresList = document.createElement("ul");
         
         const features = [
-          '10 indigenous plants per m²',
+          '10 indigenous tubestock per m²',
           `${kitDetails.canopy} canopy, ${kitDetails.shrub} shrub, ${kitDetails.groundcover} groundcover`,
           kitDetails.specialFeature,
           'Full planting guide included'
@@ -963,7 +963,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         
         const kitPrice = document.createElement("div");
         kitPrice.className = "price";
-        kitPrice.innerHTML = '$89 <small>per m² plus shipping</small>';
+        kitPrice.innerHTML = '$4.40 <small>per tube. $44 per m², plus shipping</small>';
         kitSection.appendChild(kitPrice);
         
         const kitButton = document.createElement("button");
