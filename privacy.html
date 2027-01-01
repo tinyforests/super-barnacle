@@ -1,139 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Find My Ecological Garden</title>
+<meta name="theme-color" content="#3d4535">
 
-  <!-- PWA Configuration -->
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#3d4535">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Ecological Garden">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ecological Garden">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-  <title>Privacy | Find My Ecological Garden</title>
-  <link rel="stylesheet" href="/assets/brand.css">
-  <style>
-    .intro {
-      background: rgba(255, 255, 255, 0.5);
-      padding: 2rem 2.5rem;
-      margin-bottom: 1.5rem;
-      font-size: 1.05rem;
-      line-height: 1.9;
-    }
-
-    .intro p { margin-bottom: 1rem; }
-    .intro p:last-child { margin-bottom: 0; }
-
-    .updated {
-      font-size: 0.85rem;
-      color: var(--ink-faint);
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .section {
-      padding: 0;
-      margin-bottom: 2.5rem;
-    }
-
-    h2 {
-      font-family: var(--font-hero);
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      color: var(--ink);
-      margin-bottom: 1rem;
-      letter-spacing: 0;
-      line-height: 1.2;
-    }
-
-    p { font-size: 1.05rem; line-height: 1.9; margin-bottom: 1rem; }
-    p:last-child { margin-bottom: 0; }
-
-    a { color: var(--ink); font-weight: 600; }
-    a:hover { opacity: 0.7; }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1.5rem 0;
-      font-size: 0.95rem;
-    }
-
-    .data-table th {
-      background-color: var(--green);
-      color: var(--beige);
-      padding: 0.75rem 1rem;
-      text-align: left;
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .data-table td {
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--rule);
-      vertical-align: top;
-      line-height: 1.7;
-    }
-
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr:nth-child(even) td { background-color: rgba(255, 255, 255, 0.4); }
-
-    .dark-card {
-      background-color: var(--green);
-      color: var(--beige);
-      padding: 2rem 2.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .dark-card h2 { color: var(--beige); margin-bottom: 1rem; }
-    .dark-card p { color: var(--beige); }
-    .dark-card a { color: var(--beige); }
-
-    .contact-card {
-      background: rgba(255, 255, 255, 0.5);
-      padding: 2rem 2.5rem;
-      margin-bottom: 3rem;
-      text-align: center;
-    }
-
-    .contact-card h2 { margin-bottom: 1rem; }
-    .contact-card .note { margin-top: 1rem; font-size: 0.95rem; color: var(--ink-muted); }
-
-    @media (max-width: 768px) {
-      .intro, .dark-card, .contact-card { padding: 1.5rem; }
-      .data-table { font-size: 0.88rem; }
-      .data-table th, .data-table td { padding: 0.6rem 0.75rem; }
-    }
-
-    @media (max-width: 480px) {
-      .intro, .dark-card, .contact-card { padding: 1.2rem; }
-      .data-table { display: block; overflow-x: auto; }
-    }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,300..600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/gs.css?v=20270101">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-  <a href="index.html" class="back-button">←</a>
-  <a href="https://www.gardenerandson.com" target="_blank" class="brand-badge">Gardener & Son</a>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="brand">
+    <a class="home" href="https://www.gardenerandson.com/">Gardener <em>&amp;</em> Son</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="site" href="/">Find My Ecological Garden</a>
+  </div>
+  <div class="links">
+    <a class="hide-sm" href="/#why">Why</a>
+    <a class="hide-sm" href="/about.html">About</a>
+    <a class="hide-sm" href="/contact.html">Contact</a>
+    <a class="go" href="/#find">Find →</a>
+  </div>
+</nav>
 
-  <div class="container">
-    <div class="hero">
-      <h1>Privacy</h1>
-      <p class="subtitle">What this tool collects, why, and where it goes — plainly stated.</p>
-    </div>
-
-    <div class="intro">
-      <p>Find My Ecological Garden is a free tool built by Gardener & Son. It helps you discover the pre-1750 ecological vegetation class (EVC) for your address, so you know which indigenous plants belong in your garden.</p>
+<main id="main">
+<header class="page-head"><div>
+  <div class="label">Last updated: May 2026</div>
+  <h1>Privacy</h1>
+  <div class="foot"><p>What this tool collects, why, and where it goes — plainly stated.</p></div>
+</div></header>
+<section class="light">
+<div class="panel">
+  <div class="panel-row">
+    <div class="label">This tool</div>
+    <div>
+      <p>Find My Ecological Garden is a free tool built by Gardener &amp; Son. It helps you discover the pre-1750 ecological vegetation class (EVC) for your address, so you know which indigenous plants belong in your garden.</p>
       <p>This page describes what information is collected when you use the tool, why we collect it, and how it's handled. We've written it in plain language because you deserve to understand it.</p>
     </div>
-
-    <p class="updated">Last updated: May 2026</p>
-
-    <div class="section">
-      <h2>What we collect</h2>
+  </div>
+  <div class="panel-row">
+    <h2>What we collect</h2>
+    <div>
       <p>Three types of information are collected depending on how you use the tool:</p>
 
       <table class="data-table">
@@ -165,50 +85,78 @@
 
       <p>We do not collect payment card details — that is handled entirely by Stripe. We do not create user accounts or use tracking cookies.</p>
     </div>
-
-    <div class="section">
-      <h2>Why we collect it</h2>
+  </div>
+  <div class="panel-row">
+    <h2>Why we collect it</h2>
+    <div>
       <p>The EVC lookup log helps us understand where ecological gardens are being considered across Victoria. It's the only way we have of knowing whether this tool is useful, which plant communities are most searched, and where native garden interest is growing. This shapes how we improve the plant lists and which EVCs we prioritise.</p>
       <p>Email signups let us reach you with content relevant to your EVC — not general newsletters, but information specific to the plant communities of your area.</p>
       <p>Preorder information is used only to follow up with a quote for your site.</p>
     </div>
-
-    <div class="section">
-      <h2>Where it goes</h2>
-      <p>All three forms send data to Google Forms, which stores responses in a private Google Sheet accessible only to Gardener & Son. We do not sell this data, share it with third parties, or use it for advertising. Google's infrastructure and terms of service apply to data stored there.</p>
+  </div>
+  <div class="panel-row">
+    <h2>Where it goes</h2>
+    <div>
+      <p>All three forms send data to Google Forms, which stores responses in a private Google Sheet accessible only to Gardener &amp; Son. We do not sell this data, share it with third parties, or use it for advertising. Google's infrastructure and terms of service apply to data stored there.</p>
       <p>Address geocoding — converting your typed address into coordinates — is performed via <strong>Nominatim</strong>, a service run by the OpenStreetMap Foundation. Your address is transmitted to their servers to perform the lookup. Nominatim logs requests for abuse prevention. This is standard practice for geocoding services. You can read more at <a href="https://www.openstreetmap.org/copyright" target="_blank">openstreetmap.org/copyright</a>.</p>
     </div>
-
-    <div class="dark-card">
-      <h2>Stripe payments</h2>
+  </div>
+  <div class="panel-row">
+    <h2>Stripe payments</h2>
+    <div>
       <p>If you purchase a forest kit or ecological tee, you'll be taken to Stripe's secure checkout. Stripe handles all payment processing — we never see or store your card details. The only information passed to Stripe is a reference code containing your EVC and the date of purchase. Stripe's <a href="https://stripe.com/en-au/privacy" target="_blank">privacy policy</a> governs payment transactions.</p>
     </div>
-
-    <div class="section">
-      <h2>How long we keep it</h2>
+  </div>
+  <div class="panel-row">
+    <h2>How long we keep it</h2>
+    <div>
       <p>EVC lookup logs are retained in Google Sheets as long as they are useful for understanding ecological garden activity across Victoria. Email and preorder submissions are kept for as long as they are relevant to our communications with you.</p>
       <p>You can request deletion of any information you've submitted by emailing us.</p>
     </div>
-
-    <div class="section">
-      <h2>Your rights</h2>
+  </div>
+  <div class="panel-row">
+    <h2>Your rights</h2>
+    <div>
       <p>Under the Australian Privacy Act 1988, you have the right to access personal information we hold about you and to request correction or deletion. To make a request, email us below. We'll respond within a reasonable time.</p>
     </div>
-
-    <div class="contact-card">
-      <h2>Questions</h2>
+  </div>
+  <div class="panel-row">
+    <h2>Questions</h2>
+    <div>
       <p>Reach us at <a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a></p>
       <p class="note">We're a small studio. We'll get back to you within a couple of days.</p>
     </div>
   </div>
+</div>
+</section>
+</main>
 
-  <footer id="footer">
-    <div class="acknowledgement">
-      <p>
-        At Gardener & Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric — each garden a quiet act of remembrance and renewal.
-      </p>
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="label">Find My Ecological Garden</div>
+      <p>The plant community that belongs to your address. Made by Gardener &amp; Son, an ecological design studio.</p>
+      <p><a href="/#find">Find my garden</a><br><a href="/about.html">About</a><br><a href="/contact.html">Contact</a><br><a href="/privacy.html">Privacy</a></p>
     </div>
-    <p>© 2026 Gardener & Son · <a href="index.html">Find My Ecological Garden</a></p>
-  </footer>
+    <div>
+      <div class="label">Contact</div>
+      <p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a><br><a href="tel:+61406059866">0406 059 866</a></p>
+    </div>
+    <div>
+      <div class="label">Studio</div>
+      <p>140 Auburn Road, Hawthorn VIC 3122</p>
+    </div>
+    <div>
+      <div class="label">Our wider practice</div>
+      <p><a href="https://www.gardenerandson.com/">Gardener &amp; Son — studio</a><br><a href="https://plantsofplace.com/">Plants of Place — nursery</a><br><a href="https://heirloomgardenobjects.com/">Heirloom — objects</a><br><a href="https://guide.gardenerandson.com/">Field Guide — practice</a></p>
+      <p><a href="https://findmyevc.com/">Find My EVC</a><br><a href="https://findmynativeplants.com.au/">Find My Native Plants</a><br><a href="https://ecologicalregistry.org/">Ecological Registry</a></p>
+    </div>
+  </div>
+  <div class="ack">
+    <div class="label">Acknowledgement of Country</div>
+    <p>At Gardener &amp; Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric — each garden a quiet act of remembrance and renewal.</p>
+  </div>
+  <div class="base"><span>Gardener &amp; Son © 2027</span><a href="https://www.gardenerandson.com/">gardenerandson.com</a><span>Hawthorn ✢ Melbourne</span></div>
+</footer>
 </body>
 </html>

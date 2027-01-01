@@ -1,4 +1,7 @@
 /* ==========================================================================
+   LEGACY. No page uses this except gate-test.html; /assets/gs.css replaced it.
+   Kept for one release because returning visitors may hold cached old pages that link it.
+
    Gardener & Son — shared brand stylesheet
    findmyecologicalgarden.com
    Tokens + primitives only. No page-specific layout lives here.

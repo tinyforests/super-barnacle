@@ -2,335 +2,226 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find My Ecological Garden | Gardener &amp; Son</title>
+<meta name="description" content="Find indigenous plants for your Melbourne garden">
 <meta name="theme-color" content="#3d4535">
 
-<!-- PWA Configuration -->
-<link rel="manifest" href="./manifest.json">
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ecological Garden">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-<title>Find My Ecological Garden | Gardener &amp; Son</title>
-<meta name="description" content="Find indigenous plants for your Melbourne garden">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-
-<!-- Brand + Leaflet CSS (drives the EVC / pre-order modals) -->
-<link rel="stylesheet" href="/assets/brand.css">
-<link rel="stylesheet" href="/assets/plant-results.css?v=20261213">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,300..600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/gs.css?v=20270101">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<style>
-:root{
---green:#3d4535;--beige:#fff0dc;--signal:#7C9A52;--brass:#B49A63;
---green-80:rgba(61,69,53,.80);--green-55:rgba(61,69,53,.55);--green-14:rgba(61,69,53,.14);
---beige-70:rgba(255,240,220,.70);--beige-40:rgba(255,240,220,.40);--beige-14:rgba(255,240,220,.14);
---hero:'Abril Fatface',Georgia,serif;--display:'Fraunces',Georgia,serif;
---body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;
---gut:clamp(1.25rem,4vw,2.5rem);--max:1180px;
-}
-*,*::before,*::after{box-sizing:border-box;border-radius:0}
-body{margin:0;background:var(--beige);color:var(--green);font-family:var(--body);font-size:1.05rem;line-height:1.62;-webkit-font-smoothing:antialiased}
-body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
-img{display:block;max-width:100%}
-button,input,select{font:inherit;color:inherit;border-radius:0}
-.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
-.narrow{max-width:760px}
-.section{padding-block:clamp(4rem,9vw,7.5rem)}
-
-/* full-screen snap frames — Welcome / Learn why / Find */
-html{scroll-snap-type:y proximity;scroll-padding-top:0;scroll-behavior:smooth}
-.frame{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
-@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
-.dark{background:var(--green);color:var(--beige)}
-.dark .label{color:var(--beige-70)}
-.dark .lead{color:var(--beige-70)}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:100;background:var(--beige);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.is-scrolled{border-bottom-color:var(--green-14)}
-.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.05rem}
-.nav__mark{font-family:var(--display);font-size:1rem;letter-spacing:-.01em;text-decoration:none;color:var(--green)}
-.nav__mark .amp{color:var(--signal);font-style:italic}
-.nav__links{display:flex;gap:1.6rem}
-.nav__links a{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;color:var(--green);transition:color .2s}
-.nav__links a:hover{color:var(--signal)}
-
-/* progression */
-.prog{display:flex;gap:2rem;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;margin-bottom:2.5rem}
-.prog span{color:var(--green-55);transition:color .3s}
-.prog .on{color:var(--signal)}
-.dark .prog span{color:var(--beige-40)}
-.dark .prog .on{color:var(--signal)}
-
-/* type */
-.hero-title{font-family:var(--hero);font-weight:400;font-size:clamp(3rem,7.6vw,6rem);line-height:.93;letter-spacing:-.015em;margin:0 0 1.25rem}
-.hero-title .accent{font-family:var(--display);font-style:italic;color:var(--signal);font-size:.86em}
-h2{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 1.1rem}
-h2 em{font-style:italic;color:var(--signal)}
-.lead{font-size:clamp(1.08rem,1.4vw,1.3rem);line-height:1.55;color:var(--green-80);max-width:60ch}
-p{max-width:62ch}
-.label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--green-55);display:block;margin-bottom:1.2rem}
-.stop-signal{color:var(--signal)}
-.rule{border:0;border-top:1px solid var(--green-14)}
-.rule--brass{border-top:1px solid var(--brass)}
-
-/* buttons */
-.btn{display:inline-block;font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;padding:1.05rem 2.1rem;border:1px solid var(--green);background:var(--green);color:var(--beige);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
-.btn:hover{background:var(--signal);border-color:var(--signal)}
-.btn--ghost{background:transparent;color:var(--green)}
-.btn--ghost:hover{background:var(--green);color:var(--beige)}
-.dark .btn{background:var(--beige);color:var(--green);border-color:var(--beige)}
-.dark .btn:hover{background:var(--signal);border-color:var(--signal);color:var(--beige)}
-.dark .btn--ghost{background:transparent;color:var(--beige)}
-.dark .btn--ghost:hover{background:var(--beige);color:var(--green)}
-
-/* search */
-.search{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;margin:2rem 0 1rem;max-width:640px}
-.search input{width:100%;padding:1.15rem 1.2rem;background:var(--beige);border:1px solid var(--beige);color:var(--green);transition:border-color .2s,box-shadow .2s}
-.search input::placeholder{color:var(--green-55)}
-.search input:focus{outline:0;border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
-.dark .btn--signal{background:var(--signal);border-color:var(--signal);color:var(--beige)}
-.dark .btn--signal:hover{background:var(--beige);border-color:var(--beige);color:var(--green)}
-.geo{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--beige-70);background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
-.geo:hover{color:var(--signal)}
-.fine{font-size:.83rem;line-height:1.6;color:var(--beige-40);max-width:52ch;margin-top:2rem}
-.fine a{color:var(--beige-70)}
-#map{display:none}
-/* address autocomplete dropdown sits inside the dark Find section — keep its text readable */
-#address-autocomplete,#address-autocomplete .autocomplete-item{color:var(--green)}
-
-/* marquee */
-.marquee{overflow:hidden;background:var(--green);color:var(--beige);padding-block:.85rem}
-.marquee__track{display:inline-flex;gap:3rem;white-space:nowrap;animation:mq 42s linear infinite;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--beige-40)}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.reveal.is-in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-
-.foot{background:var(--green);color:var(--beige);padding-block:4rem 2.5rem}
-.foot a{color:var(--beige)}
-.ack{font-size:.92rem;line-height:1.75;color:var(--beige-70);max-width:70ch;margin:0 0 2.5rem}
-.foot__desc{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--beige-40)}
-@media(max-width:640px){.search{flex-direction:column;gap:1rem}.nav__links{gap:1rem}}
-
-/* ============================================================
-   EVC result modal + pre-order modal — carried from the
-   original site so evc-fetch.js / fmeg-gate.js render correctly.
-   ============================================================ */
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-
-#evc-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(61,69,53,.95);z-index:9999;align-items:center;justify-content:center;padding:40px 20px;animation:fadeIn .3s ease-out}
-.modal-content{background-color:var(--beige);max-width:900px;width:100%;max-height:85vh;overflow-y:auto;overflow-x:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:slideUp .4s ease-out;-webkit-overflow-scrolling:touch}
-#modal-map{width:100%;height:300px}
-#modal-close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 15px);right:calc(env(safe-area-inset-right,0px) + 15px);background-color:var(--green);color:var(--beige);border:none;width:45px;height:45px;font-size:28px;line-height:1;cursor:pointer;z-index:10001;transition:all .2s ease;box-shadow:0 4px 12px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#modal-close:hover{transform:scale(1.1) rotate(90deg);background-color:#2f3928}
-#modal-info{padding:2.5rem}
-#modal-info .title{font-size:.95rem;text-transform:uppercase;letter-spacing:2px;opacity:.7;margin-bottom:.5rem}
-#modal-evc-name{font-family:var(--hero);font-size:clamp(2rem,5vw,3rem);color:var(--green);margin-bottom:1.5rem;line-height:1.1;letter-spacing:0}
-#modal-info .status,#modal-info .region{margin-bottom:.5rem;font-size:1rem;line-height:1.3}
-#modal-evc-description{font-size:1.05rem;line-height:1.8;margin:1.5rem 0;padding:1.5rem;background-color:rgba(255,255,255,.5);border:1px solid #e2e8f0}
-#modal-plants{margin-top:2rem}
-#modal-plants h2,#modal-plants h3{line-height:1.3}
-#email-section{background-color:var(--green);padding:3rem 2.5rem;color:var(--beige);text-align:center}
-#email-section h2{font-family:var(--hero);font-size:clamp(1.8rem,4vw,2.5rem);color:var(--beige);margin-bottom:1rem;letter-spacing:0;line-height:1.2}
-#email-section p{font-size:1rem;margin-bottom:2rem;opacity:.9;max-width:none}
-#gf-form{display:flex;flex-direction:column;gap:1rem;max-width:500px;margin:0 auto}
-#gf-email{padding:1.2rem 1.5rem;font-family:var(--mono);font-size:1rem;border:2px solid var(--beige);background-color:rgba(255,240,220,.1);color:var(--beige);outline:none;transition:all .3s ease}
-#gf-email::placeholder{color:rgba(255,240,220,.6)}
-#gf-email:focus{background-color:rgba(255,240,220,.2);box-shadow:0 4px 20px rgba(255,240,220,.1)}
-#gf-form button{padding:1.2rem 2.5rem;background-color:var(--beige);color:var(--green);border:none;font-family:var(--mono);font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s ease}
-#gf-form button:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(255,240,220,.3)}
-.privacy-notice{font-size:13px;color:rgba(61,69,53,.68);line-height:1.6;text-align:center;margin:0}
-.privacy-notice a{color:var(--green);text-decoration:underline}
-.privacy-notice a:hover{opacity:.7}
-@media(max-width:768px){
-  #evc-modal{padding:20px 10px;padding-top:env(safe-area-inset-top,20px)}
-  .modal-content{max-height:90vh}
-  #modal-map{height:200px}
-  #modal-close{top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);width:40px;height:40px;font-size:24px}
-  #modal-info{padding:1.5rem 1.2rem}
-  #modal-evc-name{font-size:2.5rem;margin-bottom:1rem}
-  #email-section{padding:2rem 1.2rem}
-  #gf-email{padding:1rem 1.2rem;font-size:16px}
-  #gf-form button{padding:1rem 2rem;font-size:.95rem}
-}
-</style>
+<link rel="stylesheet" href="/assets/plant-results.css?v=20270101">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="wrap nav__inner">
-    <a class="nav__mark" href="/">Gardener <span class="amp">&amp;</span> Son</a>
-    <div class="nav__links">
-      <a href="#why">Why</a>
-      <a href="#find">Find</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="brand">
+    <a class="home" href="https://www.gardenerandson.com/">Gardener <em>&amp;</em> Son</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="site" href="/">Find My Ecological Garden</a>
+  </div>
+  <div class="links">
+    <a class="hide-sm" href="/#why">Why</a>
+    <a class="hide-sm" href="/about.html">About</a>
+    <a class="hide-sm" href="/contact.html">Contact</a>
+    <a class="go" href="/#find">Find →</a>
   </div>
 </nav>
 
-<!-- 1 — Welcome -->
-<section class="section frame">
-  <div class="wrap">
-    <div class="prog"><span class="on">Welcome</span><span>Learn why</span><span>Find your garden</span></div>
-    <h1 class="hero-title">Find &amp; grow your<br><span class="accent">ecological</span> garden<span class="stop-signal">.</span></h1>
-    <p class="lead">Every address is part of Country. Enter yours and find the plant community that belongs to it.</p>
-    <p style="margin-top:2.5rem"><a class="btn" href="#why">Get started</a></p>
-  </div>
-</section>
-
-<div class="marquee">
-  <div class="marquee__track">
-    <span>Ecological Vegetation Classes</span><span>—</span><span>Grasslands</span><span>—</span><span>Woodlands</span><span>—</span><span>Wetlands</span><span>—</span><span>Indigenous to this place</span><span>—</span><span>Ecological Vegetation Classes</span><span>—</span><span>Grasslands</span><span>—</span><span>Woodlands</span><span>—</span><span>Wetlands</span><span>—</span><span>Indigenous to this place</span><span>—</span>
-  </div>
-</div>
-
-<!-- 2 — Learn why -->
-<section class="section frame" id="why">
-  <div class="wrap narrow reveal">
-    <div class="prog"><span>Welcome</span><span class="on">Learn why</span><span>Find your garden</span></div>
-    <h2>Plants that <em>co-evolved</em> with this ground<span class="stop-signal">.</span></h2>
-    <p class="lead">Indigenous plants have grown alongside local soils, climate and wildlife for thousands of years. Development and introduced species have displaced most of them.</p>
-    <hr class="rule rule--brass" style="margin:2.5rem 0">
-    <p>Planting what belongs restores local biodiversity, feeds local wildlife, and builds climate resilience — starting in your own garden.</p>
-    <p style="margin-top:2rem"><a class="btn btn--ghost" href="#find">Find your ecological garden</a></p>
-  </div>
-</section>
-
-<!-- 3 — Find -->
-<section class="section dark frame" id="find">
-  <div class="wrap">
-    <div class="prog"><span>Welcome</span><span>Learn why</span><span class="on">Find your garden</span></div>
-    <h2 style="color:var(--beige)">Enter your address<span class="stop-signal">.</span></h2>
-    <p class="lead">We'll return your Ecological Vegetation Class and the plants that belong in it.</p>
-
-    <form id="address-form" class="search">
-      <input id="address-input" type="text" placeholder="140 Auburn Road, Hawthorn VIC 3122" aria-label="Address" required>
-      <button class="btn btn--signal" id="search-button" type="submit">Find my garden</button>
-    </form>
-    <button class="geo" id="location-button" type="button">Use my location</button>
-
-    <p class="fine">We use your address to find your EVC, and record which EVCs are looked up to understand where ecological gardens are being created across Victoria. No account is created. <a href="/privacy.html">Privacy policy</a></p>
-
-    <!-- Legacy Leaflet map — required by evc-fetch.js init, hidden via CSS -->
+<main id="main">
+<!-- FIND -->
+<section class="hero">
+  <div class="main">
+    <div class="label">Every address is part of Country</div>
+    <h1>Find &amp; grow<br>your ecological<br>garden.</h1>
+    <div class="foot" id="find">
+      <p class="lead">Enter your address. We'll return its Ecological Vegetation Class — the plant community that grew there before the city did — and the indigenous plants that belong in it.</p>
+      <div>
+        <form id="address-form" class="search">
+          <div class="field">
+            <input id="address-input" type="text" placeholder="140 Auburn Road, Hawthorn" aria-label="Your address" autocomplete="off" enterkeyhint="search" required>
+          </div>
+          <button class="btn primary" id="search-button" type="submit">Find my garden →</button>
+        </form>
+        <div class="search-meta">
+          <button class="geo" id="location-button" type="button">Use my location</button>
+          <p class="fine">We use your address to find your EVC, and record which EVCs are looked up to understand where ecological gardens are being created across Victoria. No account is created. <a href="/privacy.html">Privacy policy</a></p>
+        </div>
+      </div>
+    </div>
+    <!-- Legacy Leaflet map: required by evc-fetch.js init, hidden via CSS -->
     <div id="map"></div>
   </div>
+  <aside class="side">
+    <div class="label">Address reading</div>
+    <div>
+      <div class="read"><span>COVERAGE</span><b>VICTORIA</b></div>
+      <div class="read"><span>MAPPING</span><b>PRE-1750</b></div>
+      <div class="read"><span>CLASS</span><b>YOUR EVC</b></div>
+      <div class="read"><span>PLANTS</span><b>INDIGENOUS</b></div>
+      <div class="read"><span>SEASON</span><b id="season">—</b></div>
+    </div>
+    <div class="label">A garden is a living system,<br>not a finished object.</div>
+  </aside>
 </section>
 
-<footer class="foot">
-  <div class="wrap">
-    <p class="ack">At Gardener &amp; Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, weaving biodiversity back into the urban fabric.</p>
-    <hr class="rule" style="border-color:var(--beige-14);margin-bottom:2rem">
-    <p class="foot__desc">Gardens of this place</p>
+<!-- WHY -->
+<section class="light" id="why">
+  <div class="place reveal">
+    <div class="copy">
+      <div class="label">Why it matters</div>
+      <div>
+        <h2>Plants that<br>co-evolved with<br>this ground.</h2>
+        <div class="brass-rule"></div>
+        <p>Indigenous plants have grown alongside local soils, climate and wildlife for thousands of years. Development and introduced species have displaced most of them.</p>
+        <p>Planting what belongs restores local biodiversity, feeds local wildlife, and builds climate resilience — starting in your own garden.</p>
+      </div>
+    </div>
+    <div class="nodes">
+      <div class="node"><div class="label">Find</div><strong>Your address, read.</strong><span>We match it to the mapped vegetation class that grew there before 1750.</span></div>
+      <div class="node"><div class="label">Grow</div><strong>The plants that belong.</strong><span>Canopy, mid-storey and ground layer, listed for your plant community.</span></div>
+      <div class="node"><div class="label">Record</div><strong>A garden on the Registry.</strong><span>Once it's planted, your garden can join the Ecological Registry.</span></div>
+    </div>
   </div>
+</section>
+
+<!-- BEGIN -->
+<section class="begin">
+  <div class="begin-box reveal">
+    <div class="label">Where gardens begin</div>
+    <h2>Start with<br>the address.</h2>
+    <div class="foot">
+      <p>Find what belongs at your place and plant it yourself, or have Gardener &amp; Son design and build the garden with you.</p>
+      <div class="actions">
+        <a class="btn primary" href="#find">Find my garden ↑</a>
+        <a class="btn" href="https://www.gardenerandson.com/where-gardens-begin.html">Begin with the studio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="label">Find My Ecological Garden</div>
+      <p>The plant community that belongs to your address. Made by Gardener &amp; Son, an ecological design studio.</p>
+      <p><a href="/#find">Find my garden</a><br><a href="/about.html">About</a><br><a href="/contact.html">Contact</a><br><a href="/privacy.html">Privacy</a></p>
+    </div>
+    <div>
+      <div class="label">Contact</div>
+      <p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a><br><a href="tel:+61406059866">0406 059 866</a></p>
+    </div>
+    <div>
+      <div class="label">Studio</div>
+      <p>140 Auburn Road, Hawthorn VIC 3122</p>
+    </div>
+    <div>
+      <div class="label">Our wider practice</div>
+      <p><a href="https://www.gardenerandson.com/">Gardener &amp; Son — studio</a><br><a href="https://plantsofplace.com/">Plants of Place — nursery</a><br><a href="https://heirloomgardenobjects.com/">Heirloom — objects</a><br><a href="https://guide.gardenerandson.com/">Field Guide — practice</a></p>
+      <p><a href="https://findmyevc.com/">Find My EVC</a><br><a href="https://findmynativeplants.com.au/">Find My Native Plants</a><br><a href="https://ecologicalregistry.org/">Ecological Registry</a></p>
+    </div>
+  </div>
+  <div class="ack">
+    <div class="label">Acknowledgement of Country</div>
+    <p>At Gardener &amp; Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric — each garden a quiet act of remembrance and renewal.</p>
+  </div>
+  <div class="base"><span>Gardener &amp; Son © 2027</span><a href="https://www.gardenerandson.com/">gardenerandson.com</a><span>Hawthorn ✢ Melbourne</span></div>
 </footer>
 
-<!-- EVC Result Modal (populated by evc-fetch.js / fmeg-gate.js) -->
-<div id="evc-modal">
-  <div class="modal-content">
+<!-- EVC result (populated by evc-fetch.js / fmeg-gate.js) -->
+<div id="evc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-evc-name">
+  <div class="sheet">
+    <div class="sheet-close"><button id="modal-close" type="button" aria-label="Close">&times;</button></div>
     <div id="modal-map"></div>
-    <button id="modal-close">&times;</button>
     <div id="modal-info">
-      <p class="title">Your Ecological Garden at <span id="modal-address"></span>&nbsp;is:</p>
+      <p class="title">Your ecological garden at <span id="modal-address"></span></p>
       <p id="modal-evc-name"></p>
-      <p class="status"><strong>Status:</strong> <span id="modal-evc-status"></span></p>
-      <p class="region"><strong>Bioregion:</strong> <span id="modal-evc-region"></span></p>
+      <p class="meta status"><span>Status</span><span id="modal-evc-status"></span></p>
+      <p class="meta region"><span>Bioregion</span><span id="modal-evc-region"></span></p>
       <p id="modal-evc-description"></p>
       <div id="modal-plants"></div>
     </div>
     <div id="email-section">
       <h2>Stay connected to the ecology of your place.</h2>
       <p>Sign up to receive updates, planting tips, and stories from ecological gardens across Victoria.</p>
-      <form
-        id="gf-form"
-        action="https://docs.google.com/forms/d/e/1FAIpQLScQPHZI3_aT51WnDUpszhO03xYKPVJ76r9uiKC6KoZDP8oXYQ/formResponse"
-        method="POST"
-        target="gf-iframe"
-      >
-        <input type="hidden" name="entry.1492023911" id="gf-address"/>
-        <input type="hidden" name="entry.1435626710" id="gf-evcCode"/>
-        <input
-          type="email"
-          name="entry.732959100"
-          id="gf-email"
-          placeholder="you@example.com"
-          required
-        />
-        <button type="submit">Join the movement</button>
+      <form id="gf-form" action="https://docs.google.com/forms/d/e/1FAIpQLScQPHZI3_aT51WnDUpszhO03xYKPVJ76r9uiKC6KoZDP8oXYQ/formResponse" method="POST" target="gf-iframe">
+        <input type="hidden" name="entry.1492023911" id="gf-address">
+        <input type="hidden" name="entry.1435626710" id="gf-evcCode">
+        <input type="email" name="entry.732959100" id="gf-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
+        <button class="btn primary" type="submit">Join the movement</button>
       </form>
-      <iframe name="gf-iframe" style="display:none;"></iframe>
+      <iframe name="gf-iframe" title="Form response" style="display:none"></iframe>
     </div>
   </div>
 </div>
 
-<!-- Pre-Order Modal -->
-<div id="preorder-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(61, 69, 53, 0.95); z-index: 10000; align-items: center; justify-content: center; padding: 40px 20px;">
-  <div style="background-color: #fff0dc; border-radius: 0; max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); padding: 2.5rem;">
-    <button id="preorder-close" style="position: absolute; top: 15px; right: 15px; background-color: #3d4535; color: #fff0dc; border: none; border-radius: 0; width: 45px; height: 45px; font-size: 28px; line-height: 1; cursor: pointer; transition: all 0.2s;">&times;</button>
-    <h2 style="font-family: 'Abril Fatface', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); color: #3d4535; margin-bottom: 1rem;">Pre-Order Your Tiny Forest Kit</h2>
-    <p style="margin-bottom: 2rem; color: #666;">We're excited to help you create your tiny forest! Fill out the form below and we'll be in touch to finalize your order.</p>
-    <form id="preorder-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdzMYnUrg7FuTkNk9_5u2VXV6Ea0LrRWE-_paKu7gFIdz7fWw/formResponse" method="POST" target="preorder-iframe" style="display: flex; flex-direction: column; gap: 1.2rem;">
+<!-- Pre-order -->
+<div id="preorder-modal" role="dialog" aria-modal="true" aria-labelledby="preorder-title">
+  <div class="sheet">
+    <div class="sheet-close"><button id="preorder-close" type="button" aria-label="Close">&times;</button></div>
+    <h2 id="preorder-title">Pre-order your Tiny Forest Kit</h2>
+    <p>We're excited to help you create your tiny forest! Fill out the form below and we'll be in touch to finalise your order.</p>
+    <form id="preorder-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdzMYnUrg7FuTkNk9_5u2VXV6Ea0LrRWE-_paKu7gFIdz7fWw/formResponse" method="POST" target="preorder-iframe">
       <div>
-        <label for="preorder-name" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Name *</label>
-        <input type="text" id="preorder-name" name="entry.1168713650" required style="width: 100%; padding: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; border: 2px solid #3d4535; border-radius: 0; background-color: white; outline: none;">
+        <label for="preorder-name">Name *</label>
+        <input type="text" id="preorder-name" name="entry.1168713650" required>
       </div>
       <div>
-        <label for="preorder-email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email *</label>
-        <input type="email" id="preorder-email" name="entry.403953874" required style="width: 100%; padding: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; border: 2px solid #3d4535; border-radius: 0; background-color: white; outline: none;">
+        <label for="preorder-email">Email *</label>
+        <input type="email" id="preorder-email" name="entry.403953874" required>
       </div>
       <div>
-        <label for="preorder-phone" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Phone *</label>
-        <input type="tel" id="preorder-phone" name="entry.963420574" required style="width: 100%; padding: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; border: 2px solid #3d4535; border-radius: 0; background-color: white; outline: none;">
+        <label for="preorder-phone">Phone *</label>
+        <input type="tel" id="preorder-phone" name="entry.963420574" required>
       </div>
       <div>
-        <label for="preorder-address" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Property Address (auto-filled, you can edit)</label>
-        <textarea id="preorder-address" name="entry.463300287" placeholder="Where will you be planting your forest kit?" style="width: 100%; padding: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; border: 2px solid #3d4535; border-radius: 0; background-color: white; outline: none; min-height: 80px; resize: vertical;"></textarea>
+        <label for="preorder-address">Property address (auto-filled, you can edit)</label>
+        <textarea id="preorder-address" name="entry.463300287" placeholder="Where will you be planting your forest kit?"></textarea>
       </div>
       <div>
-        <label for="preorder-area" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Approximate Area (m&#178;) *</label>
-        <input type="number" id="preorder-area" name="entry.2073002838" required placeholder="e.g., 50" style="width: 100%; padding: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; border: 2px solid #3d4535; border-radius: 0; background-color: white; outline: none;">
+        <label for="preorder-area">Approximate area (m²) *</label>
+        <input type="number" id="preorder-area" name="entry.2073002838" required placeholder="e.g. 50">
       </div>
       <div>
-        <label for="preorder-evc" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Preferred EVC</label>
-        <input type="text" id="preorder-evc" name="entry.10172062" style="width: 100%; padding: 1rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; border: 2px solid #e2e8f0; border-radius: 0; background-color: #f5f5f5; outline: none; color: #666;">
+        <label for="preorder-evc">Preferred EVC</label>
+        <input type="text" id="preorder-evc" name="entry.10172062">
       </div>
-      <button type="submit" style="padding: 1.2rem 2.5rem; background-color: #3d4535; color: #fff0dc; border: none; border-radius: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s; margin-top: 1rem;">Submit Pre-Order</button>
+      <button class="btn primary" type="submit">Submit pre-order</button>
     </form>
-    <iframe name="preorder-iframe" style="display:none;"></iframe>
+    <iframe name="preorder-iframe" title="Form response" style="display:none"></iframe>
   </div>
 </div>
 
-<!-- Leaflet, Turf &amp; fetch logic -->
+<!-- Leaflet, Turf and fetch logic -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
-<script src="fmeg-gate.js"></script>
+<script src="fmeg-gate.js?v=20270101"></script>
 <script src="plant-results.js?v=20261209"></script>
-<script src="evc-fetch.js?v=20261209"></script>
-
-<!-- PWA Service Worker Registration -->
+<script src="evc-fetch.js?v=20270101"></script>
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js')
-        .then((registration) => { console.log('ServiceWorker registered:', registration.scope); })
-        .catch((error) => { console.log('ServiceWorker registration failed:', error); });
-    });
-  }
-</script>
-
-<!-- Skin behaviour: reveal-on-scroll + nav border -->
-<script>
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('is-in')})},{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-  addEventListener('scroll',function(){document.querySelector('.nav').classList.toggle('is-scrolled',scrollY>8)},{passive:true});
+// PWA
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js')
+    .catch(error => console.log('ServiceWorker registration failed:', error)));
+}
+// Season (southern hemisphere)
+document.getElementById('season').textContent =
+  ['SUMMER','SUMMER','AUTUMN','AUTUMN','AUTUMN','WINTER','WINTER','WINTER','SPRING','SPRING','SPRING','SUMMER'][new Date().getMonth()];
+// Scroll reveals
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>

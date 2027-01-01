@@ -1,183 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  
-  <!-- PWA Configuration -->
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#3d4535">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Ecological Garden">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | Gardener &amp; Son</title>
+<meta name="theme-color" content="#3d4535">
 
-  <title>About Us | Gardener & Son</title>
-  <link rel="stylesheet" href="/assets/brand.css">
-  <style>
-    .container { max-width: 900px; }
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ecological Garden">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-    .intro {
-      background: rgba(255, 255, 255, 0.5);
-      padding: 2rem 2.5rem;
-      margin-bottom: 4rem;
-      font-size: 1.1rem;
-      line-height: 1.9;
-    }
-
-    .profile {
-      margin-bottom: 4rem;
-      padding: 2.5rem;
-      background-color: var(--green);
-      color: var(--beige);
-    }
-
-    .profile h2 {
-      font-family: var(--font-hero);
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0;
-      line-height: 1.2;
-    }
-
-    .profile h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 2rem; opacity: 0.9; font-style: italic; }
-    .profile p { font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem; }
-    .profile p:last-child { margin-bottom: 0; }
-
-    .transition-text {
-      text-align: center;
-      font-size: clamp(1.3rem, 3vw, 1.7rem);
-      font-style: italic;
-      color: var(--ink);
-      margin: 3rem 0;
-      padding: 0 2rem;
-      opacity: 0.85;
-    }
-
-    .together {
-      background: rgba(255, 255, 255, 0.5);
-      padding: 2.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .together h2 {
-      font-family: var(--font-hero);
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      color: var(--ink);
-      margin-bottom: 2rem;
-      letter-spacing: 0;
-      line-height: 1.2;
-    }
-
-    .together p { font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem; }
-    .together ul { list-style: none; padding: 0; margin: 2rem 0; }
-
-    .together ul li {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      padding: 0.75rem 0 0.75rem 2rem;
-      position: relative;
-    }
-
-    .together ul li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--ink);
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-
-    .vision {
-      text-align: center;
-      padding: 3rem 2rem;
-      background-color: var(--green);
-      color: var(--beige);
-      margin-bottom: 3rem;
-    }
-
-    .vision p {
-      font-size: clamp(1.2rem, 3vw, 1.6rem);
-      line-height: 1.8;
-      font-style: italic;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .contact-info-section {
-      background: rgba(255, 255, 255, 0.5);
-      padding: 2.5rem;
-      margin-bottom: 3rem;
-      text-align: center;
-    }
-
-    .contact-info-section h2 {
-      font-family: var(--font-hero);
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      color: var(--ink);
-      margin-bottom: 2rem;
-      letter-spacing: 0;
-    }
-
-    .contact-details {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-
-    .contact-item { padding: 1.5rem; background: white; }
-    .contact-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; opacity: 0.7; }
-    .contact-item p { font-size: 1.1rem; line-height: 1.6; }
-    .contact-item a { color: var(--ink); text-decoration: none; font-weight: 500; }
-    .contact-item a:hover { opacity: 0.7; }
-
-    @media (max-width: 768px) {
-      .intro, .profile, .together, .contact-info-section { padding: 1.5rem; }
-      .profile h3 { font-size: 1rem; }
-      .transition-text { font-size: 1.2rem; margin: 2rem 0; }
-      .contact-details { grid-template-columns: 1fr; gap: 1rem; }
-    }
-
-    @media (max-width: 480px) {
-      .intro, .profile, .together, .contact-info-section { padding: 1.2rem; }
-      .transition-text { font-size: 1.1rem; }
-    }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,300..600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/gs.css?v=20270101">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-  <a href="index.html" class="back-button">←</a>
-  <a href="https://www.gardenerandson.com" target="_blank" class="brand-badge">Gardener & Son</a>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="brand">
+    <a class="home" href="https://www.gardenerandson.com/">Gardener <em>&amp;</em> Son</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="site" href="/">Find My Ecological Garden</a>
+  </div>
+  <div class="links">
+    <a class="hide-sm" href="/#why">Why</a>
+    <a class="hide-sm" href="/about.html" aria-current="page">About</a>
+    <a class="hide-sm" href="/contact.html">Contact</a>
+    <a class="go" href="/#find">Find →</a>
+  </div>
+</nav>
 
-  <div class="container">
-    <div class="hero">
-      <h1>About Us</h1>
-      <p class="subtitle">Gardener & Son</p>
+<main id="main">
+<header class="page-head"><div>
+  <div class="label">Gardener &amp; Son</div>
+  <h1>About us</h1>
+  <div class="foot"><p>Tyson &amp; Natasha — Co-Founders, Garden Makers, Storytellers</p></div>
+</div></header>
+<section class="light">
+<div class="panel">
+  <div class="panel-row">
+    <div class="label">The studio</div>
+    <div>
+      <p>Gardener &amp; Son was founded by Tyson and Natasha, partners in life and creative vision, who share a belief that gardens can be both ecological and deeply human. Together, they've shaped one of Melbourne's most distinctive ecological garden design studios — where science, story, and design come together to restore beauty and biodiversity.</p>
     </div>
-
-    <div class="intro">
-      <p><strong>Tyson & Natasha — Co-Founders, Garden Makers, Storytellers</strong></p><br>
-      <p>Gardener & Son was founded by Tyson and Natasha, partners in life and creative vision, who share a belief that gardens can be both ecological and deeply human. Together, they've shaped one of Melbourne's most distinctive ecological garden design studios — where science, story, and design come together to restore beauty and biodiversity.</p>
-    </div>
-
-    <div class="profile">
-      <h2>Tyson</h2>
-      <h3>Ecological Designer & Land Reader</h3>
+  </div>
+  <div class="panel-row">
+    <div class="label">Tyson</div>
+    <div>
+      <h2>Ecological Designer &amp; Land Reader</h2>
       <p>Tyson approaches every landscape through the lens of custodianship, biophilic experience, and human health. He designs with the understanding that gardens should restore people as much as they restore place.</p>
       <p>His work is anchored in regenerative practice, the circular economy, and a deep respect for how healthy ecosystems function — creating landscapes that elevate wellbeing and feel deeply connected to Country.</p>
     </div>
-
-    <p class="transition-text">Where Tyson shapes the land, Natasha brings it to life.</p>
-
-    <div class="profile">
-      <h2>Natasha</h2>
-      <h3>Plant Stylist, Palette Maker, Aesthetic Visionary</h3>
-      <p>Natasha designs the plant palettes, plant combinations, and spatial planting rhythms that define each Gardener & Son project. Her intuition for colour, foliage texture, seasonal expression, and the emotional tone of a space is unmatched.</p>
+  </div>
+  <div class="panel-row">
+    <div class="label">Natasha</div>
+    <div>
+      <h2>Plant Stylist, Palette Maker, Aesthetic Visionary</h2>
+      <p>Natasha designs the plant palettes, plant combinations, and spatial planting rhythms that define each Gardener &amp; Son project. Her intuition for colour, foliage texture, seasonal expression, and the emotional tone of a space is unmatched.</p>
       <p>In the studio, she creates environments that feel warm, soulful, and curated. In the garden, she extends that same aesthetic into living form — crafting plant communities that are not only beautiful but ecologically functional, climate-responsive, and generous to wildlife.</p>
     </div>
-
-    <div class="together">
+  </div>
+  <div class="panel-row">
+    <div class="label">Together</div>
+    <div>
       <h2>Together — A Studio Built on Ecology, Design, and Story</h2>
       <p>Tyson and Natasha blend their gifts to create gardens that are immersive, biodiverse, culturally grounded, and genuinely regenerative. Their work is defined by:</p>
       <ul>
@@ -187,43 +78,49 @@
         <li>a design style that is naturalistic, soulful, and deeply place-based</li>
       </ul>
     </div>
-
-    <div class="vision">
+  </div>
+  <div class="panel-row">
+    <div class="label">One garden at a time</div>
+    <div>
       <p>Their work is about repairing Country — starting with the soil underfoot, and building outward from there, one garden at a time.</p>
     </div>
+  </div>
+</div>
+<div class="panel cols">
+  <div><div class="label">Studio</div><p>140 Auburn Road<br>Hawthorn 3122<br>EVC 55 — Plains Grassy Woodland</p></div>
+  <div><div class="label">Email</div><p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a></p></div>
+  <div><div class="label">Mobile</div><p><a href="tel:+61406059866">0406 059 866</a></p></div>
+  <div><div class="label">Connect</div><p><a href="https://www.instagram.com/gardenerandson/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.gardenerandson.com/">gardenerandson.com</a></p></div>
+</div>
+</section>
+</main>
 
-    <div class="contact-info-section">
-      <h2>Visit Our Studio</h2>
-      <div class="contact-details">
-        <div class="contact-item">
-          <h3>Studio</h3>
-          <p>140 Auburn Road<br>Hawthorn 3122<br>(EVC 55 — Plains Grassy Woodland)</p>
-          
-        </div>
-        <div class="contact-item">
-          <h3>Email</h3>
-          <p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a></p>
-        </div>
-        <div class="contact-item">
-          <h3>Mobile</h3>
-          <p><a href="tel:0406059866">0406 059 866</a></p>
-        </div>
-        <div class="contact-item">
-          <h3>Connect</h3>
-          <p>
-            <a href="https://www.instagram.com/gardenerandson/" target="_blank">Instagram</a><br>
-            <a href="https://www.gardenerandson.com" target="_blank">gardenerandson.com</a>
-          </p>
-        </div>
-      </div>
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="label">Find My Ecological Garden</div>
+      <p>The plant community that belongs to your address. Made by Gardener &amp; Son, an ecological design studio.</p>
+      <p><a href="/#find">Find my garden</a><br><a href="/about.html">About</a><br><a href="/contact.html">Contact</a><br><a href="/privacy.html">Privacy</a></p>
+    </div>
+    <div>
+      <div class="label">Contact</div>
+      <p><a href="mailto:hello@gardenerandson.com">hello@gardenerandson.com</a><br><a href="tel:+61406059866">0406 059 866</a></p>
+    </div>
+    <div>
+      <div class="label">Studio</div>
+      <p>140 Auburn Road, Hawthorn VIC 3122</p>
+    </div>
+    <div>
+      <div class="label">Our wider practice</div>
+      <p><a href="https://www.gardenerandson.com/">Gardener &amp; Son — studio</a><br><a href="https://plantsofplace.com/">Plants of Place — nursery</a><br><a href="https://heirloomgardenobjects.com/">Heirloom — objects</a><br><a href="https://guide.gardenerandson.com/">Field Guide — practice</a></p>
+      <p><a href="https://findmyevc.com/">Find My EVC</a><br><a href="https://findmynativeplants.com.au/">Find My Native Plants</a><br><a href="https://ecologicalregistry.org/">Ecological Registry</a></p>
     </div>
   </div>
-
-  <!-- Footer - exact match from evc-map page -->
-  <footer id="footer">
-    <div class="acknowledgement">
-      <p>
-        At Gardener & Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric — each garden a quiet act of remembrance and renewal.
-      </p>
-    </div>
-    <p>
+  <div class="ack">
+    <div class="label">Acknowledgement of Country</div>
+    <p>At Gardener &amp; Son, we acknowledge the Wurundjeri Woi Wurrung people of the Kulin Nation, the Traditional Custodians of the land on which we live and work. We honour their enduring connection to Country — and the grasslands, woodlands, and wetlands that once flourished here through generations of care and balance. These living systems were not lost to time, but to disconnection. Our work seeks to rekindle that relationship, restoring native ecologies and weaving biodiversity back into the urban fabric — each garden a quiet act of remembrance and renewal.</p>
+  </div>
+  <div class="base"><span>Gardener &amp; Son © 2027</span><a href="https://www.gardenerandson.com/">gardenerandson.com</a><span>Hawthorn ✢ Melbourne</span></div>
+</footer>
+</body>
+</html>
