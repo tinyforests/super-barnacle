@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
           
           alert(errorMsg + " You can also enter your address instead.");
-          locationBtn.textContent = "📍 Use My Location";
+          locationBtn.textContent = "Use my location";
           locationBtn.disabled = false;
         },
         options
@@ -166,7 +166,7 @@ function geocodeAddress(address) {
       alert(err.message);
       const searchBtn = document.getElementById("search-button");
       searchBtn.disabled = false;
-      searchBtn.textContent = "Find My Garden";
+      searchBtn.textContent = "Find my garden →";
     });
 }
 
@@ -179,37 +179,7 @@ function setupAddressAutocomplete() {
   
   const dropdown = document.createElement("div");
   dropdown.id = "address-autocomplete";
-  dropdown.style.display = "none";
-  dropdown.style.position = "absolute";
-  dropdown.style.zIndex = "1000";
-  dropdown.style.backgroundColor = "white";
-  dropdown.style.border = "2px solid #3d4535";
-  dropdown.style.borderRadius = "0";
-  dropdown.style.maxHeight = "300px";
-  dropdown.style.overflowY = "auto";
-  dropdown.style.boxShadow = "0 4px 6px rgba(0,0,0,0.1)";
-  dropdown.style.width = input.offsetWidth + "px";
-  dropdown.style.marginTop = "8px";
-  
-  form.parentNode.insertBefore(dropdown, form.nextSibling);
-  
-  function positionDropdown() {
-    const rect = input.getBoundingClientRect();
-    const isMobile = window.innerWidth <= 768;
-    
-    if (isMobile) {
-      dropdown.style.position = "absolute";
-      const formRect = form.getBoundingClientRect();
-      dropdown.style.top = (formRect.height + 8) + "px";
-      dropdown.style.left = "0";
-      dropdown.style.width = "100%";
-    } else {
-      dropdown.style.position = "fixed";
-      dropdown.style.top = (rect.bottom + 8) + "px";
-      dropdown.style.left = rect.left + "px";
-      dropdown.style.width = rect.width + "px";
-    }
-  }
+  input.parentNode.appendChild(dropdown); // .field is the positioned parent, see gs.css
   
   input.addEventListener("input", (e) => {
     const query = e.target.value.trim();
@@ -225,25 +195,11 @@ function setupAddressAutocomplete() {
     }, 300);
   });
   
-  window.addEventListener("scroll", () => {
-    if (dropdown.style.display !== "none") {
-      positionDropdown();
-    }
-  });
-  
   document.addEventListener("click", (e) => {
     if (e.target !== input && e.target.closest("#address-autocomplete") === null) {
       hideAutocomplete();
     }
   });
-  
-  window.addEventListener("resize", () => {
-    if (dropdown.style.display !== "none") {
-      positionDropdown();
-    }
-  });
-  
-  dropdown.positionDropdown = positionDropdown;
 }
 
 function fetchAddressSuggestions(query) {
@@ -298,23 +254,9 @@ function displayAutocompleteSuggestions(results) {
   results.forEach((result, index) => {
     const item = document.createElement("div");
     item.className = "autocomplete-item";
-    item.style.padding = "12px 16px";
-    item.style.cursor = "pointer";
-    item.style.borderBottom = index < results.length - 1 ? "1px solid #e2e8f0" : "none";
-    item.style.transition = "background-color 0.2s";
-    item.style.fontFamily = "'IBM Plex Mono', monospace";
-    item.style.fontSize = "14px";
     
     const displayName = result.display_name;
     item.textContent = displayName;
-    
-    item.addEventListener("mouseenter", () => {
-      item.style.backgroundColor = "#f7f7f7";
-    });
-    
-    item.addEventListener("mouseleave", () => {
-      item.style.backgroundColor = "white";
-    });
     
     item.addEventListener("click", () => {
       selectAddress(result);
@@ -323,8 +265,10 @@ function displayAutocompleteSuggestions(results) {
     dropdown.appendChild(item);
   });
   
-  dropdown.positionDropdown();
   dropdown.style.display = "block";
+  // Open upwards when there isn't room below the field (it sits low in the hero).
+  const field = dropdown.parentNode.getBoundingClientRect();
+  dropdown.classList.toggle("up", window.innerHeight - field.bottom < dropdown.offsetHeight && field.top - 58 > window.innerHeight - field.bottom);
 }
 
 function selectAddress(result) {
@@ -404,11 +348,11 @@ function fetchEVCData(lat, lon) {
       alert(err.message);
       const searchBtn = document.getElementById("search-button");
       searchBtn.disabled = false;
-      searchBtn.textContent = "Find My Garden";
+      searchBtn.textContent = "Find my garden →";
       
       const locationBtn = document.getElementById("location-button");
       locationBtn.disabled = false;
-      locationBtn.textContent = "📍 Use My Location";
+      locationBtn.textContent = "Use my location";
     });
 }
 
@@ -751,11 +695,11 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
   // Reset buttons
   const searchBtn = document.getElementById("search-button");
   searchBtn.disabled = false;
-  searchBtn.textContent = "Find My Garden";
+  searchBtn.textContent = "Find my garden →";
   
   const locationBtn = document.getElementById("location-button");
   locationBtn.disabled = false;
-  locationBtn.textContent = "📍 Use My Location";
+  locationBtn.textContent = "Use my location";
   
   // Store globally
   window.currentLat = lat;
@@ -797,12 +741,9 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
   
   const statusEl = document.getElementById("modal-evc-status");
   statusEl.textContent = status || "Not specified";
-  statusEl.style.lineHeight = "1.2";
-  statusEl.style.marginBottom = "5px";
   
   const regionEl = document.getElementById("modal-evc-region");
   regionEl.textContent = region || "Not specified";
-  regionEl.style.lineHeight = "1.2";
 
   // Modal map — only when we have coordinates
   modalMap && modalMap.remove();
@@ -826,7 +767,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
   
   // Loading state
   const plantsDiv = document.getElementById("modal-plants");
-  plantsDiv.innerHTML = '<p style="text-align: center; padding: 40px; color: #666;">Loading plant data...</p>';
+  plantsDiv.innerHTML = '<p class="status-text">Loading plant data...</p>';
   plantsDiv.style.display = "block";
 
   // Fetch plant data
@@ -849,56 +790,27 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         // Add urban fallback disclaimer if needed
         if (isUrbanFallback) {
           const disclaimerEl = document.createElement("p");
-          disclaimerEl.style.marginTop = "15px";
-          disclaimerEl.style.padding = "12px";
-          disclaimerEl.style.background = "rgba(122, 138, 111, 0.1)";
-          disclaimerEl.style.borderLeft = "3px solid #7a8a6f";
-          disclaimerEl.style.fontSize = "14px";
-          disclaimerEl.style.lineHeight = "1.6";
-          disclaimerEl.style.color = "#5a6352";
+          disclaimerEl.className = "result-note";
           disclaimerEl.innerHTML = "<strong>Note:</strong> This address is in an urbanized area where detailed pre-1750 vegetation mapping isn't available. Based on nearby remnant bushland, your location would have been <strong>" + name + "</strong>.";
           descriptionEl.parentNode.insertBefore(disclaimerEl, descriptionEl.nextSibling);
         }
         
         // Add Ecological Registry banner
-        const registryBanner = document.createElement("div");
-        registryBanner.style.marginTop = "20px";
-        registryBanner.style.padding = "15px";
-        registryBanner.style.background = "rgba(122, 138, 111, 0.1)";
-        registryBanner.style.borderLeft = "3px solid #7a8a6f";
-        registryBanner.style.borderRadius = "0";
-        registryBanner.style.cursor = "pointer";
-        registryBanner.style.transition = "background 0.2s";
-        registryBanner.addEventListener("mouseover", () => { registryBanner.style.background = "rgba(122, 138, 111, 0.15)"; });
-        registryBanner.addEventListener("mouseout", () => { registryBanner.style.background = "rgba(122, 138, 111, 0.1)"; });
-        
-        const registryTitle = document.createElement("strong");
-        registryTitle.textContent = "Register Your Ecological Garden";
-        registryTitle.style.display = "block";
-        registryTitle.style.fontSize = "14px";
-        registryTitle.style.marginBottom = "8px";
-        registryTitle.style.color = "#3d4535";
-        registryBanner.appendChild(registryTitle);
-        
-        const registryText = document.createElement("p");
-        registryText.innerHTML = "Once you've planted your ecological garden, add it to the Victorian Ecological Registry to contribute to biodiversity mapping and connect with other ecological gardeners. <a href='https://tinyforests.github.io/reg/' target='_blank' style='color: #3d4535; font-weight: 600; text-decoration: underline;'>Visit the Registry →</a>";
-        registryText.style.fontSize = "14px";
-        registryText.style.lineHeight = "1.6";
-        registryText.style.margin = "0";
-        registryText.style.color = "#5a6352";
-        registryBanner.appendChild(registryText);
-        
-        registryBanner.addEventListener("click", (e) => {
-          if (e.target.tagName !== 'A') {
-            window.open("https://tinyforests.github.io/reg/", "_blank");
-          }
-        });
+        const registryBanner = document.createElement("a");
+        registryBanner.className = "registry-banner";
+        registryBanner.href = "https://ecologicalregistry.org/";
+        registryBanner.target = "_blank";
+        registryBanner.rel = "noopener";
+        registryBanner.innerHTML = `
+          <div>
+            <h3>Register your ecological garden.</h3>
+            <p>Once you've planted your ecological garden, add it to the Ecological Registry to contribute to biodiversity mapping and connect with other ecological gardeners.</p>
+          </div>
+          <span class="btn">Visit the Registry →</span>`;
         
         descriptionEl.parentNode.insertBefore(registryBanner, descriptionEl.nextSibling);
       } else {
         descriptionEl.innerHTML = `We're still researching the best plant species for <strong>${name}</strong>. Check back soon for our curated recommendations!`;
-        descriptionEl.style.fontStyle = "normal";
-        descriptionEl.style.color = "#666";
       }
 
       // Flatten recommendations to {layer, name, common}[] for the gate
@@ -926,12 +838,6 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
           if (plants.length > 0) {
             const titleEl = document.createElement("h2");
             titleEl.textContent = "Here are indigenous plants suited to your area.";
-            titleEl.style.fontFamily = "'Abril Fatface', serif";
-            titleEl.style.fontSize = "28px";
-            titleEl.style.marginTop = "30px";
-            titleEl.style.marginBottom = "20px";
-            titleEl.style.lineHeight = "1.2";
-            titleEl.style.color = "inherit";
             container.appendChild(titleEl);
 
             // Group by layer, preserving order
@@ -945,23 +851,12 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
             layerOrder.forEach(layerName => {
               const layerDiv = document.createElement("div");
               layerDiv.className = "layer";
-              layerDiv.style.marginBottom = "20px";
-              layerDiv.style.overflow = "visible";
 
               const heading = document.createElement("h3");
               heading.textContent = layerName;
-              heading.style.fontWeight = "700";
-              heading.style.fontSize = "16px";
-              heading.style.marginBottom = "10px";
-              heading.style.lineHeight = "1.3";
-              heading.style.color = "inherit";
               layerDiv.appendChild(heading);
 
               const list = document.createElement("ul");
-              list.style.listStyle = "none";
-              list.style.padding = "0";
-              list.style.margin = "0";
-              list.style.overflow = "visible";
 
               byLayer[layerName].forEach(async (p) => {
                 const plantStr = p.name + (p.common ? ' (' + p.common + ')' : '');
@@ -971,7 +866,6 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
                 list.appendChild(item);
                 const thumbSlot = item.querySelector('.fmeg-plant-image');
                 const imageCheck = await FMEGPlants.checkImage(p);
-                const thumbSize = 44;
 
                 if (imageCheck.exists) {
                   // Inline thumbnail shown in the modal, enlarges on hover
@@ -980,38 +874,14 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
                   thumb.src = imageCheck.url;
                   thumb.alt = plantStr;
                   thumb.loading = "lazy";
-                  thumb.style.width = thumbSize + "px";
-                  thumb.style.height = thumbSize + "px";
-                  thumb.style.objectFit = "cover";
-                  thumb.style.flex = "0 0 auto";
-                  thumb.style.display = "block";
-                  thumb.style.borderRadius = "0";
-                  thumb.style.cursor = "pointer";
-                  thumb.style.transition = "transform 0.3s";
                   thumbSlot.replaceChildren(thumb);
 
                   const tooltip = document.createElement("div");
                   tooltip.className = "plant-image-tooltip";
-                  tooltip.style.display = "none";
-                  tooltip.style.position = "fixed";
-                  tooltip.style.zIndex = "99999";
-                  tooltip.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.3)";
-                  tooltip.style.borderRadius = "0";
-                  tooltip.style.overflow = "hidden";
-                  tooltip.style.pointerEvents = "none";
 
                   const img = document.createElement("img");
                   img.src = imageCheck.url;
                   img.alt = plantStr;
-                  img.style.objectFit = "cover";
-                  img.style.display = "block";
-                  img.style.borderRadius = "0";
-
-                  const preview = window.innerWidth <= 768 ? 200 : 250;
-                  tooltip.style.width = preview + "px";
-                  tooltip.style.height = preview + "px";
-                  img.style.width = preview + "px";
-                  img.style.height = preview + "px";
 
                   tooltip.appendChild(img);
                   document.body.appendChild(tooltip);
@@ -1046,72 +916,36 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
       const kitDetails = getKitDetails(name);
       
       const kitSection = document.createElement("div");
-      kitSection.style.marginTop = "40px";
-      kitSection.style.padding = "30px";
-      kitSection.style.background = "rgba(255, 255, 255, 0.5)";
-      kitSection.style.borderRadius = "0";
-      kitSection.style.border = "1px solid #e2e8f0";
+      kitSection.className = "offer";
       
       const kitTitle = document.createElement("h2");
       kitTitle.textContent = "Grow your own ecological garden.";
-      kitTitle.style.fontFamily = "'Abril Fatface', serif";
-      kitTitle.style.fontSize = "28px";
-      kitTitle.style.marginBottom = "15px";
-      kitTitle.style.lineHeight = "1.2";
-      kitTitle.style.color = "#3d4535";
       kitSection.appendChild(kitTitle);
       
       const kitIntro = document.createElement("p");
       kitIntro.textContent = "Purchase a curated indigenous planting kit ecologically suited to your location. Hand selected for structural diversity, wildlife value, and aesthetic beauty.";
-      kitIntro.style.fontSize = "16px";
-      kitIntro.style.lineHeight = "1.6";
-      kitIntro.style.color = "#666";
-      kitIntro.style.marginBottom = "25px";
       kitSection.appendChild(kitIntro);
       
       if (kitDetails) {
-        const kitImageContainer = document.createElement("div");
-        kitImageContainer.style.marginBottom = "20px";
-        kitImageContainer.style.borderRadius = "0";
-        kitImageContainer.style.overflow = "hidden";
-        
         const kitImage = document.createElement("img");
         kitImage.src = `images/evcs/${kitDetails.image}`;
         kitImage.alt = `${name} Forest Kit`;
-        kitImage.style.width = "100%";
-        kitImage.style.height = "200px";
-        kitImage.style.objectFit = "cover";
-        kitImage.style.display = "block";
         kitImage.onerror = function() {
           this.src = 'images/evcs/ecological-garden-kit.jpg';
           this.onerror = function() { this.style.display = 'none'; };
         };
         
-        kitImageContainer.appendChild(kitImage);
-        kitSection.appendChild(kitImageContainer);
+        kitSection.appendChild(kitImage);
         
         const kitEvcName = document.createElement("h3");
         kitEvcName.textContent = name;
-        kitEvcName.style.fontFamily = "'Abril Fatface', serif";
-        kitEvcName.style.fontSize = "28px";
-        kitEvcName.style.color = "#3d4535";
-        kitEvcName.style.marginBottom = "20px";
-        kitEvcName.style.lineHeight = "1.2";
-        kitEvcName.style.letterSpacing = "0px";
         kitSection.appendChild(kitEvcName);
         
         const kitDescription = document.createElement("p");
         kitDescription.textContent = kitDetails.description;
-        kitDescription.style.marginBottom = "20px";
-        kitDescription.style.color = "#666";
-        kitDescription.style.fontSize = "16px";
-        kitDescription.style.lineHeight = "1.6";
         kitSection.appendChild(kitDescription);
         
         const featuresList = document.createElement("ul");
-        featuresList.style.listStyle = "none";
-        featuresList.style.margin = "1.5rem 0";
-        featuresList.style.padding = "0";
         
         const features = [
           '10 indigenous plants per m²',
@@ -1123,50 +957,19 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         features.forEach(feature => {
           const li = document.createElement("li");
           li.textContent = feature;
-          li.style.padding = "0.5rem 0";
-          li.style.paddingLeft = "1.5rem";
-          li.style.position = "relative";
-          li.style.color = "#3d4535";
-          const checkmark = document.createElement("span");
-          checkmark.textContent = "✓";
-          checkmark.style.position = "absolute";
-          checkmark.style.left = "0";
-          checkmark.style.color = "#3d4535";
-          checkmark.style.fontWeight = "bold";
-          li.insertBefore(checkmark, li.firstChild);
           featuresList.appendChild(li);
         });
         kitSection.appendChild(featuresList);
         
         const kitPrice = document.createElement("div");
-        kitPrice.style.fontFamily = "'Abril Fatface', serif";
-        kitPrice.style.fontSize = "2.5rem";
-        kitPrice.style.color = "#3d4535";
-        kitPrice.style.marginBottom = "20px";
-        kitPrice.innerHTML = '$89 <span style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">per m²</span> <span class="mobile-break" style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">plus shipping</span>';
+        kitPrice.className = "price";
+        kitPrice.innerHTML = '$89 <small>per m² plus shipping</small>';
         kitSection.appendChild(kitPrice);
         
-        if (!document.getElementById('kit-mobile-style')) {
-          const style = document.createElement('style');
-          style.id = 'kit-mobile-style';
-          style.textContent = `@media (max-width: 768px) { .mobile-break::before { content: "\\A"; white-space: pre; } }`;
-          document.head.appendChild(style);
-        }
-        
         const kitButton = document.createElement("button");
-        kitButton.textContent = "Buy Your Garden Kit";
-        kitButton.style.background = "#3d4535";
-        kitButton.style.color = "#fff0dc";
-        kitButton.style.border = "none";
-        kitButton.style.padding = "14px 28px";
-        kitButton.style.borderRadius = "0";
-        kitButton.style.fontSize = "16px";
-        kitButton.style.fontWeight = "600";
-        kitButton.style.cursor = "pointer";
-        kitButton.style.transition = "all 0.2s";
-        kitButton.style.width = "100%";
-        kitButton.addEventListener("mouseover", () => { kitButton.style.transform = "scale(1.02)"; });
-        kitButton.addEventListener("mouseout", () => { kitButton.style.transform = "scale(1)"; });
+        kitButton.type = "button";
+        kitButton.className = "btn primary";
+        kitButton.textContent = "Buy your garden kit →";
         kitButton.addEventListener("click", () => {
           const cleanEvcName = name.replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').toLowerCase();
           const timestamp = new Date().toISOString().split('T')[0];
@@ -1180,165 +983,19 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
       } else {
         const comingSoon = document.createElement("p");
         comingSoon.innerHTML = `We don't have a forest kit for <strong>${name}</strong> yet, but we're curating one! In the meantime, explore our other kits to see what's possible with native plantings.`;
-        comingSoon.style.color = "#666";
-        comingSoon.style.fontSize = "16px";
-        comingSoon.style.lineHeight = "1.6";
-        comingSoon.style.marginBottom = "20px";
         kitSection.appendChild(comingSoon);
         
         const exploreButton = document.createElement("button");
+        exploreButton.type = "button";
+        exploreButton.className = "btn primary";
         exploreButton.textContent = "Explore forest kits →";
-        exploreButton.style.background = "#3d4535";
-        exploreButton.style.color = "#fff0dc";
-        exploreButton.style.border = "none";
-        exploreButton.style.padding = "14px 28px";
-        exploreButton.style.borderRadius = "0";
-        exploreButton.style.fontSize = "16px";
-        exploreButton.style.fontWeight = "600";
-        exploreButton.style.cursor = "pointer";
-        exploreButton.style.transition = "all 0.2s";
-        exploreButton.style.width = "100%";
-        exploreButton.addEventListener("mouseover", () => { exploreButton.style.transform = "scale(1.02)"; });
-        exploreButton.addEventListener("mouseout", () => { exploreButton.style.transform = "scale(1)"; });
         exploreButton.addEventListener("click", () => { window.location.href = "explore.html"; });
         kitSection.appendChild(exploreButton);
       }
       
           container.appendChild(kitSection);
 
-          // Tee Section (continuing from kit section...)
-      const teeSection = document.createElement("div");
-      teeSection.style.marginTop = "20px";
-      teeSection.style.padding = "30px";
-      teeSection.style.background = "rgba(255, 255, 255, 0.7)";
-      teeSection.style.borderRadius = "0";
-      teeSection.style.border = "1px solid #e2e8f0";
-      
-      const teeTitle = document.createElement("h2");
-      teeTitle.textContent = "Wear your Ecological Garden.";
-      teeTitle.style.fontFamily = "'Abril Fatface', serif";
-      teeTitle.style.fontSize = "28px";
-      teeTitle.style.marginBottom = "15px";
-      teeTitle.style.lineHeight = "1.2";
-      teeTitle.style.color = "#3d4535";
-      teeSection.appendChild(teeTitle);
-      
-      const slug = name.toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/['']/g, '')
-        .replace(/&/g, 'and');
-      const imageFilename = slug + '.jpg';
-      
-      const imageContainer = document.createElement("div");
-      imageContainer.style.marginBottom = "20px";
-      imageContainer.style.textAlign = "center";
-      
-      const teeImage = document.createElement("img");
-      teeImage.src = `images/tees/${imageFilename}`;
-      teeImage.alt = `${name} Tee`;
-      teeImage.style.maxWidth = "100%";
-      teeImage.style.height = "auto";
-      teeImage.style.borderRadius = "0";
-      teeImage.style.maxHeight = "300px";
-      teeImage.style.objectFit = "contain";
-      
-      teeImage.onerror = function() {
-        console.log(`[Tee] No image found for "${name}" (${slug}) — add images/tees/${slug}.jpg to enable tee section`);
-        teeSection.style.display = 'none';
-      };
-      
-      imageContainer.appendChild(teeImage);
-      teeSection.appendChild(imageContainer);
-      
-      teeImage.onload = function() {
-        const teeEvcTitle = document.createElement("h3");
-        teeEvcTitle.innerHTML = `${name} Tee`;
-        teeEvcTitle.style.fontFamily = "'Abril Fatface', serif";
-        teeEvcTitle.style.fontSize = "28px";
-        teeEvcTitle.style.color = "#3d4535";
-        teeEvcTitle.style.marginBottom = "15px";
-        teeEvcTitle.style.lineHeight = "1.2";
-        teeSection.appendChild(teeEvcTitle);
-        
-        const teeDescription = document.createElement("div");
-        teeDescription.innerHTML = `
-          <p style="margin-bottom: 10px; font-weight: 600; color: #3d4535;">Koa Goods Classic Hemp Tee</p>
-          <p style="margin-bottom: 8px; color: #666;">A timeless everyday layer made from a 210 gsm blend of hemp and organic cotton. Each piece is crafted by Koa Goods in carbon-neutral workshops, where a tree is planted for every order. Naturally breathable, soft against the skin, and designed with a relaxed fit and ribbed detailing.</p>
-        `;
-        teeDescription.style.marginBottom = "20px";
-        teeDescription.style.fontSize = "16px";
-        teeSection.appendChild(teeDescription);
-        
-        const teePrice = document.createElement("div");
-        teePrice.style.fontFamily = "'Abril Fatface', serif";
-        teePrice.style.fontSize = "2.5rem";
-        teePrice.style.color = "#3d4535";
-        teePrice.style.marginBottom = "20px";
-        teePrice.innerHTML = '$55 <span style="font-size: 1rem; font-family: \'IBM Plex Mono\', monospace; font-weight: normal;">plus shipping</span>';
-        teeSection.appendChild(teePrice);
-        
-        const teeControls = document.createElement("div");
-        teeControls.style.display = "flex";
-        teeControls.style.gap = "10px";
-        teeControls.style.alignItems = "center";
-        
-        const sizeSelect = document.createElement("select");
-        sizeSelect.id = "tee-size-select";
-        sizeSelect.style.flex = "1";
-        sizeSelect.style.padding = "12px";
-        sizeSelect.style.fontSize = "16px";
-        sizeSelect.style.border = "2px solid #3d4535";
-        sizeSelect.style.borderRadius = "0";
-        sizeSelect.style.background = "white";
-        sizeSelect.style.cursor = "pointer";
-        sizeSelect.innerHTML = `
-          <option value="" disabled selected>Choose size</option>
-          <option value="XS">XS</option>
-          <option value="S">S</option>
-          <option value="M">M</option>
-          <option value="L">L</option>
-          <option value="XL">XL</option>
-          <option value="XXL">XXL</option>
-        `;
-        teeControls.appendChild(sizeSelect);
-        
-        const teeButton = document.createElement("button");
-        teeButton.textContent = "Buy now";
-        teeButton.style.background = "#3d4535";
-        teeButton.style.color = "#fff0dc";
-        teeButton.style.border = "none";
-        teeButton.style.padding = "12px 24px";
-        teeButton.style.borderRadius = "0";
-        teeButton.style.fontSize = "16px";
-        teeButton.style.fontWeight = "600";
-        teeButton.style.cursor = "pointer";
-        teeButton.style.transition = "all 0.2s";
-        teeButton.style.whiteSpace = "nowrap";
-        teeButton.addEventListener("mouseover", () => { teeButton.style.transform = "scale(1.02)"; });
-        teeButton.addEventListener("mouseout", () => { teeButton.style.transform = "scale(1)"; });
-        teeButton.addEventListener("click", async () => {
-          const size = sizeSelect.value;
-          if (!size) { alert("Please choose a size first."); return; }
-          const cleanEvcName = name.replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').toLowerCase();
-          const timestamp = new Date().toISOString().split('T')[0];
-          const referenceId = `TEE_${cleanEvcName}_SIZE-${size}_EVC-${code}_DATE-${timestamp}`;
-          const stripeUrl = new URL("https://buy.stripe.com/bJe4gzcyJbgP1wF8FV5Vu04");
-          stripeUrl.searchParams.append("client_reference_id", referenceId);
-          window.open(stripeUrl.toString(), '_blank');
-        });
-        
-        teeControls.appendChild(teeButton);
-        teeSection.appendChild(teeControls);
-        
-        const teeHint = document.createElement("div");
-        teeHint.textContent = "Your size and EVC design are automatically included in your order.";
-        teeHint.style.marginTop = "10px";
-        teeHint.style.fontSize = "14px";
-        teeHint.style.color = "#666";
-        teeSection.appendChild(teeHint);
-      };
-      
-          container.appendChild(teeSection);
+          FMEGTee.mount(container, name, code); // see tee-offer.js
           container.style.display = "block";
         }
       });
@@ -1348,7 +1005,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
       document.getElementById("modal-evc-description").textContent = 
         "Plant data currently unavailable. Please try again later.";
       const plantsDiv = document.getElementById("modal-plants");
-      plantsDiv.innerHTML = '<p style="text-align: center; padding: 40px; color: #666;">Unable to load plant data. Please try again later.</p>';
+      plantsDiv.innerHTML = '<p class="status-text">Unable to load plant data. Please try again later.</p>';
       plantsDiv.style.display = "block";
     });
 

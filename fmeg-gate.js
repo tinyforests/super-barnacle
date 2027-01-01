@@ -60,38 +60,33 @@
   /* ---------- styles (G&S system, injected once) ---------- */
 
   var CSS = [
-    '.fmeg-gate{border-top:1px solid #3d4535;background:#fff0dc;color:#3d4535;',
-    'padding:2.5rem 0;width:100%;font-family:"IBM Plex Sans",sans-serif;}',
+    '.fmeg-gate{margin-top:32px;border:1px solid #3d4535;background:#3d4535;color:#fff0dc;',
+    'padding:24px;font:300 15px/1.6 "IBM Plex Sans",Arial,sans-serif;transition:opacity .3s ease;}',
     '.fmeg-gate *{box-sizing:border-box;border-radius:0;}',
-    '.fmeg-gate .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;',
-    'letter-spacing:.12em;text-transform:uppercase;color:#3d4535;opacity:.75;',
-    'display:block;margin-bottom:10px;}',
-    '.fmeg-gate h3{font-family:"Fraunces",serif;font-weight:600;font-size:22px;',
-    'line-height:1.25;margin:0 0 10px;}',
-    '.fmeg-gate p{font-size:14.5px;line-height:1.6;margin:0 0 18px;}',
-    '.fmeg-gate hr{border:0;border-top:1px solid #B49A63;margin:0 0 18px;}',
-    '.fmeg-gate label{font-family:"IBM Plex Mono",monospace;font-size:12px;',
-    'letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;}',
-    '.fmeg-gate input[type=email]{width:100%;padding:13px 14px;font-size:15px;',
-    'font-family:"IBM Plex Sans",sans-serif;border:1px solid #3d4535;',
-    'background:#fff;color:#3d4535;margin-bottom:12px;}',
-    '.fmeg-gate input[type=email]:focus{outline:2px solid #3d4535;outline-offset:1px;}',
+    '.fmeg-gate .eyebrow{display:block;font:10px/1.5 "IBM Plex Mono",monospace;',
+    'letter-spacing:.12em;text-transform:uppercase;}',
+    '.fmeg-gate h3{font-family:"Literata",Georgia,serif;font-weight:400;',
+    'font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.02em;margin:20px 0 14px;}',
+    '.fmeg-gate p{margin:0 0 20px;max-width:600px;}',
+    '.fmeg-gate hr{border:0;border-top:1px solid #fff0dc40;margin:0 0 20px;}',
+    '.fmeg-gate label{display:block;font:10px "IBM Plex Mono",monospace;',
+    'letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}',
+    '.fmeg-gate input[type=email]{width:100%;height:54px;padding:0 16px;font:300 16px "IBM Plex Sans",Arial,sans-serif;',
+    'border:1px solid #fff0dc;background:transparent;color:#fff0dc;margin-bottom:14px;}',
+    '.fmeg-gate input[type=email]::placeholder{color:#fff0dc;opacity:.62;}',
+    '.fmeg-gate input[type=email]:focus{outline:2px solid #7C9A52;outline-offset:-2px;}',
     '.fmeg-gate .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}',
-    '.fmeg-gate button{width:100%;padding:14px 20px;cursor:pointer;border:0;',
-    'background:#3d4535;color:#fff0dc;font-family:"IBM Plex Mono",monospace;',
-    'font-size:13px;letter-spacing:.08em;text-transform:uppercase;}',
+    '.fmeg-gate button{width:100%;min-height:54px;padding:14px 20px;cursor:pointer;border:0;',
+    'background:#fff0dc;color:#3d4535;font:500 12px "IBM Plex Mono",monospace;',
+    'letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s;}',
+    '.fmeg-gate button:hover{background:#7C9A52;color:#1e2419;}',
     '.fmeg-gate button:disabled{opacity:.6;cursor:wait;}',
-    '.fmeg-gate .consent{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;',
-    'cursor:pointer;font-family:"IBM Plex Sans",sans-serif;font-size:13px;line-height:1.5;',
-    'text-transform:none;letter-spacing:0;color:#3d4535;}',
-    '.fmeg-gate .consent input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;',
-    'accent-color:#3d4535;cursor:pointer;}',
-    '.fmeg-gate .fine{font-size:11px;line-height:1.6;opacity:.78;margin:12px 0 0;}',
-    '.fmeg-gate .err{display:none;font-family:"IBM Plex Mono",monospace;',
-    'font-size:12px;color:#6b2f28;margin:0 0 12px;}',
-    '.fmeg-gate .err.on{display:block;}',
-    '@media (prefers-reduced-motion:no-preference){',
-    '.fmeg-gate{transition:opacity .35s ease;}}'
+    '.fmeg-gate .consent{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;cursor:pointer;',
+    'font:300 14px/1.5 "IBM Plex Sans",Arial,sans-serif;text-transform:none;letter-spacing:0;}',
+    '.fmeg-gate .consent input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#7C9A52;cursor:pointer;}',
+    '.fmeg-gate .fine{font-size:12px;margin:14px 0 0;}',
+    '.fmeg-gate .err{display:none;font-size:14px;border-left:2px solid #fff0dc;padding-left:10px;margin:0 0 14px;}',
+    '.fmeg-gate .err.on{display:block;}'
   ].join('');
 
   function injectStyles() {
@@ -145,7 +140,7 @@
       '<input type="checkbox" id="fmeg-consent" name="consent" required>' +
       '<span>' + esc(CONSENT_TEXT) + '</span>' +
       '</label>' +
-      '<button type="submit" id="fmeg-btn">Unlock my plant list</button>' +
+      '<button type="submit" id="fmeg-btn">Unlock my plant list →</button>' +
       '</form>' +
       '<p class="fine">We’ll email your list and occasional field notes from the studio. ' +
       'No selling, no sharing. Unsubscribe any time.</p>' +
