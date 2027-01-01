@@ -951,7 +951,8 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
           '10 indigenous tubestock per m²',
           `${kitDetails.canopy} canopy, ${kitDetails.shrub} shrub, ${kitDetails.groundcover} groundcover`,
           kitDetails.specialFeature,
-          'Full planting guide included'
+          'Full planting guide included',
+          'Post is $13.95 per order, or collect free from 140 Auburn Road, Hawthorn'
         ];
         
         features.forEach(feature => {
@@ -963,7 +964,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         
         const kitPrice = document.createElement("div");
         kitPrice.className = "price";
-        kitPrice.innerHTML = '$4.40 <small>per tube. $44 per m², plus shipping</small>';
+        kitPrice.innerHTML = '$4.40 <small>per tube. $44 per m²</small>';
         kitSection.appendChild(kitPrice);
         
         const kitButton = document.createElement("button");

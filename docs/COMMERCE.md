@@ -33,7 +33,7 @@ This link is hardcoded in `evc-fetch.js` in the kit button click handler. **If t
 
 ### Price
 
-`$4.40 per tube` (10 per m², so `$44 per m²`, matching Plants of Place tubestock) plus shipping. The Stripe payment link must charge the same $44 per m². Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `kitPrice.innerHTML` assignment).
+`$4.40 per tube` (10 per m², so `$44 per m²`, matching Plants of Place tubestock). Post is `$13.95` per order or free collection from Auburn, also as on Plants of Place. The Stripe payment link must charge the same $44 per m². Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `kitPrice.innerHTML` assignment).
 
 ### Client reference ID
 
