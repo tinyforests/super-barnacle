@@ -13,7 +13,7 @@ The application has three commerce flows:
 
 | Flow | Product | Mechanism | Where |
 |---|---|---|---|
-| Forest kit purchase | Indigenous planting kit, $89/m² | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
+| Forest kit purchase | Indigenous planting kit, $4.40 per tube ($44/m²) | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
 | Ecological tee purchase | My Ecological Garden Tee, $55 | Stripe payment link | EVC modal and Explore (tee-offer.js) |
 | Preorder inquiry | Custom forest kit (large/complex sites) | Google Form | EVC modal preorder button (index.html) |
 
@@ -26,14 +26,14 @@ All three are initiated from the EVC modal after a successful address lookup. Th
 ### Payment link
 
 ```
-https://buy.stripe.com/3cI9AT2Y94Srb7f6xN5Vu01
+https://buy.stripe.com/28E6oH7ep3On6QZaO35Vu06
 ```
 
 This link is hardcoded in `evc-fetch.js` in the kit button click handler. **If the Stripe link changes, update it here and nowhere else** — do not add a second copy anywhere.
 
 ### Price
 
-`$89 per m²` plus shipping. Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `kitPrice.innerHTML` assignment).
+`$4.40 per tube` (10 per m², so `$44 per m²`, matching Plants of Place tubestock) plus shipping. The Stripe payment link must charge the same $44 per m². Displayed in the modal via inline-built DOM elements. The price string is hardcoded in `evc-fetch.js` and is not read from `curated-plants.json`. If the price changes, update `evc-fetch.js` (the `kitPrice.innerHTML` assignment).
 
 ### Client reference ID
 
@@ -165,7 +165,7 @@ Do not store old Stripe URLs in comments — delete them cleanly.
 ## 8. If prices change
 
 1. Open `evc-fetch.js`
-2. Update `$89` in `kitPrice`; update `$55` in `tee-offer.js`
+2. Update `$4.40` and `$44` in `kitPrice`; update `$55` in `tee-offer.js`
 4. Update any references in `AGENTS.md` §6 (current state) if the price affects the product description
 5. Record in `/docs/DECISIONS-LOG.md`
 

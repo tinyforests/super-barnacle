@@ -948,7 +948,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         const featuresList = document.createElement("ul");
         
         const features = [
-          '10 indigenous plants per m²',
+          '10 indigenous tubestock per m²',
           `${kitDetails.canopy} canopy, ${kitDetails.shrub} shrub, ${kitDetails.groundcover} groundcover`,
           kitDetails.specialFeature,
           'Full planting guide included'
@@ -963,7 +963,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
         
         const kitPrice = document.createElement("div");
         kitPrice.className = "price";
-        kitPrice.innerHTML = '$89 <small>per m² plus shipping</small>';
+        kitPrice.innerHTML = '$4.40 <small>per tube. $44 per m², plus shipping</small>';
         kitSection.appendChild(kitPrice);
         
         const kitButton = document.createElement("button");
@@ -974,7 +974,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
           const cleanEvcName = name.replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').toLowerCase();
           const timestamp = new Date().toISOString().split('T')[0];
           const referenceId = `KIT_${cleanEvcName}_EVC-${code}_DATE-${timestamp}`;
-          const stripeUrl = new URL("https://buy.stripe.com/3cI9AT2Y94Srb7f6xN5Vu01");
+          const stripeUrl = new URL("https://buy.stripe.com/28E6oH7ep3On6QZaO35Vu06");
           stripeUrl.searchParams.append("client_reference_id", referenceId);
           window.open(stripeUrl.toString(), '_blank');
         });
