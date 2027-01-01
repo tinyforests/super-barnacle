@@ -974,7 +974,7 @@ function displayModal(name, status, region, code, lat, lon, isUrbanFallback, add
           const cleanEvcName = name.replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').toLowerCase();
           const timestamp = new Date().toISOString().split('T')[0];
           const referenceId = `KIT_${cleanEvcName}_EVC-${code}_DATE-${timestamp}`;
-          const stripeUrl = new URL("https://buy.stripe.com/3cI9AT2Y94Srb7f6xN5Vu01");
+          const stripeUrl = new URL("https://buy.stripe.com/28E6oH7ep3On6QZaO35Vu06");
           stripeUrl.searchParams.append("client_reference_id", referenceId);
           window.open(stripeUrl.toString(), '_blank');
         });

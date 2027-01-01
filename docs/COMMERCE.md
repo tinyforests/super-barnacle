@@ -26,7 +26,7 @@ All three are initiated from the EVC modal after a successful address lookup. Th
 ### Payment link
 
 ```
-https://buy.stripe.com/3cI9AT2Y94Srb7f6xN5Vu01
+https://buy.stripe.com/28E6oH7ep3On6QZaO35Vu06
 ```
 
 This link is hardcoded in `evc-fetch.js` in the kit button click handler. **If the Stripe link changes, update it here and nowhere else** — do not add a second copy anywhere.
