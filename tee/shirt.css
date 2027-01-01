@@ -1,0 +1,12 @@
+/* The recolourable tee, shared by /tee/ and /tee/thanks/.
+   One photo, split in two: shirt-mask.webp is the outline, shirt-shade.webp the folds.
+   Order matters: shirt colour, then the print, then the folds on top, so the ink creases with the cloth. */
+.stage{container-type:size;display:grid;place-items:center;position:relative;overflow:hidden}
+.shirt{position:relative;aspect-ratio:1080/1000;width:min(100cqw,108cqh)}
+.shirt>*{position:absolute}
+.shirt-cloth{inset:0;background:var(--shirt);-webkit-mask:url(/tee/shirt-mask.webp) center/100% 100% no-repeat;mask:url(/tee/shirt-mask.webp) center/100% 100% no-repeat;transition:background-color .4s ease}
+.shirt-folds{inset:0;width:100%;height:100%;display:block}
+.shirt-print{left:50.3%;top:25%;transform:translateX(-50%);color:var(--shirt-ink);transition:color .4s ease;white-space:nowrap}
+.shirt-tag{font:300 1em/1 "IBM Plex Sans",Arial,sans-serif}
+.shirt-name{font:400 1em/1.02 "Abril Fatface",Georgia,serif;letter-spacing:-.025em}   /* same leading as the print files (990/969) */
+@media (prefers-reduced-motion:reduce){.shirt-cloth,.shirt-print{transition:none}}

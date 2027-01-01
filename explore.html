@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/gs.css?v=20270101">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="/assets/plant-results.css?v=20270101">
+<link rel="stylesheet" href="/tee/shirt.css?v=20270101">
 <style>#modal-map,#email-section{display:none}</style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -93,7 +94,6 @@
           <div class="filter-group-label">Products</div>
           <div class="filter-chips">
             <button type="button" class="filter-chip" data-filter="product" data-value="kit">Kit</button>
-            <button type="button" class="filter-chip" data-filter="product" data-value="tee">Tee</button>
             <button type="button" class="filter-chip" data-filter="product" data-value="plants">Plants</button>
           </div>
         </div>
@@ -164,6 +164,8 @@
 
   <!-- Scripts -->
   <script src="plant-results.js?v=20261209"></script>
+<script src="/tee/shirt.js?v=20270101"></script>
+<script src="/tee-offer.js?v=20270101"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
   
@@ -182,41 +184,6 @@
       'Swampy Woodland': { available: true, slug: 'swampy-woodland' }
     };
     
-    // EVC names with a tee design available (images/tees/<slug>.jpg verified)
-    const TEES = new Set([
-      'Brackish Grassland',
-      'Box Ironbark Forest',
-      'Coast Banksia Woodland',
-      'Coastal Alkaline Scrub',
-      'Coastal Saltmarsh',
-      'Creekline Grassy Woodland',
-      'Creekline Herb-rich Woodland',
-      'Damp Forest',
-      'Damp Sands Herb-rich Woodland',
-      'Estuarine Wetland',
-      'Floodplain Riparian Woodland',
-      'Floodplain Wetland',
-      'Grassy Dry Forest',
-      'Grassy Forest',
-      'Grassy Woodland',
-      'Heathy Dry Forest',
-      'Heathy Woodland',
-      'Herb-rich Foothill Forest',
-      'Lowland Forest',
-      'Plains Grassy Woodland',
-      'Riparian Forest',
-      'Riparian Woodland',
-      'Sand Heathland',
-      'Shrubby Dry Forest',
-      'Stream Bank Shrubland',
-      'Swamp Scrub',
-      'Swampy Riparian Woodland',
-      'Swampy Woodland',
-      'Valley Grassy Forest',
-      'Valley Heathy Forest',
-      'Wet Heathland'
-    ]);
-
     // EVC Categorization for Filtering
     function categorizeEvc(name, description) {
       const nameLower = name.toLowerCase();
@@ -225,8 +192,7 @@
       return {
         habitat: getHabitatType(nameLower),
         moisture: getMoistureType(nameLower, descLower),
-        hasKit: FOREST_KITS[name]?.available || false,
-        hasTee: TEES.has(name)
+        hasKit: FOREST_KITS[name]?.available || false
       };
     }
     
@@ -346,7 +312,6 @@
       card.dataset.habitat = categories.habitat;
       card.dataset.moisture = categories.moisture;
       card.dataset.hasKit = categories.hasKit;
-      card.dataset.hasTee = categories.hasTee;
       card.dataset.hasPlants = evc.hasPlants;
       card.dataset.name = evc.name.toLowerCase();
       card.dataset.description = evc.description.toLowerCase();
@@ -377,7 +342,6 @@
           <div class="evc-meta">
             <div><span>Plant list</span><span>${evc.hasPlants ? 'Available' : 'Being curated'}</span></div>
             <div><span>Kit</span><span>${categories.hasKit ? 'Available' : '—'}</span></div>
-            <div><span>Tee</span><span>${categories.hasTee ? 'Available' : '—'}</span></div>
           </div>
           <button class="btn" type="button" onclick="openEvcModal('${evc.code}')">View details →</button>
         </div>
@@ -467,6 +431,7 @@
         // Show email section
         document.getElementById('email-section').style.display = 'block';
       }
+      if (window.FMEGTee) FMEGTee.mount(plantsDiv, evcName, code);
     }
     
     // Close modal
@@ -519,7 +484,6 @@
         // Product filter
         if (activeFilters.product) {
           if (activeFilters.product === 'kit' && card.dataset.hasKit !== 'true') show = false;
-          if (activeFilters.product === 'tee' && card.dataset.hasTee !== 'true') show = false;
           if (activeFilters.product === 'plants' && card.dataset.hasPlants !== 'true') show = false;
         }
         

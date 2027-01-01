@@ -7,7 +7,10 @@ const versionedStaticAssets = [
   `${BASE_PATH}/plant-results.js?v=20261209`,
   `${BASE_PATH}/assets/plant-results.css?v=20270101`,
   `${BASE_PATH}/assets/gs.css?v=20270101`,
-  `${BASE_PATH}/fmeg-gate.js?v=20270101`
+  `${BASE_PATH}/fmeg-gate.js?v=20270101`,
+  `${BASE_PATH}/tee-offer.js?v=20270101`,
+  `${BASE_PATH}/tee/shirt.js?v=20270101`,
+  `${BASE_PATH}/tee/shirt.css?v=20270101`
 ];
 
 const urlsToCache = [

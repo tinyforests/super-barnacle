@@ -14,7 +14,7 @@ The application has three commerce flows:
 | Flow | Product | Mechanism | Where |
 |---|---|---|---|
 | Forest kit purchase | Indigenous planting kit, $89/m² | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
-| Ecological tee purchase | EVC-branded hemp tee, $55 | Stripe payment link | EVC modal (index.html via evc-fetch.js) |
+| Ecological tee purchase | My Ecological Garden Tee, $55 | Stripe payment link | EVC modal and Explore (tee-offer.js) |
 | Preorder inquiry | Custom forest kit (large/complex sites) | Google Form | EVC modal preorder button (index.html) |
 
 All three are initiated from the EVC modal after a successful address lookup. There is no shopping cart, no account system, and no server-side commerce logic.
@@ -64,56 +64,17 @@ With a button linking to `explore.html`. This is the correct fallback — do not
 
 ---
 
-## 3. Ecological tee — Stripe
+## 3. Ecological tee: "Wear a little of where you live" (January 2027)
 
-### Payment link
+One tee system across both sites. `tee-offer.js` puts the live shirt (ten colours, XS–2XL, any EVC name) in the address results and the Explore modal. It sells **My Ecological Garden Tee** (AS Colour Staple, $55 + $13.90 post) through the same payment link as `gardenerandson.com/tee/`. The Koa hemp tee and its payment link are no longer on this site.
+
+- **Shirt files:** `tee/shirt.js`, `shirt.css`, `shirt-mask.webp` and `shirt-shade.webp` are unchanged copies from `tinyforests/gardenerandson`. When they change there, copy them again and bump `?v=`.
+- **Stripe link and sizes:** top of `tee-offer.js`. Prices: the rows in the same file.
+- **Availability:** every EVC. `images/tees/` is no longer used.
 
 ```
-https://buy.stripe.com/bJe4gzcyJbgP1wF8FV5Vu04
+TEE_{evc-name}_SIZE-{size}_COLOUR-{colour-id}_EVC-{code}_DATE-{yyyy-mm-dd}
 ```
-
-Hardcoded in `evc-fetch.js` in the tee button click handler. Same single-source rule applies.
-
-### Price
-
-`$55` plus shipping. Hardcoded in `evc-fetch.js` in the `teePrice.innerHTML` assignment.
-
-### Size selection
-
-A `<select>` element offers XS, S, M, L, XL, XXL. Size is required — clicking "Buy now" without selecting a size triggers `alert("Please choose a size first.")`. Size is included in the `client_reference_id`.
-
-### Client reference ID
-
-```js
-const referenceId = `TEE_${cleanEvcName}_SIZE-${size}_EVC-${code}_DATE-${timestamp}`;
-// Example: TEE_plains-grassy-woodland_SIZE-M_EVC-55_DATE-2026-05-15
-```
-
-### Tee availability
-
-The tee section is shown or hidden based on whether a tee image exists in `images/tees/`. The image filename is derived from the EVC name:
-
-```js
-const imageFilename = name.toLowerCase()
-  .replace(/\s+/g, '-')
-  .replace(/['']/g, '')
-  .replace(/&/g, 'and') + '.jpg';
-// "Plains Grassy Woodland" → "plains-grassy-woodland.jpg"
-```
-
-If `images/tees/plains-grassy-woodland.jpg` exists, the tee section renders fully. If the image fails to load, `onerror` fires and shows a "coming soon" placeholder with an emoji and a holding message.
-
-**This means tee availability is controlled by the presence of an image file, not by a data flag.** To add a tee for an EVC, add the image. To disable a tee, remove or rename the image. There is no boolean to toggle.
-
-This is fragile — see §6 for the consolidation plan.
-
-### Tee product description
-
-The tee copy is hardcoded in the `teeDescription` DOM element in `evc-fetch.js`:
-
-> Koa Goods Classic Hemp Tee — 210 gsm blend of hemp and organic cotton, crafted in carbon-neutral workshops, tree planted per order...
-
-If the supplier, material, or product changes, update this text in `evc-fetch.js`. It is not in a content file.
 
 ---
 
@@ -183,8 +144,7 @@ The current state has three separate places that determine what commerce is avai
 | Data | Location | Mechanism |
 |---|---|---|
 | Kit details | `getKitDetails()` in `evc-fetch.js` | Hardcoded object keyed by EVC name |
-| Kit/tee badge on explore cards | `FOREST_KITS` in `explore.html` | Hardcoded object keyed by EVC name |
-| Tee availability in modal | `images/tees/` directory | Presence of image file |
+| Kit status on explore cards | `FOREST_KITS` in `explore.html` | Hardcoded object keyed by EVC name |
 
 This should be consolidated into `curated-plants.json` with `kit` and `tee` objects per EVC. See `/docs/DATA.md §3` for the proposed schema. Until that work is done, any addition or change to commerce availability requires updates in all three places.
 
@@ -194,7 +154,7 @@ This should be consolidated into `curated-plants.json` with `kit` and `tee` obje
 
 1. Open `evc-fetch.js`
 2. Search for `buy.stripe.com`
-3. Update the kit URL (one occurrence) and the tee URL (one occurrence)
+3. Update the kit URL there, and the tee URL at the top of `tee-offer.js`
 4. Test both purchase flows end-to-end before committing
 5. Record the change in `/docs/DECISIONS-LOG.md` with the date and reason
 
@@ -205,38 +165,12 @@ Do not store old Stripe URLs in comments — delete them cleanly.
 ## 8. If prices change
 
 1. Open `evc-fetch.js`
-2. Search for `$89` and `$55`
-3. Update the `innerHTML` strings in the `kitPrice` and `teePrice` DOM assignments
+2. Update `$89` in `kitPrice`; update `$55` in `tee-offer.js`
 4. Update any references in `AGENTS.md` §6 (current state) if the price affects the product description
 5. Record in `/docs/DECISIONS-LOG.md`
 
 ---
 
-## 9. Tee campaign microsite — `/tee/`
+## 9. `/tee/`
 
-**Added:** December 2026, for the Instagram tee campaign ("Wear a little of where you live.")
-
-A standalone, mobile-first page at `findmyecologicalgarden.com/tee`: address → EVC reveal (description and three signature plants from `curated-plants.json`) → live shirt preview → colour and size → Stripe.
-
-- **Lookup:** same Nominatim geocode and Vicmap `nv1750_evcbcs` WFS query as `evc-fetch.js`, including the lat/lon then lon/lat retry, the majority-EVC urban fallback and the mosaic code remap. It logs nothing: no Google Form POST.
-- **Blank:** AS Colour Staple (Das T-Shirt Automat "Standard Unisex"). Colours: Forest Green `#355138` (cream ink `#fff1df`), Sand `#B1A187` and Natural `#FBF7EE` (Gardener Green ink `#3d4535`). Sizes XS–2XL.
-- **Preview:** the EVC name is set one word per line with a full stop, in Abril Fatface, matching the print files. Works for any EVC, not only those with images in `images/tees/`.
-- **Stripe:** same tee payment link as §3. Reference adds colour:
-
-```
-TEE_{evc-name}_SIZE-{size}_COLOUR-{forest-green|sand|natural}_EVC-{code}_DATE-{yyyy-mm-dd}
-```
-
-If the payment link changes, update `STRIPE_TEE` at the top of the script in `tee/index.html` as well as `evc-fetch.js`.
-
-### Tee page email unlock and handover (Dec 2026)
-
-The "Then, grow it" section on `/tee/` captures email with the same consent wording and Apps Script endpoint as `fmeg-gate.js` (`source: "tee"`), then sends the visitor to `/?evc=&name=&address=&lat=&lng=&source=tee&unlocked=1`. `handleURLParameters()` opens the modal straight away and `fmeg-gate.js` treats `unlocked=1` as already unlocked for that EVC, so the full list shows without a second ask. The same page is served at `gardenerandson.com/tee/`; it loads data and images from fmeg by absolute URL, so keep the two copies in step.
-
-### Separate Stripe product for the campaign tee (Dec 2026)
-
-`/tee/` now sells **My Ecological Garden Tee** (AS Colour Staple) through its own payment link, `https://buy.stripe.com/dRm28rfKV84Da3b9JZ5Vu05` ($55 + $13.90 "Printed to order and posted", 7–12 business days, custom confirmation message). The hemp tee link in `evc-fetch.js` is unchanged and still sells the Koa hemp tee on the main site. `tee/og.jpg` is the share image.
-
-### Thank-you page — `/tee/thanks/` (Dec 2026)
-
-The tee payment link redirects here after payment. Just before checkout, `/tee/` saves `{name, code, colour, size, lat, lon, address, ts}` to `localStorage["tee-order"]`; the thank-you page reads it (ignored after 24 hours) to show the buyer's shirt, a 1080×1920 Instagram story card drawn on a canvas (Web Share where supported, otherwise a download), and the plant-list unlock (`source: "tee-thanks"`). With nothing saved — including buyers who came from gardenerandson.com/tee, a different origin — it shows a general thank-you with a link to the plant finder. `noindex`.
+`findmyecologicalgarden.com/tee/` redirects to `gardenerandson.com/tee/`, keeping any query string. That page's email unlock hands back here as `/?evc=&name=&address=&lat=&lng=&source=tee&unlocked=1`: `handleURLParameters()` opens the results and `fmeg-gate.js` treats that EVC as unlocked. `/tee/thanks/` stays for older orders.
